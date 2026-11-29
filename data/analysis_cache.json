@@ -4192,33 +4192,33 @@
   },
   "obra/superpowers": {
     "analysis": {
-      "one_liner": "为编码智能体提供可组合技能与完整软件开发方法论的开源框架。",
+      "one_liner": "为编码智能体提供可组合技能与完整开发方法论的框架",
       "core_features": [
-        "从对话中提炼需求规格并分块展示给用户确认",
-        "生成可被初级工程师执行的实现计划，强调TDD、YAGNI、DRY",
-        "子智能体驱动的开发流程，自动分派任务、审查并持续推进",
-        "技能自动触发，无需额外操作即可让编码智能体获得能力",
-        "支持多种编码智能体平台的插件化安装"
+        "启动时自动触发技能，先澄清需求再写代码",
+        "将规格分块呈现供用户审阅确认",
+        "生成可执行的实现计划，强调TDD、YAGNI、DRY",
+        "子智能体驱动开发，逐任务执行并审查",
+        "支持多种编码智能体平台的一键安装"
       ],
       "tech_stack": [
         "Shell",
-        "Claude Code 插件",
-        "Codex 插件",
-        "Cursor 插件",
-        "Gemini CLI 扩展"
+        "Claude Code插件",
+        "Codex插件",
+        "Gemini CLI扩展",
+        "Cursor插件"
       ],
-      "highlights": "将完整软件开发方法论封装为可组合技能，并适配十余种主流编码智能体平台，技能自动触发，可让智能体自主工作数小时不偏离计划。",
-      "target_audience": "使用编码智能体进行开发的工程师，以及希望规范智能体开发流程的团队",
+      "highlights": "把软件开发方法论封装成自动触发的可组合技能，让智能体先理解需求、做计划再自主执行，并适配十余种主流编码智能体平台",
+      "target_audience": "使用Claude Code、Codex、Cursor等编码智能体并希望规范其开发流程的开发者与团队",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 323979,
+    "stars_at_analysis": 329403,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "tauricresearch/tradingagents": {
@@ -14339,12 +14339,12 @@
   },
   "tgx-android/telegram-x": {
     "analysis": {
-      "one_liner": "基于 TDLib 的 Telegram 官方实验性 Android 客户端完整源码。",
+      "one_liner": "Telegram X 是官方基于 TDLib 的 Android 实验性替代客户端完整源码。",
       "core_features": [
-        "基于 TDLib 与 MTProto 协议实现 Telegram 客户端",
-        "提供可复现构建流程以验证官方 APK 未被注入代码",
-        "支持通过校验和与机器人验证侧载 APK 来源",
-        "包含 FFmpeg、libvpx、tlottie 等原生库构建任务",
+        "基于 TDLib 与 MTProto 协议的完整 Telegram 客户端实现",
+        "提供可复现构建流程，用于验证官方 APK 未注入额外代码",
+        "支持通过校验和与机器人验证侧载 APK 的真实性",
+        "包含 Rust、FFmpeg、libvpx、tlottie 等原生库的构建任务",
         "支持 legacy 分支以兼容 Android 4.x 旧设备"
       ],
       "tech_stack": [
@@ -14355,20 +14355,21 @@
         "Rust",
         "FFmpeg",
         "libvpx",
-        "tlottie"
+        "tlottie",
+        "Firebase"
       ],
-      "highlights": "官方开源完整客户端源码，并提供可复现构建与 APK 校验机制，可用于验证发布包安全性。",
-      "target_audience": "Android 客户端开发者、即时通讯协议学习者、关注构建可复现与 APK 安全验证的工程师",
+      "highlights": "官方开源且强调可复现构建与 APK 校验，构建体系复杂，涵盖多 ABI、原生库与 Rust 工具链，工程化程度高。",
+      "target_audience": "希望学习大型 Android 客户端架构、即时通讯协议集成与可复现构建流程的开发者。",
       "scores": {
         "innovation": 3,
         "practicality": 4,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 6234,
+    "stars_at_analysis": 6268,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "trycua/cua": {
@@ -22854,33 +22855,33 @@
   },
   "anthropics/skills": {
     "analysis": {
-      "one_liner": "Anthropic 官方开源的 Claude Agent Skills 示例与规范仓库，用文件夹封装指令、脚本和资源。",
+      "one_liner": "Anthropic 官方 Agent Skills 示例仓库，用文件夹加 SKILL.md 教 Claude 完成特定任务",
       "core_features": [
-        "提供创意设计、开发技术、企业沟通、文档处理等多类技能示例",
-        "开源驱动 Claude 文档能力的 docx、pdf、pptx、xlsx 技能实现",
+        "以文件夹形式组织指令、脚本与资源，由 Claude 动态加载",
+        "提供创意设计、开发技术、企业沟通、文档处理等多类示例技能",
+        "开源 docx、pdf、pptx、xlsx 等生产级文档技能实现",
         "包含 Agent Skills 规范文档与技能模板",
-        "支持通过 Claude Code 插件市场安装 document-skills 与 example-skills",
-        "每个技能以 SKILL.md 的 YAML frontmatter 加指令内容自包含组织"
+        "支持通过 Claude Code 插件市场、Claude.ai 和 API 使用"
       ],
       "tech_stack": [
         "Python",
         "Markdown",
         "YAML frontmatter",
-        "Claude Code 插件市场",
+        "Claude Code Plugin",
         "Claude API"
       ],
-      "highlights": "由 Anthropic 官方维护，公开了生产环境中驱动 Claude 文档能力的真实技能实现，并配套规范与模板，是理解 Agent Skills 设计模式的一手参考。",
-      "target_audience": "希望为 Claude 构建自定义技能、研究 Agent 技能规范，或需要文档处理能力参考实现的 AI 应用开发者。",
+      "highlights": "公开了驱动 Claude 文档能力的 docx/pdf/pptx/xlsx 技能源码，可作为生产级复杂技能的参考实现，并配套规范与模板",
+      "target_audience": "希望为 Claude 构建自定义技能、研究 Agent 技能设计模式，或需要文档处理技能参考实现的开发者",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 198694,
+    "stars_at_analysis": 202094,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "etcd-io/etcd": {
@@ -24149,30 +24150,29 @@
   },
   "opensearch-project/opensearch": {
     "analysis": {
-      "one_liner": "开源的企业级分布式搜索与可观测性套件，基于 RESTful 接口处理大规模非结构化数据。",
+      "one_liner": "开源的企业级分布式 RESTful 搜索与可观测性套件，用于处理大规模非结构化数据。",
       "core_features": [
-        "分布式搜索与 RESTful 接口",
+        "分布式搜索与 RESTful API",
         "面向大规模非结构化数据的搜索引擎",
-        "企业级搜索与可观测性套件",
-        "基于 Apache v2.0 协议开源"
+        "企业级可观测性套件",
+        "基于 Apache v2.0 许可的开源方案"
       ],
       "tech_stack": [
         "Java",
-        "RESTful API",
-        "Apache License 2.0"
+        "RESTful API"
       ],
-      "highlights": "源自 Apache 许可的 Elasticsearch 代码分支，由 OpenSearch 基金会维护，具备企业级搜索与可观测能力，社区与治理体系成熟。",
-      "target_audience": "需要自建搜索或日志可观测平台的开发者、后端与运维工程师，以及关注开源搜索引擎生态的贡献者。",
+      "highlights": "由 Linux 基金会支持、源自 Elasticsearch 分支的企业级搜索与可观测性项目，社区活跃、治理规范，具备健康度与安全最佳实践认证。",
+      "target_audience": "需要自建搜索或可观测性平台的后端与运维开发者，以及关注开源搜索引擎生态的工程师。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 14048,
+    "stars_at_analysis": 14085,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "alishahryar1/free-claude-code": {
@@ -25508,32 +25508,32 @@
   },
   "martin-olivier/airgorah": {
     "analysis": {
-      "one_liner": "用 Rust 编写的 WiFi 安全审计软件，可抓包、发现客户端、执行去认证攻击并破解密码。",
+      "one_liner": "基于 Rust 与 GTK4 的 Linux WiFi 安全审计工具，支持抓包、去认证攻击与密码破解。",
       "core_features": [
-        "捕获附近 WiFi 流量",
-        "发现接入点下的客户端",
+        "捕获附近 WiFi 流量并发现接入点下的客户端",
         "执行去认证攻击",
         "捕获握手包与 PMKID",
-        "破解接入点密码"
+        "破解接入点密码",
+        "GTK4 图形界面，通过 polkit 提权代理执行特权操作"
       ],
       "tech_stack": [
         "Rust",
         "GTK4",
-        "polkit",
-        "airgorah-agent"
+        "gtk4-rs",
+        "polkit"
       ],
-      "highlights": "用 Rust 与 GTK4 构建图形界面，通过 polkit 提权运行特权代理，兼顾易用性与权限隔离；仅限 Linux，需要支持监听模式与数据包注入的网卡。",
-      "target_audience": "从事无线网络安全测试与审计的安全研究人员，以及希望学习 Rust 桌面应用与 GTK4 开发的开发者",
+      "highlights": "用 Rust 重写经典 WiFi 审计流程并提供现代 GTK4 图形界面，普通用户界面配合 polkit 提权代理，兼顾易用性与权限安全。",
+      "target_audience": "从事无线网络安全测试与审计的安全研究人员、渗透测试人员，以及希望学习 Rust 与 GTK4 桌面开发的开发者",
       "scores": {
         "innovation": 3,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 6820,
+    "stars_at_analysis": 7224,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "router-for-me/easycliproxyapi": {
@@ -29998,13 +29998,13 @@
   },
   "ag-ui-protocol/ag-ui": {
     "analysis": {
-      "one_liner": "一个开放、轻量、基于事件的协议，标准化 AI Agent 与前端应用之间的双向连接。",
+      "one_liner": "面向 AI Agent 与前端应用的开源事件协议，统一 Agent 与任意客户端的双向连接。",
       "core_features": [
-        "基于类型化事件流的双向通信协议，替代自定义接线",
-        "支持流式输出、工具调用、共享状态、人类介入与子 Agent",
-        "提供 TypeScript、Python、.NET 多语言 SDK，由 JSON Schema 生成",
-        "1.0 稳定规范，双向向后兼容 0.x",
-        "CLI 脚手架快速生成前端与 Agent 框架对接模板"
+        "基于事件的双向流式协议，标准化 Agent 与前端通信",
+        "支持流式输出、工具调用、共享状态、人工介入与子 Agent",
+        "提供 TypeScript、Python、.NET 多语言 SDK 及 JSON Schema 规范",
+        "CLI 脚手架快速生成前端与 Agent 框架对接模板",
+        "与 LangChain、CrewAI、Mastra、Google ADK 等主流框架集成"
       ],
       "tech_stack": [
         "TypeScript",
@@ -30012,22 +30012,20 @@
         "FastAPI",
         "Next.js",
         "CopilotKit",
-        "JSON Schema",
-        "npm",
-        "PyPI"
+        "JSON Schema"
       ],
-      "highlights": "以事件流统一 Agent 到用户的交互层，与 MCP（工具）、A2A（Agent 间）互补，已被 Google、Microsoft、Amazon、Oracle 采用并内建于多数 Agent 框架，生态整合度高。",
-      "target_audience": "构建 AI Agent 前端应用的开发者、需要将多种 Agent 框架接入 Web/移动/终端客户端的全栈工程师，以及关注 Agent 交互协议标准的架构师。",
+      "highlights": "1.0 规范已冻结并向后兼容，被 Google、Microsoft、Amazon、Oracle 等采用，与 MCP、A2A 互补形成完整 Agent 协议栈。",
+      "target_audience": "需要将 AI Agent 接入 Web、移动端或终端界面的前端与全栈开发者，以及构建 Agent 框架的工程师。",
       "scores": {
         "innovation": 5,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 21087,
+    "stars_at_analysis": 22111,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "k3s-io/k3s": {
@@ -44484,13 +44482,13 @@
   },
   "fujiwarachoki/supoclip": {
     "analysis": {
-      "one_liner": "开源AI长视频切片工具，自动挑选高光片段并生成竖屏短视频",
+      "one_liner": "开源 AI 长视频自动切片工具，可替代 OpusClip 生成竖屏短视频",
       "core_features": [
-        "支持YouTube、Twitch、Kick链接导入及本地文件上传",
-        "LLM自动从转录文本中挑选3-7个高光片段并做病毒性评分",
-        "人脸检测智能竖屏裁剪与词级同步字幕、钩子标题",
-        "内置编辑器支持裁剪、分割、合并并按平台预设导出",
-        "连接YouTube、TikTok、Instagram直接发布并回流数据优化选片"
+        "从 YouTube、Twitch、Kick 链接或上传文件导入长视频",
+        "LLM 自动挑选 3-7 个高传播潜力片段并做病毒性评分",
+        "人脸检测智能竖屏裁切与词级同步字幕",
+        "AI 生成钩子标题，可选 B-roll 素材与转场",
+        "内置剪辑器与 TikTok、Reels、Shorts 平台预设导出"
       ],
       "tech_stack": [
         "Python",
@@ -44499,21 +44497,20 @@
         "Next.js",
         "Docker Compose",
         "AssemblyAI",
-        "Gemini/GPT/Claude/Ollama",
-        "Pexels"
+        "Gemini/GPT/Claude/Ollama"
       ],
-      "highlights": "对标OpusClip的开源自托管替代方案，无水印、无平台锁定，完整覆盖选片、字幕、裁剪、发布与数据反馈闭环，并提供MCP服务器与REST API",
-      "target_audience": "需要批量生产短视频的创作者、播客与直播主，以及希望自托管视频处理流水线的开发者",
+      "highlights": "完整复刻 OpusClip 核心流水线且可自托管、无水印，支持 MCP 服务器与 REST API，并提供发布与数据回流优化选片的闭环",
+      "target_audience": "需要批量生产短视频的内容创作者、播客与直播剪辑者，以及想学习 AI 视频处理流水线架构的开发者",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 4025,
+    "stars_at_analysis": 4307,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "jetbrains/thinkrail": {
@@ -53148,35 +53145,34 @@
   },
   "tencent/loopforge": {
     "analysis": {
-      "one_liner": "自托管的编码智能体交付工作台，用 SOP 编排 CodeBuddy、Codex、Claude Code 等并加入人工审批门。",
+      "one_liner": "自托管的编码智能体交付工作流平台，用可复用 LOOP 编排多个编码 CLI 并加入人工审批门。",
       "core_features": [
-        "聊天式 Main Bot 按需创建 Docker 沙箱工作区，检出仓库并委派项目角色，最终产出 PR/MR",
-        "SOP 工作流引擎按序执行 Agent、脚本、人工审批门与子 SOP 节点，支持暂停、回退、重试与从任意节点重跑",
+        "聊天式主机器人按需创建 Docker 沙箱、检出仓库并委派项目角色，最终产出 PR/MR",
+        "LOOP 引擎按顺序执行 Agent、脚本、人工审批门与子 LOOP 节点，支持暂停、重试、从任意节点重跑",
         "角色分离：规划、实现、评审、测试各自拥有独立提示词、执行器、模型、规则、Skills 与 MCP 工具",
-        "可观测与可恢复：节点状态、工具调用轨迹、日志与产物集中呈现",
-        "支持十种编码智能体 CLI 作为执行器，GitHub、Skills、MCP 作为工具，Docker 沙箱或本机作为运行时"
+        "支持十种编码智能体 CLI 作为执行器，包括 CodeBuddy、Codex、Claude Code、OpenCode、Cursor CLI 等",
+        "节点状态、工具调用轨迹、日志与产物集中可观测，所有变更关联到需求并计入交付与成本报告"
       ],
       "tech_stack": [
         "Go",
         "Docker",
-        "Docker Compose",
         "MySQL",
-        "GitHub Actions",
+        "GitHub",
         "MCP",
         "Skills"
       ],
-      "highlights": "把一次性、结果不稳定的编码智能体对话，沉淀为可重复、带人工审批门与完整可观测性的标准交付流程，且完全自托管、MIT 许可。",
-      "target_audience": "希望将编码智能体引入团队交付流程、需要流程标准化与人工审批管控的研发团队与平台工程师。",
+      "highlights": "把编码智能体的临时性对话升级为可重复、可审计、带人工审批门的团队交付流程，并且完全自托管、MIT 许可，执行器可自由替换。",
+      "target_audience": "希望将编码智能体引入团队交付流程、重视流程可控性与数据自托管的研发团队和平台工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 5580,
+    "stars_at_analysis": 6155,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "ja7ad/hydra": {
@@ -54330,34 +54326,34 @@
   },
   "andrewyng/openworker": {
     "analysis": {
-      "one_liner": "一款本地运行的AI桌面工作助手，并提供构建智能体应用的Harness SDK",
+      "one_liner": "一款本地运行的 AI 桌面工作助手，并提供构建智能体应用的 Harness SDK。",
       "core_features": [
-        "桌面应用支持研究写作、代码审查、跨工具任务处理",
-        "通过MCP连接GitHub、Slack、邮件等外部工具",
-        "支持云端模型与Ollama等本地模型自由切换",
-        "审批机制、审计轨迹与OpenShell沙箱的安全治理",
-        "Harness SDK支持用TypeScript或Rust嵌入智能体能力"
+        "桌面应用支持研究、写作、代码审查与跨工具任务处理",
+        "通过 MCP 连接 GitHub、Slack、邮件、日历等外部工具",
+        "支持云端模型与 Ollama 等本地模型自由切换",
+        "审批分级、审计记录与 OpenShell 沙箱等治理机制",
+        "Harness SDK 提供 TypeScript 与 Rust 两种嵌入方式"
       ],
       "tech_stack": [
         "Python",
         "TypeScript",
         "Rust",
-        "Ollama",
         "MCP",
+        "Ollama",
         "NVIDIA OpenShell"
       ],
-      "highlights": "将审批分级、审计轨迹和沙箱隔离作为架构核心而非插件，智能体无法自行提权，安全治理设计值得关注",
-      "target_audience": "希望用AI提升日常工作效率的个人用户，以及需要为桌面或Web应用嵌入智能体能力的开发者",
+      "highlights": "治理设计是架构核心而非插件：危险操作设硬性人工底线，审批可逐级升级为常驻规则，每次工具调用记录审批来源，并可用沙箱隔离命令执行。",
+      "target_audience": "希望在日常工作中使用可控 AI 助手的个人与团队，以及需要为桌面或 Web 应用嵌入智能体能力的开发者",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 19531,
+    "stars_at_analysis": 19659,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "elementalsouls/claude-bughunter": {
@@ -54522,32 +54518,33 @@
   },
   "googlechrome/lighthouse": {
     "analysis": {
-      "one_liner": "Google 开源的自动化网页审计工具，采集性能指标并给出最佳实践建议。",
+      "one_liner": "自动化审计网页性能指标与最佳实践的开源工具",
       "core_features": [
         "在 Chrome DevTools 中一键生成审计报告",
         "提供 Chrome 扩展与 Node CLI 多种使用方式",
-        "采集现代性能指标并给出开发者最佳实践洞察",
-        "支持 JSON、HTML、CSV 多种报告输出格式",
-        "支持自定义配置、预设与自定义审计扩展"
+        "采集现代性能指标并给出开发者最佳实践建议",
+        "支持自定义配置、预设与仅运行指定审计项",
+        "支持 JSON、HTML、CSV 多种报告输出格式"
       ],
       "tech_stack": [
         "JavaScript",
         "Node.js",
         "Chrome DevTools Protocol",
-        "npm"
+        "Chrome DevTools",
+        "Chrome 扩展"
       ],
-      "highlights": "由 Google Chrome 团队维护，深度集成 Chrome DevTools，是 Web 性能与质量审计的事实标准工具。",
-      "target_audience": "关注 Web 性能优化的前端开发者、需要自动化质量审计的测试与 CI 工程师，以及 Web 性能服务集成方。",
+      "highlights": "由 Google Chrome 团队维护，深度集成于 Chrome DevTools，并可通过 Node CLI 自动化运行，是 Web 性能审计领域的标杆工具。",
+      "target_audience": "关注 Web 性能与最佳实践的开发者、前端工程师、性能优化与 CI 自动化测试人员",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 31181,
+    "stars_at_analysis": 31230,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "rust-lang/rust-clippy": {
@@ -54618,34 +54615,32 @@
   },
   "microsoft/pyrit": {
     "analysis": {
-      "one_liner": "微软开源生成式AI红队测试工具包，支持自动化扫描、多轮自适应攻击与图形界面。",
+      "one_liner": "微软开源生成式AI红队测试工具包，支持自动化扫描与多轮攻击",
       "core_features": [
-        "命令行扫描器，可运行可重复的AI系统安全评估",
-        "CoPyRIT图形界面，在浏览器中交互式探索AI系统并查看结果",
-        "可扩展的Python框架，支持组合组件构建自定义红队工作流",
-        "多轮自适应攻击与人工主导测试",
-        "广泛模型与目标接入，包括HTTP、WebSocket、Playwright浏览器自动化及自定义目标"
+        "命令行扫描器执行可重复的AI安全评估",
+        "CoPyRIT图形界面交互式探索AI系统并查看结果",
+        "可扩展Python框架，自由组合组件构建自定义红队工作流",
+        "自适应多轮攻击与人工主导测试",
+        "支持HTTP、WebSocket、Playwright浏览器自动化及自定义目标"
       ],
       "tech_stack": [
         "Python",
-        "命令行扫描器",
-        "CoPyRIT GUI",
-        "Playwright",
         "LiteLLM适配器",
-        "HTTP/WebSocket目标接口"
+        "Playwright",
+        "OpenAI兼容API"
       ],
-      "highlights": "由微软AI红队打造，同时提供CLI、GUI与可扩展Python框架，覆盖主流模型厂商并支持对完整应用端到端测试，兼具自动化与人工红队能力。",
-      "target_audience": "从事生成式AI安全评估的安全研究员、红队工程师，以及需要为AI应用构建定制化安全测试流程的Python开发者",
+      "highlights": "由微软AI红队打造，同时提供CLI、GUI与Python框架三种使用形态，覆盖OpenAI、Anthropic、Gemini、Bedrock等主流模型与完整应用端点，兼具自动化扫描与人工红队能力",
+      "target_audience": "从事AI安全测试与红队工作的安全工程师、AI应用开发者及安全研究人员",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 5020,
+    "stars_at_analysis": 5177,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-22T09:55:27+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "cherryhq/cherry-studio": {
@@ -57187,32 +57182,33 @@
   },
   "mjmirza/app-store-compliance": {
     "analysis": {
-      "one_liner": "预提交合规检查工具，提前发现 App Store 与 Google Play 的拒审风险",
+      "one_liner": "帮助开发者在提交前发现并修复 App Store 与 Google Play 审核拒绝风险的开源合规手册与预提交扫描工具。",
       "core_features": [
-        "内置 124 条已记录的拒审模式及对应修复方案",
-        "隐私清单与数据安全声明检查",
-        "跟踪 112 项合规截止日期（EU AI Act、DSA、COPPA、年龄法规等）",
-        "提供预提交检查清单与申诉手册",
-        "可作为钩子集成到多种 AI 编码工具，在提交前自动拦截"
+        "内置 128 种有据可查的审核拒绝模式及对应修复方案",
+        "预提交守卫脚本扫描 iOS/Android 项目并输出 BLOCKED/CLEAR 判定",
+        "隐私清单与 Data safety 声明检查，覆盖所有 SDK",
+        "追踪 117 项合规截止日期（EU AI Act、DSA、COPPA、年龄法规等）",
+        "可一键安装到 Claude Code、Codex、Cursor、Copilot 等 AI 编码工具作为提交前钩子"
       ],
       "tech_stack": [
         "Shell",
         "Bash",
-        "Python",
+        "Python 3",
+        "Git",
         "GitHub Actions CI"
       ],
-      "highlights": "把常见的应用商店拒审原因整理成可扫描的规则库，并直接接入 AI 编码工具，在提交前自动拦截关键风险，同时明确说明扫描能证明什么、哪些仍需人工判断",
-      "target_audience": "准备上架 iOS 或 Android 应用的开发者、使用 AI 编码工具的团队，以及需要走完提交流程的非开发人员",
+      "highlights": "把审核拒绝从提交后的漫长等待变成提交前的本地检查，每条拒绝模式都对应具体指南条款和修复方法，并可直接集成进主流 AI 编码代理作为提交前拦截钩子。",
+      "target_audience": "iOS 与 Android 应用开发者、独立开发者、非技术背景的发布负责人，以及使用 AI 编码工具并希望自动化合规检查的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 5823,
+    "stars_at_analysis": 8878,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-24T23:31:31+00:00",
+    "analyzed_at": "2026-11-29T10:39:13+00:00",
     "readme_available": true
   },
   "visgl/deck.gl": {
