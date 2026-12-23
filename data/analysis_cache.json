@@ -31690,34 +31690,37 @@
   },
   "pingdotgg/t3code": {
     "analysis": {
-      "one_liner": "开源编码智能体控制平面，可在电脑或手机上统一操控 Claude Code、Codex 等代理。",
+      "one_liner": "开源编码代理控制平面，在电脑或手机上统一操控 Claude Code、Codex 等代理。",
       "core_features": [
-        "统一接入 Claude Code、Codex、OpenCode 及任意 ACP 代理",
-        "桌面、Web、iOS、Android 多端共享同一会话线程",
-        "支持局域网、Tailscale 等远程访问与手机审批",
-        "内置 Git 工作流：独立 worktree、查看 diff、提交推送与创建 PR",
-        "会话中可切换模型，并让不同代理之间交接任务"
+        "统一接入 Claude Code、Codex、OpenCode 等多种编码代理及任意 ACP 代理",
+        "桌面端、Web 与 iOS/Android 多端共享同一服务器与线程",
+        "支持远程访问，可通过局域网、Tailscale 或 T3 Connect 连接任意机器",
+        "内置 Git 工作流：每个线程独立 worktree，可查看 diff、提交、推送并一键开 PR",
+        "线程中可切换模型，并支持代理之间交接任务"
       ],
       "tech_stack": [
         "TypeScript",
+        "Claude Code",
+        "Codex CLI",
         "ACP 协议",
         "MCP",
         "Git worktree",
-        "桌面端与移动端应用",
-        "CLI 与 Web 服务"
+        "Tailscale",
+        "iOS/Android 客户端",
+        "Web 应用"
       ],
-      "highlights": "不转售 token，直接驱动用户已登录的代理；性能被当作核心指标，且以 MIT 许可开源，允许自行 fork 与品牌化。",
-      "target_audience": "重度使用编码智能体的开发者，以及需要远程或移动端审批代理操作、希望自建可控工具链的团队。",
+      "highlights": "不转售 token，直接驱动用户已登录的订阅代理；强调性能，将掉帧视为缺陷；MIT 开源且明确允许自行改名 fork。",
+      "target_audience": "已在本地使用 Claude Code、Codex 等编码代理，希望多端远程操控、统一管理并集成 Git 工作流的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 104293,
+    "stars_at_analysis": 109707,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-18T08:28:41+00:00",
+    "analyzed_at": "2026-12-23T20:00:08+00:00",
     "readme_available": true
   },
   "golangci/golangci-lint": {
@@ -37326,37 +37329,32 @@
   },
   "bittersecurity/decepticon": {
     "analysis": {
-      "one_liner": "面向红队的自主黑客智能体，通过 CLI 与自托管工作区编排渗透测试任务。",
+      "one_liner": "面向红队场景的自主黑客智能体，提供终端 CLI 与 Docker Compose 部署栈。",
       "core_features": [
-        "自主规划并执行红队攻击流程，支持 Plan 模式与红队/蓝队模式切换",
-        "交互式终端 CLI，支持命令补全、模型切换、会话保存与恢复",
-        "Docker Compose 一键部署本地核心服务栈（LiteLLM、PostgreSQL、Neo4j、LangGraph、沙箱等）",
-        "按需启动 BloodHound CE、Sliver C2、Ghidra 等专项工具负载",
-        "自托管 Web 工作区，将终端、浏览器、Ghidra 与 BloodHound 集中展示智能体实时操作"
+        "自主执行红队攻击流程的智能体",
+        "提供终端 CLI 交互入口",
+        "通过 Docker Compose 一键部署运行环境",
+        "可选 Rust 运行时源码预览",
+        "多语言文档与社区支持"
       ],
       "tech_stack": [
         "Python",
         "Docker Compose",
-        "LangGraph",
-        "LiteLLM",
-        "PostgreSQL",
-        "Neo4j",
-        "Ghidra",
-        "BloodHound CE",
-        "Sliver C2"
+        "Rust（可选运行时）",
+        "CLI"
       ],
-      "highlights": "将多种红队工具与智能体编排整合进统一环境，可实时观察智能体操作过程，并计划迁移至 Rust 及推出跨平台桌面应用。",
-      "target_audience": "红队与渗透测试人员、安全研究人员，以及希望研究自主智能体编排与安全自动化的开发者。",
+      "highlights": "以自主智能体方式替代传统脚本化扫描与报告流程，并提供容器化部署栈，社区活跃度高、增长迅速。",
+      "target_audience": "从事红队、渗透测试与安全自动化研究的开发者及安全工程师",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 17979,
+    "stars_at_analysis": 23097,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-17T01:27:51+00:00",
+    "analyzed_at": "2026-12-23T20:00:08+00:00",
     "readme_available": true
   },
   "libgdx/libgdx": {
@@ -68377,37 +68375,35 @@
   },
   "nvidia/noca": {
     "analysis": {
-      "one_liner": "NOCA 是 NVIDIA 开源的计算机使用智能体工具包，可在隔离目标机上执行桌面、浏览器与终端任务。",
+      "one_liner": "NVIDIA 开源计算机使用智能体与 CLI，在隔离目标机上执行桌面、浏览器与终端任务。",
       "core_features": [
         "通过 CLI 创建并管理目标虚拟机与 OpenShell 沙箱，支持多任务并行运行",
-        "智能体分为规划、执行、评估三种角色，可分别配置不同的 OpenAI 兼容模型端点",
-        "提供计算机、浏览器、终端工具，并支持接入 MCP 服务器工具",
-        "可配置工具审批与输入请求，记录任务状态、动作轨迹与结果供检查",
-        "内置可复现示例任务与 OSWorld、WebArena 等基准测试结果"
+        "智能体以规划者、执行者、评估者分工，调用计算机、浏览器与终端工具",
+        "可配置工具审批、输入请求与事件记录，便于检查动作与结果",
+        "支持为规划与执行角色配置不同 OpenAI 兼容模型端点，并可接入 MCP 工具",
+        "提供可复现示例任务与 OSWorld、WebArena 等基准评测结果"
       ],
       "tech_stack": [
         "Python",
         "Pydantic AI",
-        "Go",
+        "Go CLI",
         "OpenShell 沙箱",
-        "Multipass",
-        "SSH",
+        "Multipass/SSH",
         "HTTPS 工具服务",
-        "MCP",
         "Fern 文档站"
       ],
-      "highlights": "将安全沙箱、凭证隔离、工具审批与可观测轨迹结合，面向计算机使用智能体的安全性与行为研究，并提供基准评测数据。",
-      "target_audience": "研究计算机使用智能体安全性、规划与执行能力的研究者，以及需要构建桌面、浏览器、终端自动化智能体的开发者。",
+      "highlights": "面向安全研究设计：沙箱策略、凭据分离与工具审批机制，配合完整轨迹记录，可系统研究智能体行为与失败案例。",
+      "target_audience": "研究计算机使用智能体安全性、规划执行与评测的研究者，以及需要自动化桌面、浏览器和终端工作流的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 6893,
+    "stars_at_analysis": 10893,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-22T09:10:42+00:00",
+    "analyzed_at": "2026-12-23T20:00:08+00:00",
     "readme_available": true
   },
   "microsoft/agent-governance-toolkit": {
@@ -69194,6 +69190,37 @@
     "prompt_version": "v1",
     "model": "deepseek-chat",
     "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "readme_available": true
+  },
+  "unkwsr/open-aim": {
+    "analysis": {
+      "one_liner": "基于真实地图与枪械后坐力的 VALORANT 免费瞄准训练器，可在实际对局地图上练习。",
+      "core_features": [
+        "12 张真实地图上的 87 个训练场景，涵盖预瞄、守点、反闪、追踪等",
+        "机器人可设置 Iron 到 Radiant 段位，会探头、闪光、补枪与换位",
+        "场景编辑器可自定义机器人行为、掩体与移动路线，并支持录制自身移动",
+        "社区工坊支持 Discord 登录上传、点赞、排行榜与离线游玩",
+        "导入 VALORANT 灵敏度、准星与按键，并提供其他游戏灵敏度换算"
+      ],
+      "tech_stack": [
+        "JavaScript",
+        "Node.js",
+        "WebGL 2",
+        "Electron 风格桌面打包",
+        "Mach9（Apple Silicon 上的 Wine 构建）"
+      ],
+      "highlights": "用真实地图与真实枪械后坐力、移动精度还原游戏内手感，机器人行为接近真人（探头、闪光、补枪），并配有场景编辑器与社区工坊，全部免费且数据本地保存。",
+      "target_audience": "希望用真实地图与枪械手感进行针对性训练、并愿意自定义训练场景的 VALORANT 玩家与射击游戏爱好者。",
+      "scores": {
+        "innovation": 4,
+        "practicality": 5,
+        "learning_value": 3
+      }
+    },
+    "stars_at_analysis": 669,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-23T20:00:08+00:00",
     "readme_available": true
   }
 }
