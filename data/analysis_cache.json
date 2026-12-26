@@ -27678,32 +27678,33 @@
   },
   "citrolabs/ego-lite": {
     "analysis": {
-      "one_liner": "专为 AI 代理设计的浏览器，可共享已登录状态并隔离运行自动化任务。",
+      "one_liner": "专为 AI 智能体设计的浏览器，可共享已登录状态并隔离工作空间，零配置运行网页自动化。",
       "core_features": [
-        "每个代理拥有独立隔离的 Space 工作区，与用户浏览互不干扰",
-        "通过 ego-browser 技能让任意代理 CLI 驱动浏览器",
-        "基于 JavaScript 函数调用而非 CLI，复杂任务更快更省 token",
-        "高质量页面 Snapshot，支持深层嵌套 iframe",
-        "可迁移 Chrome 登录数据、Cookie、扩展与书签"
+        "每个智能体拥有独立隔离的 Space 工作空间，与用户浏览互不干扰",
+        "通过 ego-browser 技能让任意智能体 CLI 驱动浏览器，暴露快照、填充、点击、等待、导航、截图等 JavaScript 工具",
+        "基于代码而非 CLI 的调用方式，将多步任务合并为一次执行，减少工具调用与 token 消耗",
+        "启动时可迁移 Chrome 数据，智能体直接继承登录态、Cookie、扩展与书签",
+        "支持多个智能体在多个 Space 中并行执行任务"
       ],
       "tech_stack": [
         "JavaScript",
-        "ego-browser 技能",
         "浏览器引擎定制",
-        "npx skills"
+        "ego-browser 技能层",
+        "npx skills 安装方式",
+        "macOS 与 Windows 桌面应用"
       ],
-      "highlights": "把浏览器本身作为代理与用户共享的载体，而非外部桥接工具，通过代码化调用和隔离 Space 解决控制权冲突与登录态继承问题。",
-      "target_audience": "使用 Claude Code、Codex、Cursor 等代理 CLI 做网页自动化的开发者",
+      "highlights": "把浏览器本身作为人机共享的载体，而非外部驱动桥接；通过引擎级定制提供高质量页面快照，能处理深层嵌套 iframe 等难点，并以代码化工具调用显著降低复杂任务成本。",
+      "target_audience": "使用 Claude Code、Codex、Cursor 等智能体 CLI 进行网页自动化的开发者，以及需要并行执行多任务且保留登录态的个人与团队用户。",
       "scores": {
-        "innovation": 5,
+        "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 28622,
+    "stars_at_analysis": 29852,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-19T08:07:18+00:00",
+    "analyzed_at": "2026-12-26T08:48:01+00:00",
     "readme_available": true
   },
   "gaurav-gosain/tuios": {
@@ -57839,35 +57840,35 @@
   },
   "ardia-browser/ardia": {
     "analysis": {
-      "one_liner": "基于真实 Chromium 的开源浏览器，融合 Arc 侧边栏与 Dia 精致体验，内置 uBlock Origin 并提供 CLI 供自建 AI 代理。",
+      "one_liner": "基于 Chromium 的开源浏览器，带可折叠侧边栏、分屏视图与内置 uBlock Origin。",
       "core_features": [
-        "侧边栏地址栏与无工具栏布局，支持最多三窗格分屏与标签组",
-        "内置完整 uBlock Origin，去 Google 化并默认屏蔽广告与追踪",
-        "多配置文件隔离、iCloud 端到端加密同步、Chrome 扩展商店兼容",
-        "画中画视频悬浮、标签休眠、命令栏与链接清理等效率功能",
-        "提供 ardia CLI，可接入 Claude Code、Codex 等自有代理"
+        "可折叠侧边栏与标签固定，支持多配置文件隔离",
+        "拖拽标签到页面可开启最多三个分屏窗格",
+        "视频切换标签时自动浮窗播放",
+        "内置 uBlock Origin 并可从 Chrome 应用商店安装扩展",
+        "提供 CLI 供用户自己的智能体调用，覆盖桌面与移动端"
       ],
       "tech_stack": [
         "Rust",
         "GPUI",
         "Chromium",
-        "React Native",
-        "TypeScript",
+        "uBlock Origin",
+        "Node.js",
         "pnpm",
-        "Node.js"
+        "NixOS"
       ],
-      "highlights": "不是 Electron 或 WebKit，而是真正基于打补丁的 Chromium 构建，站点、扩展与 DevTools 行为与 Chrome 一致；同时坚持零内置 AI，把代理能力交给用户自己的 CLI，隐私与可定制性突出。",
-      "target_audience": "希望摆脱 Arc/Dia 闭源限制、重视隐私与扩展兼容性的浏览器用户，以及想研究 Chromium 定制、Rust 桌面 UI 与本地代理集成的开发者。",
+      "highlights": "用 Rust 与 GPUI 自研桌面界面，同时覆盖 macOS、Windows、Linux、iOS 与 Android，并内置广告拦截与面向智能体的 CLI，是 Arc 的开放替代方案。",
+      "target_audience": "希望从 Arc 迁移、需要开源可控浏览器，或想研究 Rust 桌面浏览器架构与浏览器自动化 CLI 的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 4468,
+    "stars_at_analysis": 6046,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-17T01:27:51+00:00",
+    "analyzed_at": "2026-12-26T08:48:01+00:00",
     "readme_available": true
   },
   "samuelgursky/davinci-resolve-mcp": {
@@ -57935,35 +57936,34 @@
   },
   "yetone/magpie": {
     "analysis": {
-      "one_liner": "把多个 AI 订阅与 API 计划汇总成一个本地网关，让任意 Agent 都能使用并自动故障转移。",
+      "one_liner": "把各类 AI 订阅与 API 密钥汇聚成一个本地网关，让任意 Agent 都能调用并自动故障转移。",
       "core_features": [
-        "统一池化 Claude、ChatGPT、Copilot、GLM、Kimi 等订阅与 API Key 计划",
-        "为每个 Agent 从同一列表中选择任意模型并自动改写其配置",
-        "配额耗尽时自动切换到下一个账号、模型或提供商",
-        "提供本地网关、CLI、TUI、Web UI 与桌面应用多种使用方式",
-        "可选隐私掩码，在请求离开本机前遮蔽密钥、密码与邮箱"
+        "统一池化 Claude、ChatGPT、Copilot、GLM、Kimi 等订阅与 API 密钥，供任意 Agent 使用",
+        "在 Agents 页面为每个 Agent 从同一列表选择模型，自动改写其配置",
+        "配额耗尽时自动切换到下一个账号、模型或提供商，Agent 无感知",
+        "支持路由组与智能路由，实现多订阅间故障转移",
+        "隐私掩码：在本地对提示词中的密钥、密码、邮箱脱敏后再发送"
       ],
       "tech_stack": [
         "Go",
-        "本地网关",
-        "Docker",
-        "Termux",
-        "CLI/TUI",
+        "本地网关/代理",
+        "CLI 与 TUI",
         "Web UI",
-        "桌面应用"
+        "Docker",
+        "Termux"
       ],
-      "highlights": "将订阅与 Agent 解耦，一个计划可跨 Claude Code、Codex、Claude Desktop 等使用，并支持配额耗尽后的自动接管与路由组故障转移，同时提供隐私掩码。",
-      "target_audience": "同时使用多个 AI Agent、多个模型提供商或多个账号，希望统一管理订阅与配额并避免被单一 Agent 锁定的开发者。",
+      "highlights": "把订阅与 Agent 解耦，一个本地网关统一管理多账号、多提供商与多 Agent，并内置配额耗尽自动接管与本地隐私脱敏，跨 macOS/Windows/Linux 多形态运行。",
+      "target_audience": "同时使用多个 AI Agent、多个模型提供商或多个账号，希望统一管理配额与密钥的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 50322,
+    "stars_at_analysis": 52411,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-19T08:07:18+00:00",
+    "analyzed_at": "2026-12-26T08:48:01+00:00",
     "readme_available": true
   },
   "ebony-vinyl/dsh-our-free-model": {
@@ -62766,10 +62766,10 @@
       "one_liner": "精选 macOS 开源应用清单，收录 1450 款应用并分 53 类整理。",
       "core_features": [
         "按 53 个类别整理 1450 款 macOS 开源应用",
-        "提供应用名称、简介、仓库链接与开发语言标签",
-        "包含 AI、开发、编辑器、图形、效率等细分目录",
-        "通过 Telegram 频道推送新增与热门应用",
-        "开放贡献流程，欢迎提交新应用与建议"
+        "覆盖原生与跨平台应用，标注主要编程语言",
+        "提供分类目录与快速导航，便于检索",
+        "支持社区贡献与 Telegram 频道订阅更新",
+        "附带应用数量、类别与语言分布统计"
       ],
       "tech_stack": [
         "JavaScript",
@@ -62777,18 +62777,18 @@
         "GitHub Pages",
         "Awesome List 规范"
       ],
-      "highlights": "规模大且持续更新，覆盖原生与跨平台应用，并标注开发语言，便于按需筛选和参与贡献。",
-      "target_audience": "寻找免费开源 macOS 应用的普通用户，以及希望发现项目或参与开源的开发者。",
+      "highlights": "规模大且持续更新，Star 数超 5 万，是寻找免费开源 macOS 应用并参与贡献的集中入口。",
+      "target_audience": "macOS 用户、寻找开源替代软件的产品与开发者，以及希望参与开源贡献的开发者。",
       "scores": {
         "innovation": 2,
         "practicality": 5,
         "learning_value": 3
       }
     },
-    "stars_at_analysis": 52421,
+    "stars_at_analysis": 52545,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-19T08:07:18+00:00",
+    "analyzed_at": "2026-12-26T08:48:01+00:00",
     "readme_available": true
   },
   "helixdb/helix-foundry": {
@@ -68865,13 +68865,13 @@
   },
   "armanlife/arman-vpn-client": {
     "analysis": {
-      "one_liner": "基于 Firefox 账号的非官方跨平台 VPN 客户端，通过 Mozilla 服务器转发流量。",
+      "one_liner": "基于 Firefox 账号的免费开源 VPN 客户端，支持 Android、Windows、macOS 和 Linux。",
       "core_features": [
-        "支持 Android、Windows、macOS、Linux 及 Android TV 多平台",
-        "通过 HTTP/1.1、HTTP/2、HTTP/3 隧道连接 Mozilla 服务器，每月 50GB 免费流量",
-        "智能路由分流、TLS 分片、上游 SOCKS5 代理与中继服务器应对网络封锁",
-        "加密 DNS（DoH）、IPv4/IPv6/双栈与自定义 MTU 等高级连接选项",
-        "配置备份导入、Web 管理面板、15 种语言与明暗主题"
+        "跨平台支持 Android、Windows、macOS、Linux 及 Android TV",
+        "使用 Firefox 账号免费获得每月 50GB 流量，通过 Mozilla 服务器建立 HTTP/1.1、HTTP/2、HTTP/3 隧道",
+        "支持服务器选择与延迟测试、智能分流（split tunneling）",
+        "提供 TLS 分片、上游 SOCKS5 代理和中继服务器以应对网络封锁",
+        "支持加密 DNS（DoH）、IPv4/IPv6/双栈、自定义 MTU、备份导入与自动更新"
       ],
       "tech_stack": [
         "Go",
@@ -68879,22 +68879,21 @@
         "HTTP/1.1",
         "HTTP/2",
         "HTTP/3",
-        "SOCKS5",
         "DNS over HTTPS",
         "Docker"
       ],
-      "highlights": "利用 Firefox 账号与 Mozilla 服务器实现免费 VPN，并模拟 Firefox 的 TLS 指纹，配合 TLS 分片与中继等抗封锁手段，同时提供桌面端、移动端与服务器 Web 面板。",
-      "target_audience": "需要免费跨平台 VPN 的普通用户，以及关注网络隧道、抗封锁与 Go 跨平台客户端开发的工程师。",
+      "highlights": "以 Firefox 账号复用 Mozilla 服务器资源，模拟 Firefox 的 TLS 指纹，并提供 Web 面板、中继服务器和多种抗封锁手段，免费且无广告。",
+      "target_audience": "需要免费跨平台 VPN 的普通用户，以及关注网络隧道、TLS 指纹伪装和抗封锁技术的 Go 开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 1715,
+    "stars_at_analysis": 2646,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-26T08:48:01+00:00",
     "readme_available": true
   },
   "qwenlm/qwen3-tts": {
@@ -71188,6 +71187,37 @@
     "prompt_version": "v1",
     "model": "deepseek-chat",
     "analyzed_at": "2026-12-26T00:14:39+00:00",
+    "readme_available": true
+  },
+  "margbug01/openbar": {
+    "analysis": {
+      "one_liner": "基于 Go + MyGo 的原生桌面行情图表工具，可视为开源版 TradingView 替代品。",
+      "core_features": [
+        "8 种图表类型与 41 种多图布局，支持 12 种时间周期及自定义周期",
+        "38 个内置指标与策略，兼容 Pine Script v5/v6 指标及 strategy() 回测",
+        "覆盖加密货币、CME 期货、外汇、美股、A 股、港股、日股、欧股等 11 类市场数据源",
+        "Bar Replay 回放与模拟交易、后台桌面价格提醒、自选股技术筛选器、实时 L2 订单簿",
+        "17 种绘图工具、多标的百分比对比、CSV 导出及本地回环 HTTP API"
+      ],
+      "tech_stack": [
+        "Go",
+        "MyGo",
+        "Pine Script v5/v6",
+        "WebSocket",
+        "Ed25519 签名增量更新"
+      ],
+      "highlights": "无 Electron/WebView 依赖，单文件体积仅约 5.5–7.2 MB；核心图表功能全部 MIT 免费，无需登录与交易所 API Key，本地优先且无遥测，并支持 Pine Script 与本地 AI 代理接口。",
+      "target_audience": "希望摆脱订阅付费与浏览器壳、追求轻量原生桌面体验的交易者，以及想学习 Go 桌面 UI 与金融图表实现的开发者。",
+      "scores": {
+        "innovation": 4,
+        "practicality": 4,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 922,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-26T08:48:01+00:00",
     "readme_available": true
   }
 }
