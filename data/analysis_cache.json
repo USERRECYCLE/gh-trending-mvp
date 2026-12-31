@@ -423,33 +423,37 @@
   },
   "rlaope/oh-my-hermes": {
     "analysis": {
-      "one_liner": "为 Hermes Agent 提供多模型并行协作的编排层，用 /dag-ulw 把目标拆成 DAG 并行执行",
+      "one_liner": "为 Hermes Agent 打造的多智能体编码、记忆与桌面协作层插件",
       "core_features": [
-        "/dag-ulw 将目标拆解为 DAG 小节点并行执行，独立节点校验目标",
-        "按工作类别为每条 lane 分配模型链与推理强度，失败自动切换",
-        "百余个 omh-* 专家技能由路由器按需加载",
-        "LSP 集成提供定义、引用与语义级重命名",
-        "可审计的长期记忆与证据化状态（计划/编码/测试验证）"
+        "按任务类别为每个通道分配模型链与推理强度，失败自动切换",
+        "带理由记录与召回包的长期记忆机制，不直接修改 Hermes 记忆文件",
+        "Agents 并行、DAG 依赖编排与 Persistent 持续目标三种协作模式",
+        "LSP 语义级定义、引用与重命名工具，默认关闭可启用",
+        "证据驱动的完成状态校验，测试或评审通过才算已验证"
       ],
       "tech_stack": [
         "Python",
-        "Hermes Agent",
-        "Node.js/npm",
+        "Hermes Agent 插件",
+        "TUI",
         "LSP",
-        "DAG 编排"
+        "Ollama",
+        "llama.cpp",
+        "LM Studio",
+        "vLLM/MLX",
+        "npm"
       ],
-      "highlights": "把 ultrawork 概念移植到 Hermes，以 DAG 图并行调度多模型多智能体，并用独立验证节点和证据化状态避免把计划当成已完成",
-      "target_audience": "使用 Hermes Agent 或类似编码智能体、希望多模型并行编排与可验证交付的开发者",
+      "highlights": "以插件方式零侵入扩展 Hermes，不修改核心；强调可验证的完成状态与可追溯的记忆决策，并针对本地模型做了工具调用恢复与循环打断等适配",
+      "target_audience": "使用 Hermes Agent 的开发者、需要多智能体并行编码与本地模型部署的工程师",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 5364,
+    "stars_at_analysis": 6982,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-10T20:53:55+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "affaan-m/ecc": {
@@ -560,7 +564,7 @@
       "one_liner": "高性能 Minecraft 服务端，修复原版玩法与机制不一致问题",
       "core_features": [
         "高性能 Minecraft 服务端实现",
-        "修复原版玩法与机制不一致",
+        "修复原版游戏玩法与机制不一致",
         "提供 Paper API 供插件开发",
         "Paperclip 单文件 jar 直接运行",
         "基于补丁机制从源码构建"
@@ -572,18 +576,18 @@
         "Paper API",
         "Paperclip"
       ],
-      "highlights": "社区广泛使用的高性能服务端，通过补丁方式维护并修复原版机制问题，同时提供完善的插件开发 API 与文档",
-      "target_audience": "Minecraft 服务器管理员、插件开发者及希望研究服务端实现与补丁机制的 Java 开发者",
+      "highlights": "社区使用最广泛的 Minecraft 服务端之一，拥有成熟的插件 API 与补丁式开发流程，生态与文档完善",
+      "target_audience": "Minecraft 服务器管理员、插件开发者以及希望学习大型 Java 服务端架构的开发者",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 12912,
+    "stars_at_analysis": 12921,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-21T09:10:42+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "supabase/supabase": {
@@ -1115,36 +1119,35 @@
   },
   "ruvnet/ruview": {
     "analysis": {
-      "one_liner": "用普通 WiFi 信号实现穿墙感知、生命体征监测与存在检测，全程无需摄像头。",
+      "one_liner": "用普通 WiFi 信号实现穿墙感知、生命体征监测与存在检测，无需摄像头。",
       "core_features": [
         "基于 ESP32 CSI 的存在检测、人数统计与进出追踪",
-        "非接触式呼吸率与心率监测，支持睡眠分期与呼吸暂停筛查",
-        "从 CSI 时序识别行走、坐姿、手势与跌倒等活动",
-        "由 WiFi CSI 估计 17 个身体关键点，实现无摄像头姿态估计",
-        "内置模型训练流程、本地自动化与 Home Assistant/Matter 等智能家居集成"
+        "非接触式呼吸率与心率监测",
+        "活动识别与 17 关键点无摄像头姿态估计",
+        "房间环境映射与睡眠质量、呼吸暂停筛查",
+        "与 Home Assistant、Apple Home、Google Home、Alexa、Matter 集成"
       ],
       "tech_stack": [
         "Rust",
-        "ESP32 CSI 固件",
+        "ESP32 CSI 传感器",
         "MQTT",
         "Home Assistant",
         "Matter",
-        "Apple HomeKit (HAP-1.1)",
         "Wasm 插件",
-        "LoRA 模型配置"
+        "LoRA 模型"
       ],
-      "highlights": "把廉价 WiFi 路由器与 ESP32 传感器变成穿墙、无光、无穿戴的空间感知系统，并原生打通四大智能家居生态，同时提供模型训练与 AI 操作引导工具链。",
-      "target_audience": "智能家居开发者、嵌入式与物联网工程师、无线感知与信号处理研究者，以及关注隐私友好型无摄像头感知的 Rust 开发者。",
+      "highlights": "把商品级 WiFi 信号转化为空间智能，全程无摄像头、无穿戴设备，并原生接入主流智能家居生态，兼顾隐私与实用性。",
+      "target_audience": "智能家居开发者、物联网与嵌入式工程师、无线感知与信号处理研究者。",
       "scores": {
         "innovation": 5,
         "practicality": 4,
-        "learning_value": 5
+        "learning_value": 4
       }
     },
-    "stars_at_analysis": 109888,
+    "stars_at_analysis": 110938,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "alibaba/datax": {
@@ -1710,33 +1713,32 @@
   },
   "panniantong/agent-reach": {
     "analysis": {
-      "one_liner": "为 AI Agent 提供读取与搜索多平台互联网内容的统一 CLI 工具，零 API 费用。",
+      "one_liner": "为 AI Agent 提供读取与搜索小红书、B站、YouTube、Reddit 等平台的统一 CLI 能力。",
       "core_features": [
-        "统一 CLI 接入 B站、V2EX、GitHub、YouTube、网页等默认渠道",
-        "可选渠道覆盖小红书、雪球、Reddit、Twitter、LinkedIn、Boss 等",
-        "支持视频字幕提取与播客语音转文字",
-        "通过自然语言指令完成安装、渠道开关与登录管理",
-        "本地集中管理登录态与工具，只读不发布"
+        "统一 CLI 接入 14 个平台，支持搜索、正文、评论与字幕读取",
+        "默认渠道开箱即用，可选渠道按需一句话开启",
+        "支持 B站/YouTube 字幕与播客语音转文字",
+        "登录态仅保留本机，只读不发帖",
+        "一句话安装并集成到 Claude Code、Codex、Cursor 等 Agent"
       ],
       "tech_stack": [
         "Python 3.10+",
         "uv",
-        "CLI",
         "MCP",
-        "Groq/OpenAI 语音转文字"
+        "CLI"
       ],
-      "highlights": "用一句话让 Agent 自行完成安装与渠道配置，覆盖需登录才能看到的中文社区与视频内容，且登录态仅保留在本机、不读取密码库。",
-      "target_audience": "使用 Claude Code、Codex、Cursor 等本机 Agent 的开发者，以及需要采集中文社区与视频平台内容的 AI 应用开发者。",
+      "highlights": "零 API 费用、本地化部署且复用本机登录态，覆盖需登录的中文社区与视频字幕等通用搜索难以获取的内容，并可通过 MCP 接入多种 Agent 客户端。",
+      "target_audience": "使用 Claude Code、Codex、Cursor 等本机 Agent 的开发者，以及需要抓取中文社区与视频平台内容的 AI 应用开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
-        "learning_value": 3
+        "learning_value": 4
       }
     },
-    "stars_at_analysis": 126376,
+    "stars_at_analysis": 131531,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-27T18:57:17+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "mintplex-labs/anything-llm": {
@@ -1867,29 +1869,30 @@
   },
   "openjdk/jdk": {
     "analysis": {
-      "one_liner": "OpenJDK 主线仓库，承载 Java 开发工具包（JDK）的核心开发。",
+      "one_liner": "OpenJDK 官方 JDK 主线开发仓库，Java 平台核心实现与演进的主战场。",
       "core_features": [
-        "提供 JDK 主线源码与构建说明",
-        "包含 Java 语言与运行时实现",
-        "通过 OpenJDK 社区协作开发",
-        "使用 bugs.openjdk.org 跟踪问题"
+        "JDK 主线源码开发与版本演进",
+        "提供构建文档与构建说明",
+        "社区信息与问题跟踪入口",
+        "包含 JDK 各模块的完整实现"
       ],
       "tech_stack": [
         "Java",
-        "OpenJDK 构建工具链"
+        "OpenJDK 构建系统",
+        "Git"
       ],
-      "highlights": "Java 生态最核心的基础设施仓库，是 JDK 官方主线开发所在地，影响力极大。",
-      "target_audience": "JVM 与 Java 平台开发者、编译器与运行时研究者、希望参与 OpenJDK 贡献的工程师",
+      "highlights": "Java 平台本身的权威实现仓库，是理解 JVM、类库与语言特性演进的第一手来源。",
+      "target_audience": "JVM 与编译器研究者、JDK 贡献者、需要深入理解 Java 平台实现的资深开发者",
       "scores": {
-        "innovation": 4,
-        "practicality": 5,
+        "innovation": 5,
+        "practicality": 4,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 23618,
+    "stars_at_analysis": 23654,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-10T08:53:42+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "q00/ouroboros": {
@@ -1987,33 +1990,33 @@
   },
   "juliusbrussee/caveman": {
     "analysis": {
-      "one_liner": "为编码智能体提供技能与本地代理，压缩回答与工具输出以节省 token，且原始内容可恢复。",
+      "one_liner": "为编码智能体压缩回答与工具输出的本地代理与技能，降低 token 成本且原始内容可恢复。",
       "core_features": [
         "Say less：让智能体回答更简短，代码保持精确",
-        "Read less：在模型读取前压缩日志、代码、diff、JSON、CSV 与测试输出",
-        "Auto：按请求自动选择模型与推理强度",
-        "Blocks：代码模式下复用智能体写过的脚本",
+        "Read less：在模型读取前压缩日志、代码、diff、JSON、CSV、文档与测试输出，并保留可恢复的原始内容",
+        "Auto：按每次提问自动选择模型与推理强度",
+        "Blocks：代码模式下复用智能体写过的脚本，减少重复输出",
         "Waste fixes 与 Browse：定位 token 浪费并压缩网页内容"
       ],
       "tech_stack": [
         "Go",
-        "Node.js",
-        "npm CLI",
+        "Node.js 22.13+",
+        "CLI（npm 分发）",
         "本地代理",
-        "Claude Code、Codex、Gemini CLI 等 30+ 智能体"
+        "支持 Claude Code、Codex、Gemini CLI、OpenCode 等 30+ 智能体"
       ],
-      "highlights": "以压缩输出与输入两端降低 token 成本，宣称整段会话成本降低 42.9%，并有 Adobe Research、JetBrains、Elastic 等外部验证与基准数据。",
-      "target_audience": "使用 Claude Code、Codex 等编码智能体、希望降低 token 成本并保持代码准确性的开发者。",
+      "highlights": "通过压缩回答与工具输出显著降低 token 成本，同时保证原始内容可恢复；有 Adobe Research、JetBrains、Elasticsearch Labs 等外部验证，并给出 Terminal-Bench 4 等基准数据。",
+      "target_audience": "希望降低 AI 编码智能体 token 成本、优化上下文与工具输出效率的开发者，以及需要接入多种编码智能体的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 127352,
+    "stars_at_analysis": 129673,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-18T08:28:41+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "block/buzz": {
@@ -2144,35 +2147,35 @@
   },
   "koala73/worldmonitor": {
     "analysis": {
-      "one_liner": "开源实时全球情报仪表盘，聚合地缘政治、冲突、航运、市场与国家风险数据。",
+      "one_liner": "开源实时全球情报仪表盘，整合地缘政治、冲突、航运、市场与国家风险数据。",
       "core_features": [
         "实时全球地图，叠加冲突、海事、航空、市场、网络与气候图层",
-        "AI 驱动的新闻聚合与 OSINT 信息源整合",
-        "提供 REST API 与 MCP 服务器，支持外部系统与 AI 工具接入",
-        "多主题变体站点（科技、金融、大宗商品、能源等）与终端仪表盘",
-        "支持 Docker 自托管，可接入自有数据源与本地 LLM"
+        "AI 驱动的新闻聚合与 OSINT 信息源监控",
+        "提供 REST API 与 MCP 服务器，支持程序化调用",
+        "多主题变体仪表盘（科技、金融、大宗商品、能源等）",
+        "支持 Docker 自托管，可接入自有数据源与 LLM"
       ],
       "tech_stack": [
         "TypeScript",
         "Docker",
-        "MCP",
         "REST API",
+        "MCP",
         "Transformers.js",
         "Ollama",
-        "npm 包与多语言 SDK（Python/Ruby/Go）"
+        "OpenAI 兼容接口"
       ],
-      "highlights": "把多源情报、地图可视化、AI 分析与 MCP/API 能力整合在一个界面中，同时提供免费托管、付费增强与完全自托管三种形态，AGPL-3.0 开源且生态覆盖多种语言 SDK。",
-      "target_audience": "关注地缘政治与全球风险分析的研究者、情报与安全从业者、需要实时数据接入的开发者，以及希望自托管情报系统的团队。",
+      "highlights": "将多源实时情报统一到一张地图，同时提供 API、MCP 与自托管能力，免费版即可使用核心地图，付费层主要支撑数据源与 AI 分析。",
+      "target_audience": "关注地缘政治与全球风险的分析师、情报与安全研究者，以及需要实时全球数据 API 的开发者。",
       "scores": {
         "innovation": 4,
-        "practicality": 5,
+        "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 96064,
+    "stars_at_analysis": 96614,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "grpc/grpc-go": {
@@ -2333,32 +2336,32 @@
   },
   "cursor/plugins": {
     "analysis": {
-      "one_liner": "Cursor 官方插件规范与官方插件集合，覆盖开发工具、生产力与 SaaS 集成。",
+      "one_liner": "Cursor 官方插件规范与插件集合，覆盖开发工具、生产力与 SaaS 集成。",
       "core_features": [
-        "提供插件规范与 plugin.json 清单结构，每个插件为独立目录",
-        "官方开发工具插件：代码审查、并行子代理编排、PR 评审画布、文档画布等",
-        "生产力插件：Gmail、Google Drive、Calendar、Docs、Sheets、Slides",
-        "第三方 SaaS 集成插件：GitHub、Playwright、Salesforce、HubSpot、Zoom、X 等",
-        "提供 create-plugin 脚手架与校验工具，以及 Cursor TypeScript SDK"
+        "提供 Cursor 插件规范与 plugin.json 清单结构",
+        "官方与社区贡献的开发工具类插件（代码审查、并行子代理、SDK 等）",
+        "Google Workspace 等生产力插件",
+        "GitHub、Salesforce、HubSpot 等第三方 SaaS 集成插件",
+        "create-plugin 脚手架与校验工具"
       ],
       "tech_stack": [
         "TypeScript",
-        "Cursor 插件规范（.cursor-plugin/plugin.json）",
+        "Cursor 插件规范",
         "Cursor SDK",
-        "CLI 工具"
+        "CLI"
       ],
-      "highlights": "由 Cursor 官方维护，插件数量多且覆盖开发工作流与大量 SaaS 集成，同时公开插件规范与脚手架，可作为编写自定义 agent 插件的参考范本。",
-      "target_audience": "希望为 Cursor 开发或集成插件的开发者，以及想用 AI agent 打通内部工具与第三方 SaaS 的团队。",
+      "highlights": "由 Cursor 官方维护，插件数量多且分类清晰，既包含 agent 工作流编排类插件，也覆盖大量主流 SaaS 集成，可作为插件开发与 agent 工作流设计的参考。",
+      "target_audience": "希望扩展 Cursor 能力的开发者、构建 agent 工作流与插件生态的工程师，以及需要将 SaaS 工具接入编码 agent 的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 27760,
+    "stars_at_analysis": 33522,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-26T00:14:39+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "temporalio/temporal": {
@@ -2554,32 +2557,31 @@
   },
   "kubernetes/kubernetes": {
     "analysis": {
-      "one_liner": "生产级容器编排与调度系统，用于跨多主机部署、维护和扩缩容容器化应用。",
+      "one_liner": "生产级容器编排与调度系统，用于跨主机部署、维护和扩展容器化应用。",
       "core_features": [
         "跨多主机管理容器化应用的部署与维护",
         "提供应用扩缩容的基础机制",
-        "容器调度与编排能力",
-        "支持以 Go 或 Docker 环境从源码构建",
-        "由 CNCF 托管并具备完整社区治理与路线图流程"
+        "基于 Borg 经验与社区最佳实践构建",
+        "由 CNCF 托管，具备成熟社区治理与发布流程",
+        "支持以 Go 或 Docker 环境从源码构建"
       ],
       "tech_stack": [
         "Go",
         "Docker",
-        "CNCF 生态",
-        "Make 构建工具"
+        "CNCF 生态"
       ],
-      "highlights": "源自 Google 十余年大规模生产经验（Borg 系统）并结合社区最佳实践，是云原生领域事实标准，拥有庞大的社区、治理体系与生态。",
-      "target_audience": "需要大规模部署与管理容器化应用的平台工程师、SRE、云原生基础设施开发者，以及希望深入学习容器编排系统设计与 Go 工程实践的学习者。",
+      "highlights": "源自 Google 十五年大规模生产经验（Borg）并结合社区实践，是云原生领域事实标准的容器编排平台，社区治理与发布流程成熟。",
+      "target_audience": "需要大规模容器编排与集群管理的平台工程师、SRE、云原生基础设施开发者，以及希望学习生产级分布式系统设计的 Go 开发者。",
       "scores": {
-        "innovation": 5,
+        "innovation": 4,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 127792,
+    "stars_at_analysis": 128060,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-24T00:30:00+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "dora-rs/dora": {
@@ -2618,13 +2620,13 @@
   },
   "spring-projects/spring-framework": {
     "analysis": {
-      "one_liner": "Spring Framework 是 Java 企业级应用开发的基础框架，也是所有 Spring 项目的基石。",
+      "one_liner": "Spring Framework 是 Java 企业级应用开发的基础框架，也是整个 Spring 生态的基石。",
       "core_features": [
         "提供 Java 语言之外构建企业级应用所需的完整基础设施",
         "作为所有 Spring 项目的底层基础，支撑多种场景与架构",
-        "提供参考文档、API 参考、Wiki 与指南教程等完整文档体系",
-        "支持从源码构建，并配有 GitHub Actions 持续集成流程",
-        "提供微基准测试相关资源"
+        "提供参考文档、API 参考、指南与教程等完整文档体系",
+        "包含微基准测试与持续集成构建流程",
+        "以 Apache 2.0 协议开源发布"
       ],
       "tech_stack": [
         "Java",
@@ -2632,18 +2634,18 @@
         "GitHub Actions",
         "Develocity"
       ],
-      "highlights": "生态地位极其核心，是整个 Spring 家族的基础，拥有超 6 万 Star 与近 4 万 Fork，文档与社区资源非常完善。",
-      "target_audience": "需要构建企业级 Java 应用的后端开发者，以及希望深入理解框架底层机制与源码的进阶工程师。",
+      "highlights": "Java 企业级开发的事实标准框架，拥有超过 6 万 Star 和近 4 万 Fork，是整个 Spring 生态的根基，文档与社区资源极其丰富。",
+      "target_audience": "Java 后端开发者、企业级应用架构师，以及希望深入理解框架设计与源码的进阶开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 60392,
+    "stars_at_analysis": 60388,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-24T00:30:00+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "onyx-dot-app/onyx": {
@@ -2838,13 +2840,13 @@
   },
   "apache/iceberg": {
     "analysis": {
-      "one_liner": "高性能开源表格式，为大数据分析提供可靠SQL表语义并支持多引擎并发访问",
+      "one_liner": "Apache Iceberg 是面向超大规模分析表的高性能开放表格式，支持多引擎并发安全读写同一张表。",
       "core_features": [
-        "高性能大规模分析表格式规范",
-        "支持Spark、Trino、Flink、Presto、Hive、Impala等多引擎同时安全读写同一张表",
-        "提供Java参考实现及Parquet、ORC、Avro、Arrow等数据文件支持",
-        "模块化集成Hive Metastore与各计算引擎",
-        "稳定的格式规范并持续迭代新特性"
+        "高性能开放表格式，为大数据分析表提供 SQL 表级别的可靠性与简洁性",
+        "支持 Spark、Trino、Flink、Presto、Hive、Impala 等引擎同时安全操作同一张表",
+        "提供稳定的格式规范，并随版本持续新增特性",
+        "模块化 Java 库，包含 API、核心实现及 Parquet、ORC、Arrow、Hive Metastore 等可选模块",
+        "提供 Spark、Flink、Hive 等引擎集成模块，并有 Go、Python、Rust、C++ 等其他语言实现"
       ],
       "tech_stack": [
         "Java",
@@ -2855,20 +2857,21 @@
         "Parquet",
         "ORC",
         "Avro",
-        "Arrow"
+        "Arrow",
+        "Docker"
       ],
-      "highlights": "作为Apache顶级项目，定义了开放稳定的表格式规范，解决了多计算引擎共享同一份大数据表时的可靠性与并发一致性问题，生态覆盖Java、Go、Python、Rust、C++等多种实现",
-      "target_audience": "构建数据湖与大数据分析平台的数据工程师、计算引擎开发者以及需要多引擎共享表存储的团队",
+      "highlights": "作为 Apache 顶级项目，其格式规范稳定且是其他语言实现的参考实现，多引擎共享同一张表的能力解决了大数据场景下的并发与一致性问题。",
+      "target_audience": "大数据平台与数据湖开发者、需要多引擎共享表的数据工程师，以及希望学习开放表格式设计与实现的后端/数据基础设施工程师。",
       "scores": {
         "innovation": 5,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 9477,
+    "stars_at_analysis": 9536,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-09T15:04:43+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "danny-avila/librechat": {
@@ -3915,35 +3918,34 @@
   },
   "stablyai/orca": {
     "analysis": {
-      "one_liner": "Orca 是一个开源 AI 编程助手工作台，可自备 Claude Code、Codex 等订阅，在桌面、移动端和远程运行多智能体。",
+      "one_liner": "Orca 是一个开源 ADE，让你用自有订阅运行多智能体机器人，支持桌面、移动与远程运行时。",
       "core_features": [
         "在 Slack、Linear、GitHub 中派发任务给机器人，自动产出经过测试的 PR",
-        "支持 Chat UI 与终端 CLI 之间切换，且不丢失上下文",
-        "协调者智能体拆分任务并启动多个工作智能体并行处理",
-        "支持远程服务器、SSH 主机与云端 VM，笔记本休眠时任务继续运行",
-        "移动端接收通知、回复对话；支持 diff 审查、行级批注与 Git 集成"
+        "支持 Chat UI 与终端 CLI 双模式，并可在两者间迁移会话且不丢失上下文",
+        "协调者智能体拆分任务并启动多个工作智能体，汇总结果",
+        "支持远程 Orca Server、SSH 主机与云端 VM，笔记本休眠时任务继续运行",
+        "移动端接收通知并回复，配合 diff 审阅、Git 集成与并行 worktree 隔离环境"
       ],
       "tech_stack": [
         "TypeScript",
-        "Electron/桌面应用（macOS、Windows、Linux）",
-        "iOS/Android 移动端",
-        "Claude Code",
-        "Codex",
+        "桌面端应用（macOS/Windows/Linux）",
+        "移动端应用（iOS/Android）",
+        "SSH 与远程运行时",
         "Git worktree",
-        "SSH/远程运行时"
+        "Slack/Linear/GitHub 集成"
       ],
-      "highlights": "把多个 AI 编程智能体编排进一个 ADE（智能体开发环境），并打通 Slack/Linear/GitHub 入口、移动端通知与远程执行，实现“派发任务—并行执行—审查反馈”的闭环。",
-      "target_audience": "希望用自有 AI 订阅构建多智能体开发流程的工程师、团队技术负责人，以及需要远程或移动端跟进 AI 编码任务的开发者。",
+      "highlights": "把 Claude Code、Codex 等自有订阅的智能体编排成机器人舰队，跨 Slack、手机与远程机器协同工作，并内置 diff 审阅与 Git 工作流闭环。",
+      "target_audience": "希望用自有 AI 订阅构建多智能体自动化开发流程的工程师与团队，以及需要远程/移动端持续跟进任务的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 218659,
+    "stars_at_analysis": 227299,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-28T09:58:01+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "argoproj/argo-cd": {
@@ -4106,33 +4108,34 @@
   },
   "vercel-labs/skills": {
     "analysis": {
-      "one_liner": "面向 AI 编码代理的开放技能生态 CLI，用于发现、安装、同步和管理可复用的代理指令。",
+      "one_liner": "面向开放 Agent 技能生态的命令行工具，用于发现、安装、同步和管理可复用的 Agent 指令。",
       "core_features": [
-        "从 Git 仓库、URL 或本地路径安装技能，支持指定技能与目标代理",
-        "搜索技能目录并支持不安装直接运行单个技能",
-        "通过 skills-lock.json 恢复、校验与更新已安装技能，含内容哈希与提交锁定",
-        "从 npm 依赖与 package.json 同步技能，并支持脚手架生成 SKILL.md",
-        "支持 70 余种代理（如 Claude Code、Codex、Cursor、OpenCode）及配置校验"
+        "从 Git 仓库、URL 或本地路径安装技能，支持交互式选择与指定技能/Agent",
+        "通过 skills.sh 搜索技能，并可在不安装的情况下直接运行单个技能",
+        "基于 skills-lock.json 恢复与锁定技能，支持内容哈希校验和按 commit 拉取",
+        "从 npm 依赖与 package.json 同步技能，支持更新、检查本地变更与移除",
+        "提供 SKILL.md 脚手架初始化与 YAML 配置查看、编辑和校验"
       ],
       "tech_stack": [
         "TypeScript",
-        "Node.js (>=22.20)",
-        "npm/npx CLI",
-        "SHA-256 锁文件哈希",
-        "YAML 配置"
+        "Node.js (>= 22.20)",
+        "npm / npx",
+        "CLI",
+        "SHA-256 内容哈希",
+        "skills-lock.json 锁文件"
       ],
-      "highlights": "以锁文件和内容哈希保证技能安装的可复现性，并统一适配大量代理工具，形成开放的技能分发与版本管理标准。",
-      "target_audience": "使用 AI 编码代理的开发者、需要团队共享与版本化代理指令的工程团队，以及构建代理技能生态的工具作者。",
+      "highlights": "覆盖 70 多个 Agent 客户端（含 Claude Code、Cursor、Codex、OpenCode 等），以锁文件加内容哈希保证技能可复现，并支持按 commit 精确拉取与离线升级 v1 锁文件，同时提供编程 API。",
+      "target_audience": "使用 AI 编码 Agent 并希望复用、共享和版本化管理 Agent 指令的开发者，以及需要为团队统一技能分发流程的工程团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 44755,
+    "stars_at_analysis": 45881,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "golang/go": {
@@ -4226,13 +4229,13 @@
   },
   "obra/superpowers": {
     "analysis": {
-      "one_liner": "为编码智能体提供可组合技能与完整软件开发方法论的开源框架。",
+      "one_liner": "为编码智能体提供可组合技能与完整软件开发方法论，让代理按规范自主完成开发。",
       "core_features": [
-        "以可组合技能驱动智能体自动触发工作流",
-        "先澄清需求并分段确认规格，再生成实现计划",
+        "技能自动触发，无需额外操作即可让编码代理具备 Superpowers",
+        "先澄清需求并输出可分段审阅的规格说明，再生成实现计划",
         "强调红绿 TDD、YAGNI 与 DRY 的工程实践",
-        "子智能体驱动开发，自动检查与评审任务产出",
-        "支持 Claude Code、Cursor、Codex、Gemini 等多种智能体平台安装"
+        "子代理驱动的开发流程，自动分配任务、检查与评审工作",
+        "支持 Claude Code、Cursor、Codex、Gemini CLI 等多种代理工具安装"
       ],
       "tech_stack": [
         "Shell",
@@ -4240,20 +4243,22 @@
         "Codex 插件",
         "Cursor 插件",
         "Gemini CLI 扩展",
-        "OpenCode 插件"
+        "GitHub Copilot CLI",
+        "OpenCode",
+        "Qwen Code"
       ],
-      "highlights": "把软件工程方法论固化为可自动触发的技能体系，让智能体在动手写代码前先做需求澄清、规格确认与计划拆解，并支持跨多个主流编码智能体平台复用。",
-      "target_audience": "使用编码智能体进行开发的工程师、希望规范 AI 辅助开发流程的团队，以及研究智能体工作流与技能框架的开发者。",
+      "highlights": "把软件工程方法论固化为可组合、可自动触发的技能包，并跨十余种编码代理工具复用，使代理能长时间按计划自主推进开发。",
+      "target_audience": "使用编码智能体进行日常开发的工程师，以及希望为团队建立规范化 AI 辅助开发流程的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 342570,
+    "stars_at_analysis": 346371,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "tauricresearch/tradingagents": {
@@ -4696,33 +4701,33 @@
   },
   "clash-verge-rev/clash-verge-rev": {
     "analysis": {
-      "one_liner": "基于 Tauri 的跨平台 Clash Meta 图形客户端，提供定制化代理体验。",
+      "one_liner": "基于 Tauri 的跨平台 Clash Meta 桌面代理客户端，提供现代化图形界面。",
       "core_features": [
-        "内置 Clash.Meta(mihomo) 内核并支持切换 Alpha 版本内核",
-        "简洁美观的界面，支持自定义主题颜色、代理组/托盘图标与 CSS 注入",
+        "内置 Clash.Meta(mihomo) 内核并支持切换 Alpha 内核",
+        "简洁美观的界面，支持自定义主题色、代理组/托盘图标与 CSS 注入",
         "配置文件管理与增强（Merge 和 Script），带语法提示",
         "系统代理与守卫、TUN 虚拟网卡模式",
-        "可视化节点和规则编辑，支持 WebDav 配置备份与同步"
+        "可视化节点与规则编辑，WebDAV 配置备份同步"
       ],
       "tech_stack": [
-        "Tauri 2",
         "Rust",
-        "TypeScript",
+        "Tauri 2",
+        "Clash.Meta(mihomo)",
         "Vite",
-        "Clash.Meta(mihomo)"
+        "pnpm"
       ],
-      "highlights": "使用 Rust 与 Tauri 2 构建，体积小性能强，跨 Windows、macOS、Linux 三平台；配置增强与可视化编辑能力完善，且不收集用户数据、配置日志仅存本地。",
-      "target_audience": "需要跨平台代理管理工具的普通用户，以及希望学习 Tauri 桌面应用开发与代理内核集成的开发者。",
+      "highlights": "Rust + Tauri 2 带来轻量高性能的桌面体验，内置 mihomo 内核并支持 TUN 模式与配置增强，跨 Windows/macOS/Linux 三平台，社区活跃度高。",
+      "target_audience": "需要在桌面端管理 Clash 代理规则、追求轻量高性能 GUI 的开发者与进阶用户。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 165579,
+    "stars_at_analysis": 169276,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-18T08:28:41+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "bazelbuild/bazel": {
@@ -4756,13 +4761,13 @@
   },
   "earthtojake/text-to-cad": {
     "analysis": {
-      "one_liner": "用 AI 代理以 Python 脚本生成可制造的 3D 模型与工程图纸",
+      "one_liner": "用 AI 智能体通过 Python 脚本生成并校验实体产品的 3D 模型",
       "core_features": [
-        "通过代理生成零件与装配体，导出 STEP、STL、3MF、GLB 及 DXF 轮廓",
-        "支持隐式建模（SDF）与参数滑块实时预览",
-        "KiCad 电路板设计、ERC/DRC 检查与制造文件导出",
-        "制造可行性检查、CalculiX 应力分析与工程图纸生成",
-        "Blender 渲染、3D 打印切片与钣金/CNC 加工服务对接"
+        "以 build123d 与 OpenCASCADE 编写零件和装配体，导出 STEP、STL、3MF、GLB 及 DXF 轮廓",
+        "支持隐式建模（SDF）、KiCad 电路板设计与 ERC/DRC 检查",
+        "制造可行性检查、CalculiX 应力分析、工程图纸与 Blender 渲染",
+        "对接 3D 打印切片与钣金、CNC 加工服务，并生成机器人仿真描述文件",
+        "以插件形式接入 Claude Code、Codex、Cursor 等二十余种智能体应用"
       ],
       "tech_stack": [
         "Python",
@@ -4774,18 +4779,18 @@
         "OrcaSlicer",
         "uv"
       ],
-      "highlights": "把文本到 CAD 做成可插拔的代理技能体系，覆盖建模、制造校验、仿真、渲染到下单的完整链路，并兼容大量主流 AI 编程代理",
-      "target_audience": "希望用 AI 代理做机械设计、硬件原型与制造的工程师，以及构建 CAD 类代理技能的开发者",
+      "highlights": "把 CAD 建模、制造校验、应力分析、出图渲染与加工下单串成智能体可调用的本地工作流，模型以可复现的 Python 脚本形式存在",
+      "target_audience": "希望用 AI 智能体完成机械零件与装配体设计、并关注可制造性的硬件工程师、创客与 CAD 开发者",
       "scores": {
-        "innovation": 4,
+        "innovation": 5,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 28783,
+    "stars_at_analysis": 29654,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-15T05:21:05+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "pdone/lx-music-source": {
@@ -4853,9 +4858,9 @@
       "core_features": [
         "基于 SQLite + FTS5 的持久化记忆存储与全文检索",
         "通过 MCP 服务器与多种 AI 编程代理集成",
-        "提供 HTTP API、CLI 和 TUI 多种访问方式",
-        "支持 14 种主流代理的即插即用配置",
-        "单一 Go 二进制、零依赖，支持 macOS/Linux/Windows"
+        "提供 HTTP API、CLI 与 TUI 多种交互方式",
+        "单一 Go 二进制、零外部依赖，支持 macOS/Linux/Windows",
+        "支持 14 种代理配置目标及任意 MCP 兼容代理"
       ],
       "tech_stack": [
         "Go",
@@ -4866,18 +4871,18 @@
         "CLI",
         "TUI"
       ],
-      "highlights": "代理无关的单一 Go 二进制，零依赖即可为多种 AI 编程代理赋予跨会话持久记忆，同时提供 MCP、HTTP、CLI、TUI 多入口，部署简单。",
-      "target_audience": "使用 AI 编程代理并希望其跨会话记住项目上下文的开发者，以及需要为代理构建记忆层的基础设施开发者。",
+      "highlights": "代理无关的单二进制设计，零依赖即可为 AI 编程代理提供跨会话记忆，并同时覆盖 MCP、HTTP、CLI 与 TUI 多种接入方式。",
+      "target_audience": "使用 AI 编程代理、希望解决跨会话上下文丢失问题的开发者，以及需要为多代理统一记忆层的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 8530,
+    "stars_at_analysis": 8773,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-12T01:39:25+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "ibotpeaches/apktool": {
@@ -5058,34 +5063,34 @@
   },
   "apache/doris": {
     "analysis": {
-      "one_liner": "基于 MPP 架构的高性能实时分析型数据库，支持亚秒级查询与湖仓分析。",
+      "one_liner": "Apache Doris 是基于 MPP 架构的高性能实时分析数据库，兼顾实时报表与湖仓查询加速。",
       "core_features": [
-        "MPP 架构的实时分析数据库，海量数据亚秒级响应",
+        "基于 MPP 架构的亚秒级大规模数据查询响应",
         "支持高并发点查与高吞吐复杂分析两类场景",
         "兼容 MySQL 协议与标准 SQL，可对接多种客户端与 BI 工具",
-        "支持湖仓查询加速、多数据源联邦查询与实时数据处理",
-        "适用于报表分析、即席查询、用户行为分析与日志检索"
+        "支持湖仓查询加速、多数据源联邦查询与实时流批处理",
+        "提供实时报表、即席分析、用户行为分析与日志事件分析等场景能力"
       ],
       "tech_stack": [
         "Java",
         "MPP 分布式架构",
         "MySQL 协议",
         "标准 SQL",
-        "FE/BE 存储计算一体化架构",
+        "FE/BE 存储计算一体架构",
         "BDB JE 元数据同步"
       ],
-      "highlights": "Apache 顶级项目，社区成熟（1.6 万+ Star、4000+ Fork），存储计算一体化架构部署简单，兼顾实时分析与湖仓联邦查询，文档多语言覆盖完善。",
-      "target_audience": "需要构建实时数仓、BI 报表与湖仓分析平台的数据工程师、后端与大数据开发人员。",
+      "highlights": "存储计算一体架构仅需 FE 与 BE 两类进程，部署维护简单；FE 支持 Master/Follower/Observer 多角色高可用，兼顾实时分析与湖仓联邦查询。",
+      "target_audience": "需要构建实时数仓、报表分析、即席查询与湖仓加速的数据平台工程师、数据仓库开发者及 BI 分析人员",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 16339,
+    "stars_at_analysis": 16389,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-24T00:30:00+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "viarotel-org/escrcpy": {
@@ -5217,12 +5222,12 @@
   },
   "nab138/iloader": {
     "analysis": {
-      "one_liner": "面向 iOS 用户的图形化侧载工具，可一键安装 SideStore 并导入配对文件。",
+      "one_liner": "一款用户友好的 iOS 侧载工具，可一键安装 SideStore 并管理配对文件。",
       "core_features": [
         "一键安装 SideStore 或 LiveContainer+SideStore，自动导入证书与配对文件",
-        "支持导入任意 IPA 安装到 iOS 设备",
-        "针对常见错误提供智能修复建议",
-        "管理 StikDebug、SideStore 等应用中的配对文件",
+        "导入任意 IPA 安装到 iOS 设备",
+        "智能错误提示，帮助排查常见问题",
+        "管理 StikDebug、SideStore、Protokolle 等应用的配对文件",
         "查看并吊销开发证书与 App ID"
       ],
       "tech_stack": [
@@ -5234,18 +5239,18 @@
         "idevice",
         "isideload"
       ],
-      "highlights": "把原本依赖命令行的 iOS 侧载流程（配对、签名、安装）封装成跨平台桌面应用，并内置多语言与错误诊断，大幅降低普通用户的使用门槛。",
-      "target_audience": "需要在 iOS 设备上侧载应用、但不想折腾命令行的普通用户，以及关注 Tauri 跨平台桌面开发与 iOS 设备通信协议的开发者。",
+      "highlights": "基于 Tauri 的跨平台桌面应用，把原本繁琐的 iOS 侧载流程（证书、配对文件、IPA 安装）封装成图形化操作，并内置智能错误建议与多语言支持，社区活跃度高。",
+      "target_audience": "需要在 Windows/macOS/Linux 上为 iOS 设备侧载应用的开发者与普通用户，以及想学习 Tauri 跨平台桌面开发与 iOS 设备通信的工程师。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
-        "learning_value": 3
+        "learning_value": 4
       }
     },
-    "stars_at_analysis": 4831,
+    "stars_at_analysis": 6531,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-12T09:56:52+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "navidrome/navidrome": {
@@ -5691,31 +5696,33 @@
   },
   "usememos/memos": {
     "analysis": {
-      "one_liner": "一款可自托管的开源轻量笔记工具，以时间线形式快速记录 Markdown 短笔记并支持搜索与分享。",
+      "one_liner": "开源可自托管的轻量笔记应用，以个人时间线记录日常想法并掌控数据。",
       "core_features": [
-        "以时间线形式快速记录 Markdown 短笔记，无需标题和文件夹",
-        "通过搜索、标签筛选或日期回溯查找笔记，支持置顶与保存筛选视图",
-        "笔记默认私密，可设置为登录用户可见或公开分享",
-        "支持自托管部署，零遥测，数据可完整导出",
-        "提供浏览器扩展 Web Clipper，可将网页内容保存为带来源链接的 Markdown"
+        "支持单句或长文 Markdown 笔记",
+        "按时间线展示笔记并用标签关联主题",
+        "数据自托管，可自行备份与迁移",
+        "可控制笔记私密、分享给亲友或公开发布",
+        "支持共享空间多人协作并保留各自笔记"
       ],
       "tech_stack": [
         "Go",
         "Docker",
-        "Markdown"
+        "Markdown",
+        "REST API",
+        "MCP server"
       ],
-      "highlights": "以「写优先」的极简时间线交互降低记录门槛，同时强调数据自持与零遥测，配合 MIT 开源许可和完整导出能力，兼顾轻量与隐私。",
-      "target_audience": "希望自托管个人笔记、注重数据隐私与数据所有权的开发者及技术爱好者。",
+      "highlights": "以极简时间线形态替代复杂笔记系统，Docker 一键部署且数据完全自持，并提供 Web Clipper、Telegram 集成与 API/MCP 扩展能力。",
+      "target_audience": "希望自托管个人知识库、注重数据隐私，或需要轻量笔记与开放 API 集成的开发者与个人用户。",
       "scores": {
         "innovation": 3,
-        "practicality": 4,
-        "learning_value": 3
+        "practicality": 5,
+        "learning_value": 4
       }
     },
-    "stars_at_analysis": 63834,
+    "stars_at_analysis": 65406,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-10-16T07:19:26+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "rust-lang/rust": {
@@ -6008,13 +6015,13 @@
   },
   "google/skills": {
     "analysis": {
-      "one_liner": "面向 Google 产品与技术的 Agent Skills 集合，覆盖 Google Cloud 与 AI/ML 场景。",
+      "one_liner": "为 Google 产品与技术提供 Agent Skills 集合，覆盖 Google Cloud 等场景。",
       "core_features": [
-        "提供 Google Cloud 入门、IAM 认证与基础架构搭建技能",
-        "覆盖多产品解决方案架构工作流，如 RAG、混合搜索、事件驱动解耦",
-        "包含 AI/ML 技能，涵盖 Gemini API、Agent Platform、Genkit 与模型调优",
-        "提供基础设施运维技能，如 Compute Engine、Cloud Storage、Filestore 排障",
-        "支持通过 npx 命令安装、选择与更新技能"
+        "通过 npx skills add 一键安装并选择技能与目标 Agent",
+        "支持 npx skills update 更新已安装技能并清理过时技能",
+        "提供 Google Cloud 入门、IAM 认证授权与解决方案架构等技能",
+        "覆盖 AI/ML、Agent Platform、Gemini API、Genkit 等技能",
+        "覆盖计算、存储、网络等基础设施运维与故障排查技能"
       ],
       "tech_stack": [
         "Python",
@@ -6022,23 +6029,20 @@
         "npx",
         "Google Cloud",
         "Gemini API",
-        "Genkit",
-        "BigQuery",
-        "GKE",
-        "AlloyDB"
+        "Genkit"
       ],
-      "highlights": "由 Google 官方维护，将大量 Google Cloud 与 AI 场景沉淀为可被 Agent 直接调用的技能，覆盖从入门到架构设计与故障排查的完整链路。",
-      "target_audience": "使用 Google Cloud 与 Gemini 生态的开发者、云架构师，以及希望为 AI Agent 扩展 Google 技术能力的工程师。",
+      "highlights": "由 Google 官方维护，技能数量多且覆盖从入门到多产品解决方案、AI/ML 与基础设施运维的完整场景，并配有统一的安装与更新命令行流程。",
+      "target_audience": "使用 Google Cloud 与 Google AI 技术栈、希望为 AI Agent 配置领域技能的开发者与解决方案架构师。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 26911,
+    "stars_at_analysis": 28026,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "openobserve/openobserve": {
@@ -6944,32 +6948,33 @@
   },
   "termux/termux-app": {
     "analysis": {
-      "one_liner": "Termux 是 Android 上的终端模拟器与 Linux 环境，可通过包扩展功能。",
+      "one_liner": "Android 上的终端模拟器与 Linux 环境，可通过软件包扩展。",
       "core_features": [
-        "Android 终端模拟器与 Linux 环境",
-        "通过包管理系统安装和扩展软件包",
+        "Android 终端模拟与 Linux 环境",
+        "内置 bootstrap 最小软件包环境",
+        "通过 pkg/apt 管理可安装软件包",
         "提供 API、Boot、Float、Styling、Tasker、Widget 等插件应用",
-        "支持从 F-Droid 与 GitHub 等渠道安装 APK",
-        "包含 bootstrap 最小包以启动可用 shell 环境"
+        "支持 F-Droid 与 GitHub 等多渠道分发"
       ],
       "tech_stack": [
         "Java",
         "Android",
         "GitHub Actions",
-        "F-Droid"
+        "JitPack",
+        "Gradle"
       ],
-      "highlights": "在 Android 上提供完整 Linux 终端环境，并通过插件生态与包管理扩展能力，社区规模大、Star 数高。",
-      "target_audience": "需要在 Android 设备上使用命令行与 Linux 环境的开发者、运维人员及技术爱好者。",
+      "highlights": "近 6.8 万 Star 的成熟项目，把完整 Linux 命令行环境带到 Android，并通过插件生态与软件包仓库持续扩展能力。",
+      "target_audience": "需要在 Android 设备上进行命令行开发、脚本自动化或 Linux 环境实验的开发者与高级用户。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 67619,
+    "stars_at_analysis": 68302,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-22T09:10:42+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "tech-leads-club/agent-skills": {
@@ -8542,11 +8547,11 @@
     "analysis": {
       "one_liner": "Rust 原生、事件驱动的生产级多资产多场所交易引擎，Python 作为策略控制面。",
       "core_features": [
-        "Rust 核心事件驱动运行时，支持研究、回测与实盘统一架构",
-        "Python 通过 PyO3 绑定作为策略逻辑与编排控制面",
-        "多场所多资产适配器，支持 REST/WebSocket 接入",
-        "纳秒级分辨率回测，支持多场所、多策略并行",
-        "高级订单类型与条件触发（IOC/FOK/GTC/OCO/OCO 等）"
+        "Rust 核心事件驱动运行时，支持研究、确定性回测与实盘执行统一架构",
+        "Python 控制面（PyO3 绑定）编写策略与配置，同一策略代码可跨回测与实盘运行",
+        "多资产多场所支持，通过模块化适配器接入任意 REST API 或 WebSocket 数据源",
+        "高级订单类型与执行指令（IOC/FOK/GTC/GTD、post-only、reduce-only、冰山单、OCO/OUO/OTO）",
+        "纳秒级分辨率回测，支持多场所、多标的、多策略并行及自定义数据"
       ],
       "tech_stack": [
         "Rust",
@@ -8557,50 +8562,51 @@
         "Redis",
         "Docker"
       ],
-      "highlights": "同一套策略与执行算法代码可在回测与实盘间复用，减少部署差异；Rust 保证性能与线程安全，Python 提供策略开发灵活性。",
-      "target_audience": "量化交易开发者、需要从研究到实盘统一架构的策略工程师，以及构建多场所交易系统的团队。",
-      "scores": {
-        "innovation": 4,
-        "practicality": 5,
-        "learning_value": 5
-      }
-    },
-    "stars_at_analysis": 32706,
-    "prompt_version": "v1",
-    "model": "deepseek-chat",
-    "analyzed_at": "2026-12-24T00:30:00+00:00",
-    "readme_available": true
-  },
-  "jundot/omlx": {
-    "analysis": {
-      "one_liner": "面向 Apple Silicon 的 LLM 推理服务器，支持连续批处理与 SSD 分层缓存，可从 macOS 菜单栏管理。",
-      "core_features": [
-        "连续批处理与内存/SSD 分层 KV 缓存，跨请求复用上下文",
-        "macOS 菜单栏应用与 Web 管理面板，实时监控、模型管理与聊天",
-        "兼容 OpenAI 接口，支持文本 LLM、VLM、OCR、Embedding 与 Reranker",
-        "实验性多 Mac 分布式推理与 Prefill 加速",
-        "Homebrew 与源码安装，支持自定义 Metal 内核与 MCP 扩展"
-      ],
-      "tech_stack": [
-        "Python 3.11-3.13",
-        "MLX",
-        "Metal 自定义内核",
-        "macOS 菜单栏应用",
-        "OpenAI 兼容 API",
-        "Homebrew"
-      ],
-      "highlights": "将连续批处理与 SSD 冷缓存结合，使本地模型在长对话与编码工具场景下更实用，并提供菜单栏一键管理体验。",
-      "target_audience": "在 Apple Silicon Mac 上部署本地 LLM 服务的开发者，以及需要为编码助手提供本地推理后端的用户。",
+      "highlights": "用 Rust 原生核心消除研究用 Python 向量化与生产用编译语言事件驱动之间的割裂，同一策略与执行算法代码可在回测和实盘间复用，减少部署偏差；同时保持资产类别无关与适配器可扩展。",
+      "target_audience": "量化交易开发者、需要将策略从研究平滑迁移到实盘的团队，以及构建多场所做市或跨场所策略的工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 26160,
+    "stars_at_analysis": 33018,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "jundot/omlx": {
+    "analysis": {
+      "one_liner": "面向 Apple Silicon 的 LLM 推理服务器，支持连续批处理与 SSD 分层 KV 缓存，可从 macOS 菜单栏管理。",
+      "core_features": [
+        "连续批处理与内存/SSD 分层 KV 缓存，跨请求复用历史上下文",
+        "macOS 菜单栏应用与 Web 管理面板，支持实时监控、模型管理与聊天",
+        "自动发现并服务 LLM、VLM、OCR、Embedding 与 Reranker 模型",
+        "提供 OpenAI 兼容 API 与内置聊天界面，支持 CLI 与 Homebrew 服务管理",
+        "实验性多 Mac 分布式推理与 Prefill 加速"
+      ],
+      "tech_stack": [
+        "Python 3.11-3.13",
+        "Apple Silicon / MLX",
+        "Metal 自定义内核",
+        "macOS 菜单栏应用",
+        "Homebrew",
+        "OpenAI 兼容 API",
+        "MCP"
+      ],
+      "highlights": "将连续批处理与跨内存/SSD 的 KV 缓存持久化结合，使本地模型在长对话与工具调用场景下更实用，同时以菜单栏应用降低部署与管理门槛。",
+      "target_audience": "在 Apple Silicon Mac 上部署本地 LLM 服务的开发者，以及需要 OpenAI 兼容接口接入 Claude Code 等工具的工程师。",
+      "scores": {
+        "innovation": 4,
+        "practicality": 4,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 26617,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "zenbu-labs/terminal-browser": {
@@ -8829,31 +8835,30 @@
   },
   "poteto/hiring-without-whiteboards": {
     "analysis": {
-      "one_liner": "一份收录不采用白板面试的公司与团队清单，倡导贴近真实工作的面试方式。",
+      "one_liner": "收录不采用白板面试的公司与团队清单，倡导贴近真实工作的面试方式。",
       "core_features": [
-        "按字母分组列出不进行白板面试的公司与团队",
-        "标注公司所在地、远程情况及具体面试流程",
-        "提供面试方式建议文档，倡导真实问题与结对编程",
-        "支持通过 PR 提交新增公司或移除名不副实的公司",
-        "附有相关讨论与延伸阅读链接"
+        "按字母索引的公司与团队清单，标注地点与面试流程",
+        "说明白板面试的替代方案，如结对编程与回家作业",
+        "提供面试改进建议文档与相关讨论阅读链接",
+        "支持通过 PR 提交新增公司或移除体验不符的公司"
       ],
       "tech_stack": [
         "JavaScript",
         "Markdown",
-        "GitHub PR 协作流程"
+        "GitHub PR 协作"
       ],
-      "highlights": "以社区众包方式维护，规模庞大且持续更新，为求职者提供可验证的面试流程参考，同时推动招聘实践改进。",
-      "target_audience": "正在求职、希望避开算法题面试的开发者，以及关注招聘流程改进的招聘方与团队负责人。",
+      "highlights": "以社区众包方式维护，规模庞大且持续更新，是求职者筛选面试风格与招聘方改进流程的实用参考。",
+      "target_audience": "正在求职的开发者、关注招聘流程的工程管理者与招聘人员。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 3
       }
     },
-    "stars_at_analysis": 54383,
+    "stars_at_analysis": 54986,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-18T08:28:41+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "weave-os/router": {
@@ -8985,36 +8990,34 @@
   },
   "skyhook-io/radar": {
     "analysis": {
-      "one_liner": "开源 Kubernetes 可视化 UI，内置 MCP 服务器供 AI 代理诊断集群问题。",
+      "one_liner": "开源 Kubernetes 可视化界面，内置 MCP 服务器供 AI 代理排查集群故障。",
       "core_features": [
-        "问题队列与拓扑视图，定位故障资源及其关联关系",
-        "事件时间线与资源变更差异记录，支持 SQLite/Postgres 持久化",
-        "内置 MCP 服务器，让 AI 代理读取集群数据并执行 AI 调查",
-        "覆盖 Helm、GitOps、实时流量、审计、容量与升级影响等视图",
-        "单二进制运行，支持 kubectl 插件、桌面应用与 Helm 集群部署"
+        "Issues 问题队列与 Topology 拓扑视图，定位故障根因",
+        "Timeline 事件时间线，追踪资源变更与回滚差异",
+        "内置 MCP 服务器，让 AI 代理共享同一份集群实时图谱",
+        "Helm、GitOps、实时服务流量与集群审计等运维视图",
+        "单二进制运行，可作为 kubectl 插件或 Helm 集群内部署"
       ],
       "tech_stack": [
         "Go",
-        "Kubernetes API",
-        "MCP",
-        "SSE",
+        "Kubernetes API 与 Informers",
+        "Server-Sent Events (SSE)",
+        "Model Context Protocol (MCP)",
         "Helm",
-        "SQLite",
-        "Postgres",
-        "OIDC"
+        "SQLite/Postgres 时间线存储"
       ],
-      "highlights": "把 UI、MCP 服务器与 AI 调查统一在同一份实时集群数据模型上，单二进制、无需账号、数据留在本地，并支持大规模集群与离线环境。",
-      "target_audience": "需要排查 Kubernetes 集群故障的 SRE 与平台工程师，以及希望让 AI 代理基于集群上下文做诊断的开发者。",
+      "highlights": "仪表盘与 MCP 服务器共享同一实时资源图谱，AI 代理可直接复用人类看到的证据；单二进制、无需在集群内安装、支持离线环境，并声称在数万 Pod 规模集群上保持性能。",
+      "target_audience": "需要快速排查 Kubernetes 故障的运维与平台工程师，以及希望让 AI 代理接入集群诊断能力的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 4482,
+    "stars_at_analysis": 4604,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-18T08:28:41+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "languagetool-org/languagetool": {
@@ -9538,32 +9541,33 @@
   },
   "multica-ai/multica": {
     "analysis": {
-      "one_liner": "面向团队的编码智能体共享工作区，把多种 Agent CLI 接入同一看板协作交付。",
+      "one_liner": "为团队打造的编码 Agent 共享工作区，把多个 Agent CLI 接入同一看板协作。",
       "core_features": [
-        "将 Antigravity、Claude Code、Codex、Cursor 等多种编码智能体接入同一共享看板",
-        "以 issue 为单位指派给智能体，自动执行并在评论中提交结果供人工评审",
-        "支持定时任务与 webhook 触发重复性工作，如巡检、审计、依赖升级",
-        "完整执行日志可回放每次工具调用与命令，并支持运行中向智能体追加指令",
-        "支持自托管与自有运行时，智能体在用户自己的机器或服务器上执行"
+        "将 Antigravity、Claude Code、Codex、Cursor 等多种编码 Agent 接入同一共享看板",
+        "以 Issue 形式把任务指派给 Agent，Agent 自主领取并在受控运行时执行并回帖结果",
+        "支持 Autopilots 定时或 Webhook 触发重复性检查、审计与报告",
+        "Projects 与 Lead Agent 将目标拆解为 Issue 并分派给专家 Agent 与 Squad",
+        "支持自托管与自有运行时，可运行在本地机器、构建服务器或云上"
       ],
       "tech_stack": [
         "Go",
-        "Docker",
         "自托管部署",
-        "多编码智能体 CLI 集成"
+        "Agent CLI 集成（Antigravity、Claude Code、Codex、Cursor、Copilot、OpenCode）",
+        "Daemon 运行时",
+        "Webhook 与 Cron 调度"
       ],
-      "highlights": "把分散在各自终端里的编码智能体统一为团队协作成员，意图、运行过程、决策与 diff 都关联到同一 issue，且开源可自托管、无厂商锁定。",
-      "target_audience": "需要多人共享智能体池、混用多种编码智能体 CLI、并希望在自己可控机器上运行智能体的工程团队与平台开发者。",
+      "highlights": "把分散在各自终端里的编码 Agent 统一到团队看板，任务意图、运行过程、决策与 diff 都关联到同一个 Issue，且源码可用、可自托管、无厂商锁定。",
+      "target_audience": "需要多人共享 Agent 池、混用多种 Agent CLI、希望 Agent 运行在自有机器上并保留人工审核环节的团队开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 61455,
+    "stars_at_analysis": 62559,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "nvidia/openshell": {
@@ -9694,34 +9698,34 @@
   },
   "codebuffai/freebuff": {
     "analysis": {
-      "one_liner": "广告支持的免费无限 AI 编程智能体，覆盖桌面、终端、浏览器与全栈部署。",
+      "one_liner": "广告资助的免费无限 AI 编程代理，覆盖桌面、终端、浏览器与全栈部署。",
       "core_features": [
-        "免费无限使用多种编码模型，无需订阅、信用卡或 API Key",
-        "桌面端、CLI、浏览器工作区、iOS/Android 多端可用",
-        "9 个专用子智能体协作完成上下文收集、实现、审查与浏览器测试",
-        "内置全栈托管与部署，支持预览、域名、认证和数据库",
-        "桌面端用 git worktree 隔离并行智能体，可接入本地 Claude Code 与 Codex"
+        "免费无限使用多种编程模型，无需信用卡或 API 密钥",
+        "桌面端、终端 CLI、浏览器工作区及移动端多端协同",
+        "9 个专用子代理分工完成上下文收集、实现、审查与浏览器测试",
+        "内置全栈应用托管、预览、域名、鉴权与数据库支持",
+        "桌面端以 git worktree 隔离并行代理，并支持接入本地 Claude Code 与 Codex"
       ],
       "tech_stack": [
         "TypeScript",
         "Bun",
-        "Docker",
-        "多智能体框架",
+        "npm",
         "MCP",
-        "git worktree"
+        "git worktree",
+        "Docker"
       ],
-      "highlights": "以广告变现支撑免费无限模型调用，并把多端智能体、并行隔离与全栈托管部署整合进同一产品，降低 AI 编程门槛。",
-      "target_audience": "希望零成本使用 AI 编程助手、需要多端协作与快速全栈部署的个人开发者及小团队。",
+      "highlights": "以广告收入支撑免费无限模型调用，并把多端代理、并行隔离与全栈部署托管整合进同一产品，商业模式与工程形态都较独特。",
+      "target_audience": "希望零成本使用 AI 编程代理的个人开发者、需要快速构建并部署全栈应用的团队，以及研究多代理编排与广告变现模式的工程师。",
       "scores": {
         "innovation": 4,
-        "practicality": 5,
+        "practicality": 4,
         "learning_value": 3
       }
     },
-    "stars_at_analysis": 14904,
+    "stars_at_analysis": 15281,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-19T14:21:23+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "synthetichealth/synthea": {
@@ -9788,33 +9792,33 @@
   },
   "everyinc/compound-engineering-plugin": {
     "analysis": {
-      "one_liner": "为 AI 编程代理提供 39 个技能，按头脑风暴、规划、执行、评审、沉淀的闭环组织工程工作。",
+      "one_liner": "为 AI 编码代理提供 34 个技能插件，用头脑风暴、计划、执行、复盘沉淀知识的闭环提升工程效率。",
       "core_features": [
-        "39 个 AI 技能，覆盖头脑风暴、规划、执行、代码评审、文档评审与知识沉淀",
-        "以 ce-brainstorm、ce-plan、ce-work、ce-compound 构成四步复合循环",
-        "将学习成果写入 docs/solutions，供后续规划读取复用",
-        "支持 Claude Code、Cursor、Codex 等 14 种代理宿主安装",
-        "提供 ce-explain、ce-pov 等理解与观点类辅助技能"
+        "提供 34 个技能，覆盖头脑风暴、计划、执行、代码与文档审查、知识沉淀等环节",
+        "以 brainstorm→plan→work→compound 四步循环组织工作流，将学习写入文档供后续复用",
+        "支持 Claude Code、Cursor、Codex 等 14 种代理宿主，提供各自安装方式",
+        "ce-explain 与 ce-pov 等技能可在改动前解释行为、给出独立模型意见",
+        "通过 ce-compound 将经验沉淀到 docs/solutions 目录，供后续计划读取"
       ],
       "tech_stack": [
         "TypeScript",
-        "Claude Code 插件市场",
-        "Cursor 插件市场",
-        "Codex 插件市场",
+        "Claude Code 插件",
+        "Cursor 插件",
+        "Codex 插件",
         "GitHub Actions CI"
       ],
-      "highlights": "强调 80% 精力投入规划与评审、20% 投入执行，并通过 ce-compound 把每次变更的经验固化为可被下一次规划读取的知识，使后续工作持续变轻。",
-      "target_audience": "使用 Claude Code、Cursor、Codex 等 AI 编程代理，希望以结构化流程提升规划、评审与知识复用效率的开发者与团队",
+      "highlights": "把“每次工程工作让下一次更轻松”的理念落成可执行的技能循环，强调 80% 投入在计划与审查，并通过知识沉淀让后续代理复用经验，而非重复踩坑。",
+      "target_audience": "使用 Claude Code、Cursor、Codex 等 AI 编码代理的开发者与团队，尤其是希望规范 AI 协作流程、沉淀工程知识的人群。",
       "scores": {
         "innovation": 4,
-        "practicality": 5,
+        "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 26440,
+    "stars_at_analysis": 26596,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-13T08:43:46+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "web-infra-dev/rspack": {
@@ -10159,13 +10163,13 @@
   },
   "cube-js/cube": {
     "analysis": {
-      "one_liner": "开源语义层，用代码定义指标与维度，通过 SQL、REST、GraphQL 对外提供统一分析接口",
+      "one_liner": "开源语义层，一次定义指标与维度，通过 SQL、REST、GraphQL 供 BI、嵌入式分析与 AI 使用。",
       "core_features": [
-        "用代码定义指标、维度、关联与访问规则，一次定义多处复用",
-        "通过 SQL、REST、GraphQL 标准 API 暴露语义模型",
-        "支持各类 SQL 数据源，包括云数仓、查询引擎与应用数据库",
+        "在代码中统一定义指标、维度、连接与访问规则",
+        "通过 SQL、REST、GraphQL 标准 API 对外暴露语义模型",
+        "支持所有 SQL 数据源，含云数仓、查询引擎与应用数据库",
         "内置关系型缓存引擎，提供亚秒级延迟与高并发",
-        "无头架构，不提供 UI，可自由构建分析体验"
+        "无界面（headless）设计，可自建分析体验"
       ],
       "tech_stack": [
         "Rust",
@@ -10175,7 +10179,7 @@
         "Docker",
         "Node.js"
       ],
-      "highlights": "将语义层从单一 BI 工具中解耦为独立开源组件，同一模型可同时服务 BI、嵌入式分析与 AI 代理，避免重复实现业务逻辑",
+      "highlights": "将原本与单一 BI 平台绑定的语义层开放为独立组件，指标定义一次即可复用于内部 BI、嵌入式分析与 AI 代理，且数据模型与商业版 Cube 双向兼容。",
       "target_audience": "需要自建 BI 或嵌入式分析、希望统一指标口径并服务 AI 代理的数据平台与后端开发者",
       "scores": {
         "innovation": 4,
@@ -10183,10 +10187,10 @@
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 21763,
+    "stars_at_analysis": 21845,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "tracer-cloud/opensre": {
@@ -11004,31 +11008,33 @@
   },
   "open-telemetry/opentelemetry-collector-contrib": {
     "analysis": {
-      "one_liner": "OpenTelemetry Collector 的贡献组件仓库，提供核心仓库之外的可观测性采集组件。",
+      "one_liner": "OpenTelemetry Collector 的贡献组件仓库，提供核心仓库之外的各类采集器组件。",
       "core_features": [
-        "托管不适合放入核心仓库的 Collector 组件",
-        "提供 Jaeger、Prometheus 等组件的 contrib 发行版",
-        "支持用 Collector Builder 自建自定义发行版",
-        "组件按信号分别定义稳定性等级",
-        "支持特性门控与社区或厂商分级维护"
+        "提供不进入核心仓库的 Collector 组件（接收器、处理器、导出器、扩展等）",
+        "组件按信号分别标注稳定性等级（Stable/Alpha/Development 等）",
+        "支持特性门控（feature gates）隐藏未完成的功能",
+        "组件由社区维护者或特定厂商分别提供支持",
+        "可配合 Collector Builder 构建自定义发行版"
       ],
       "tech_stack": [
         "Go",
         "OpenTelemetry Collector",
-        "OpenTelemetry Collector Builder"
+        "OpenTelemetry Collector Builder",
+        "GitHub Actions",
+        "Codecov"
       ],
-      "highlights": "由 OpenTelemetry 官方社区维护，组件生态丰富且支持按需组合构建自定义发行版，是接入各类可观测性数据源的重要扩展集合。",
-      "target_audience": "需要扩展 OpenTelemetry Collector 采集能力、构建自定义发行版或贡献采集组件的可观测性开发者与平台工程师。",
+      "highlights": "作为 OpenTelemetry 官方生态的贡献组件集中地，覆盖大量第三方系统集成，组件级稳定性与支持方标注清晰，是构建自定义 Collector 发行版的主要组件来源。",
+      "target_audience": "需要接入特定数据源或后端的可观测性工程师、希望自建 Collector 发行版的平台团队，以及为 OpenTelemetry 贡献组件的开发者。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 5107,
+    "stars_at_analysis": 5128,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-17T01:27:51+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "tikv/tikv": {
@@ -11249,28 +11255,29 @@
   },
   "apache/cassandra": {
     "analysis": {
-      "one_liner": "Apache Cassandra 是开源分布式事务数据库，支持线性扩展与容错。",
+      "one_liner": "开源分布式事务数据库，在通用硬件或云上实现线性扩展与容错。",
       "core_features": [
-        "分布式事务数据库",
+        "分布式事务支持",
         "线性可扩展性",
-        "在商用硬件或云基础设施上具备容错能力",
-        "在不牺牲性能的前提下运行"
+        "高容错性",
+        "在通用硬件或云基础设施上运行",
+        "不牺牲性能"
       ],
       "tech_stack": [
         "Java"
       ],
-      "highlights": "Apache 顶级项目，社区成熟，Star 与 Fork 数量高，长期被广泛使用。",
-      "target_audience": "需要高可用、可水平扩展分布式数据库的后端与基础设施开发者。",
+      "highlights": "Apache 顶级项目，社区成熟，Fork 数超过 4000，具备大规模生产验证的分布式数据库能力。",
+      "target_audience": "需要高可用、可横向扩展存储的分布式系统开发者与数据库工程师",
       "scores": {
-        "innovation": 3,
+        "innovation": 4,
         "practicality": 5,
-        "learning_value": 4
+        "learning_value": 5
       }
     },
-    "stars_at_analysis": 10203,
+    "stars_at_analysis": 10206,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-24T00:30:00+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": false
   },
   "p1neapplexpress/openflux": {
@@ -11629,32 +11636,33 @@
   },
   "glanceapp/glance": {
     "analysis": {
-      "one_liner": "一个自托管的轻量级仪表盘，将各类信息源聚合到一个界面中展示。",
+      "one_liner": "一个自托管的轻量级仪表盘，把各类信息源聚合到一个可高度定制的界面中。",
       "core_features": [
-        "多种小部件：RSS、Reddit、Hacker News、天气、YouTube、Twitch、行情、Docker 状态、服务器状态等",
-        "通过 YAML 配置布局、页面与部件，支持自定义 CSS 与主题",
-        "轻量高效：低内存占用、极少依赖、单二进制小于 20MB、页面约 1 秒加载",
-        "针对移动设备优化，支持多页面与多标签",
-        "提供社区小部件与预配置页面"
+        "内置 RSS、Reddit、Hacker News、天气、YouTube、Twitch、行情、Docker 状态、服务器统计等多种小组件",
+        "通过 YAML 配置页面、标签页、布局与每个小组件的选项",
+        "支持自定义小组件、自定义 CSS 与多套主题",
+        "单文件二进制（小于 20MB）与小型 Docker 镜像，内存占用低",
+        "针对移动设备优化的响应式界面"
       ],
       "tech_stack": [
         "Go",
         "YAML 配置",
         "原生 JavaScript",
-        "Docker"
+        "Docker",
+        "systemd"
       ],
-      "highlights": "以极小的体积和依赖实现高度可定制的信息聚合仪表盘，配置灵活且开箱即用，适合自托管场景。",
-      "target_audience": "喜欢自托管、注重轻量与可定制性的开发者与家庭服务器用户",
+      "highlights": "在保持极低资源占用的同时提供丰富的内置小组件与高度可定制性，部署方式简单，适合自托管场景。",
+      "target_audience": "喜欢自托管、希望集中查看个人订阅信息与服务器状态的开发者及家庭实验室用户。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 3
       }
     },
-    "stars_at_analysis": 38011,
+    "stars_at_analysis": 38884,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-11-04T09:28:39+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "securo-finance/securo": {
@@ -12034,13 +12042,13 @@
   },
   "carterperez-dev/cybersecurity-projects": {
     "analysis": {
-      "one_liner": "一个包含70个从入门到进阶的网络安全实战项目、认证路线图与学习资源的开源仓库。",
+      "one_liner": "一个汇集70个从入门到进阶的网络安全实战项目、认证路线图与学习资源的开源仓库。",
       "core_features": [
-        "按 Foundations、Beginner、Intermediate、Advanced 四个难度分层组织的网络安全项目",
-        "提供带完整源码的实战工具，如哈希识别、HTTP 头扫描、密码管理器、端口扫描等",
-        "10 条结构化职业认证路线图，覆盖 SOC 分析师、渗透测试、安全工程师等方向",
-        "配套学习资源：工具、课程、认证、社区与框架",
-        "Foundations 层提供单文件项目、大量教学注释与从零讲解的 learn 文档"
+        "按 Foundations、Beginner、Intermediate、Advanced 四个难度分级组织项目",
+        "提供带完整源码的实战安全工具项目，如哈希识别、HTTP 头扫描、密码管理器、端口扫描器",
+        "Foundations 层级采用单文件、重注释、Numpy 风格文档字符串的教学式代码",
+        "包含 10 条认证职业路线图，覆盖 SOC 分析师、渗透测试、安全工程师等方向",
+        "配套工具、课程、认证、社区与框架等学习资源清单"
       ],
       "tech_stack": [
         "Go",
@@ -12050,18 +12058,18 @@
         "Argon2id",
         "AES-GCM"
       ],
-      "highlights": "项目按难度分级且强调教学性，Foundations 层用单文件代码加逐行注释和从零讲解的 learn 文档降低入门门槛，同时附带认证路线图与资源清单，形成从学习到实战的完整路径。",
-      "target_audience": "网络安全初学者、想系统积累实战项目的学生与转行者，以及需要参考实现或教学素材的安全从业者。",
+      "highlights": "项目数量多且难度分层清晰，Foundations 层级以教学注释和从零讲解降低入门门槛，同时提供认证路线图与资源清单，形成从学习到实践的完整路径。",
+      "target_audience": "网络安全初学者、希望系统化学习安全工具开发的开发者，以及需要参考实现或教学素材的安全从业者。",
       "scores": {
         "innovation": 3,
         "practicality": 4,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 10250,
+    "stars_at_analysis": 10628,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "fission-ai/openspec": {
@@ -12190,35 +12198,35 @@
   },
   "nvidia/skillspector": {
     "analysis": {
-      "one_liner": "面向 AI Agent 技能的安全扫描器，在安装前检测漏洞、恶意模式与供应链风险。",
+      "one_liner": "AI Agent 技能安全扫描器，安装前检测漏洞、恶意模式与供应链风险。",
       "core_features": [
-        "支持 Git 仓库、URL、zip、目录或单文件等多种输入格式扫描",
-        "覆盖 17 类共 71 种漏洞模式，含提示注入、数据外泄、提权、供应链、MCP 工具投毒等",
+        "支持扫描 Git 仓库、URL、zip、目录和单文件等多种输入格式",
+        "覆盖 17 类共 71 种漏洞模式，包括提示注入、数据外泄、权限提升、供应链与 MCP 工具投毒",
         "两阶段分析：快速静态分析加可选 LLM 语义评估",
-        "通过 OSV.dev 实时查询依赖 CVE 漏洞",
-        "输出终端、JSON、Markdown、SARIF 报告并给出 0-100 风险评分"
+        "通过 OSV.dev 实时查询依赖漏洞，支持本地快照与内置回退",
+        "输出终端、JSON、Markdown 和 SARIF 报告，并提供 0-100 风险评分与基线误报抑制"
       ],
       "tech_stack": [
-        "Python 3.12+",
-        "YARA",
-        "AST 分析",
-        "LangGraph",
+        "Python 3.12-3.15",
+        "YARA 签名",
+        "AST 与污点追踪",
         "OSV.dev",
-        "MCP",
+        "LLM 语义分析",
+        "MCP 服务",
         "SARIF"
       ],
-      "highlights": "由 NVIDIA 维护，基于 3 万余技能数据集发现 26.1% 存在漏洞、5.2% 疑似恶意，是 NVIDIA Verified Skills 流水线的组成部分，兼具静态与 LLM 语义分析能力。",
-      "target_audience": "使用 Claude Code、Codex、Gemini CLI 等 AI Agent 技能的开发者，以及关注 Agent 供应链安全的团队。",
+      "highlights": "由 NVIDIA 维护并接入其 Verified Skills 流水线，研究数据显示约 26.1% 的技能存在漏洞、5.2% 疑似恶意，检测覆盖面与工程化程度较高。",
+      "target_audience": "使用 Claude Code、Codex CLI、Gemini CLI 等 AI Agent 技能的开发者，以及需要为技能市场或内部技能库建立安全门禁的平台与安全团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 28628,
+    "stars_at_analysis": 31306,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-03T10:21:25+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "nvlabs/cuda-oxide": {
@@ -12450,35 +12458,36 @@
   },
   "unslothai/unsloth": {
     "analysis": {
-      "one_liner": "本地运行与训练大模型和扩散模型的桌面应用与工具链，支持多硬件与多格式。",
+      "one_liner": "本地运行与训练大模型及扩散模型的桌面应用与工具链，支持多硬件与多模型格式。",
       "core_features": [
         "本地运行与训练 LLM、扩散、嵌入、语音等多类模型，支持 GGUF、MLX、FP8、NVFP4 等格式",
-        "微调提速约 2 倍、显存占用降低约 70%，支持 LoRA、QLoRA、全量微调、RL、GRPO、DPO",
-        "自定义内核与 MoE 自动卸载实现高速推理，并提供 OpenAI 兼容 API 服务",
-        "支持 Claude Code、Codex、MCP 等本地智能体接入，含浏览器与桌面操作、沙箱、RAG 与联网搜索",
-        "提供桌面应用、Web 界面与代码版三种使用方式，支持多 GPU 及 NVIDIA、AMD、Intel、CPU、Vulkan 后端"
+        "自定义内核与自动 MoE 卸载实现快速推理，支持多 GPU、NVIDIA、AMD、Intel、CPU 与 Vulkan",
+        "提供 LoRA、QLoRA、全量微调、预训练、RL、GRPO、DPO 等训练方式，宣称 2 倍速度与 70% 显存节省",
+        "内置 Agent 与工具集成（Claude Code、Codex、MCP）、浏览器与电脑操作、沙箱、搜索与 RAG",
+        "支持 OpenAI 兼容 API 服务、局域网与远程访问，以及 GGUF 等格式导出部署"
       ],
       "tech_stack": [
         "Python",
         "PyTorch 生态（LoRA/QLoRA 微调）",
         "GGUF",
         "MLX",
-        "FP8/NVFP4",
+        "FP8 / NVFP4",
+        "Vulkan",
         "Docker",
         "OpenAI 兼容 API"
       ],
-      "highlights": "以极低显存占用和更快微调速度为核心卖点，同时把本地推理、微调、导出部署与智能体接入整合进桌面应用，跨 Windows、macOS、Linux 与多种 GPU/CPU 后端，社区规模与增长都很突出。",
-      "target_audience": "希望在本地或自有硬件上微调与部署大模型的个人开发者、研究者，以及需要私有化推理与智能体工作流的团队。",
+      "highlights": "把本地推理、微调、Agent 工具链与桌面应用整合为一体，覆盖多硬件后端与多模型格式，并强调显存与速度优化。",
+      "target_audience": "希望在本地或自有硬件上运行、微调大模型与扩散模型的开发者、研究者及注重数据隐私的 AI 应用构建者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 84995,
+    "stars_at_analysis": 86123,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "microsoft/power-platform-skills": {
@@ -14061,32 +14070,32 @@
   },
   "trufflesecurity/trufflehog": {
     "analysis": {
-      "one_liner": "在 Git、聊天、日志等来源中发现、分类、验证并分析泄露的凭据。",
+      "one_liner": "在 Git、聊天、日志、文件系统等多处发现、分类、验证并分析泄露的凭据。",
       "core_features": [
-        "多来源发现：扫描 Git、聊天、Wiki、日志、API 测试平台、对象存储和文件系统",
-        "分类超过 800 种密钥类型，并映射到所属身份",
-        "通过实际登录验证密钥是否仍然有效",
-        "对常见泄露凭据类型进行深度分析，了解创建者、可访问资源与权限",
-        "支持 JSON 输出、按组织扫描、排除归档仓库等灵活用法"
+        "多来源秘密发现：支持 Git、聊天、Wiki、日志、对象存储、文件系统等",
+        "凭据分类：可识别并归类 800 多种秘密类型，映射到具体身份",
+        "实时验证：对可分类的秘密尝试登录以确认是否仍然有效",
+        "深度分析：对常见泄露凭据类型进一步探测创建者、可访问资源与权限",
+        "多种输出与集成：支持 JSON 输出、Docker 运行、GitHub 组织扫描等"
       ],
       "tech_stack": [
         "Go",
         "Docker",
-        "Cosign",
+        "Cosign 签名校验",
         "GoReleaser"
       ],
-      "highlights": "不仅发现密钥，还能分类并实际验证密钥是否有效，并支持对常见凭据进行权限与资源分析，显著降低误报。",
-      "target_audience": "安全工程师、DevSecOps 团队、代码审计与渗透测试人员",
+      "highlights": "不仅检测泄露凭据，还能验证其是否仍然有效并分析其权限范围，显著降低误报并判断真实风险。",
+      "target_audience": "安全工程师、DevSecOps 与平台团队、需要做代码仓库与基础设施凭据泄露审计的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 30045,
+    "stars_at_analysis": 30454,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-13T08:43:46+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "zcshou/gogogo": {
@@ -15957,32 +15966,32 @@
   },
   "syncthing/syncthing": {
     "analysis": {
-      "one_liner": "开源持续文件同步工具，在多台计算机之间安全、自动地同步文件。",
+      "one_liner": "开源持续文件同步程序，在多台计算机之间安全、自动地同步文件。",
       "core_features": [
-        "多台计算机之间的持续文件同步",
+        "多设备间持续自动文件同步",
         "以数据安全与防丢失为首要目标",
-        "端到端安全，防止窃听与未授权修改",
-        "自动运行，尽量减少用户交互",
-        "跨平台通用，提供多种图形界面封装"
+        "端到端安全，抵御窃听与篡改",
+        "跨平台运行，支持常见操作系统",
+        "提供多种图形界面实现与 Docker 运行方式"
       ],
       "tech_stack": [
         "Go",
         "Docker",
         "GPG 签名发布",
-        "ECDSA 自动升级机制"
+        "ECDSA 自动升级签名"
       ],
-      "highlights": "以数据安全与防丢失为最高优先级，强调安全、易用、自动化和跨平台可用，并具备签名发布与自动升级机制。",
-      "target_audience": "需要自建私有文件同步方案的个人用户，以及关注 Go 语言分布式同步与安全设计的开发者。",
+      "highlights": "以安全与数据完整性为核心设计目标，强调自动同步、易用与跨平台可用性，社区规模庞大且发布流程有签名校验。",
+      "target_audience": "需要自建私有文件同步方案的开发者与个人用户，以及关注 Go 语言网络同步与安全实现的学习者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 91993,
+    "stars_at_analysis": 92372,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-22T09:10:42+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "topgrade-rs/topgrade": {
@@ -17987,30 +17996,30 @@
   },
   "ashishps1/awesome-system-design-resources": {
     "analysis": {
-      "one_liner": "整理免费系统设计学习资源与面试题，帮助开发者准备系统设计面试。",
+      "one_liner": "免费系统设计学习资源合集，覆盖核心概念与面试题，帮助开发者准备系统设计面试。",
       "core_features": [
-        "按核心概念、网络、API、数据库、缓存等主题分类的资源索引",
-        "分布式系统、微服务与架构模式专题链接合集",
-        "系统设计权衡对比（如一致性、缓存策略、同步异步）",
-        "按难度分级的系统设计面试题（如设计短链、WhatsApp）",
-        "系统设计面试答题框架指引"
+        "按主题分类的系统设计核心概念链接合集",
+        "网络、API、数据库、缓存等基础知识资源",
+        "分布式系统与微服务、架构模式专题",
+        "系统设计权衡对比清单",
+        "按难度分级的系统设计面试题与答题框架"
       ],
       "tech_stack": [
-        "Markdown",
+        "Markdown 文档",
         "Java（仓库主要语言）"
       ],
-      "highlights": "内容体系完整、分类清晰，覆盖从基础概念到面试真题，Star 数极高，是系统设计学习的常用入口。",
-      "target_audience": "准备系统设计面试的后端与架构方向开发者，以及希望系统梳理分布式系统知识的工程师。",
+      "highlights": "内容体系完整、分类清晰，覆盖从基础概念到面试真题，并整合大量免费外部文章与视频资源，社区关注度高。",
+      "target_audience": "准备系统设计面试的后端工程师、架构学习者以及希望系统梳理分布式系统知识的开发者。",
       "scores": {
         "innovation": 2,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 43975,
+    "stars_at_analysis": 44303,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-18T08:28:41+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "esengine/deepseek-reasonix": {
@@ -18964,13 +18973,13 @@
   },
   "iflytek/skillhub": {
     "analysis": {
-      "one_liner": "面向企业的自托管开源 Agent 技能注册中心，支持发布、版本管理与权限治理。",
+      "one_liner": "企业级自托管 Agent 技能注册中心，支持技能包发布、版本管理与权限治理。",
       "core_features": [
-        "技能包发布与语义化版本管理，支持标签与 latest 追踪",
-        "全文检索与按命名空间、下载量、评分、时间筛选发现技能",
-        "团队命名空间与 Owner/Admin/Member 角色及发布策略",
-        "审核治理流程与审计日志，支持 RBAC 权限控制",
-        "CLI 与 REST API 接入，支持 API Token 与 OAuth 账号合并"
+        "技能包发布与语义化版本管理，支持标签与 latest 自动追踪",
+        "全文搜索与按命名空间、下载量、评分、时间过滤发现技能",
+        "团队命名空间与 RBAC 角色（Owner/Admin/Member）及发布策略",
+        "审核治理流程与审计日志，支持全局范围推广审批",
+        "CLI 优先的 REST API、API Token 管理、社交功能（收藏/评分/下载统计）"
       ],
       "tech_stack": [
         "Java 21",
@@ -18980,18 +18989,18 @@
         "S3/MinIO",
         "i18next"
       ],
-      "highlights": "把公开注册中心的体验搬到企业内网，兼顾私有化部署、数据主权与合规审计，并提供 CLI 优先的接入方式与可插拔存储。",
-      "target_audience": "需要在企业内部统一管理和治理 AI Agent 技能包的平台团队、基础设施与安全合规工程师。",
+      "highlights": "面向企业的私有化部署能力，将技能包版本管理、RBAC 权限、审核与审计日志整合为完整治理体系，并支持 Docker/Kubernetes 部署与可插拔存储。",
+      "target_audience": "需要在企业内部私有化管理和治理 Agent 技能包的平台团队、AI 工程团队及 DevOps 工程师。",
       "scores": {
-        "innovation": 3,
+        "innovation": 4,
         "practicality": 4,
         "learning_value": 3
       }
     },
-    "stars_at_analysis": 5582,
+    "stars_at_analysis": 5641,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-19T14:21:23+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "dicklesworthstone/destructive_command_guard": {
@@ -19217,33 +19226,34 @@
   },
   "magnitudedev/magnitude": {
     "analysis": {
-      "one_liner": "开源推理引擎，将模型分层分布到 GPU、内存与 SSD，让普通 Mac 和 PC 也能运行大模型。",
+      "one_liner": "开源推理引擎，将模型权重分布到 GPU、内存与 SSD，让普通 Mac 和 PC 也能运行大模型。",
       "core_features": [
-        "按 GPU 显存、系统内存、NVMe SSD 三层分布模型权重，稀疏 MoE 专家按需预取流式加载",
-        "针对具体芯片自动编译并优化内核，下载模型时完成调优",
-        "自动配置硬件，无需手动调参，并推荐适合本机的模型",
-        "支持并发 Agent 的弹性 KV 内存与共享前缀缓存",
-        "一键接入 Pi、OpenCode、Codex、Claude Code 等 Agent，并提供 OpenAI 兼容 API"
+        "按 GPU 显存、系统内存、NVMe SSD 分层存放并流式预取 MoE 专家权重",
+        "针对用户实际芯片自动编译优化内核，并匹配最佳投机解码草稿模型",
+        "开箱即用，自动探测硬件并推荐模型，无需手动调参",
+        "面向并发智能体设计，支持弹性 KV 内存与共享前缀缓存",
+        "一键接入 Pi、OpenCode、Codex、Claude Code 等智能体，并提供 OpenAI 兼容 API"
       ],
       "tech_stack": [
         "Rust",
         "GGUF 模型格式",
         "Apple Silicon / NVIDIA / AMD / Intel GPU 与 CPU 后端",
-        "macOS / Linux / Windows 桌面应用与 CLI",
-        "Docker"
+        "macOS / Windows / Linux 桌面应用与 CLI",
+        "Docker",
+        "OpenAI 兼容 API"
       ],
-      "highlights": "把 SSD 当作模型权重的第三层存储，通过预测与预取专家实现流式推理，并自动为每台机器编译优化内核，使消费级硬件也能跑超大稀疏 MoE 模型；完全本地运行、Apache 2.0 开源。",
-      "target_audience": "希望在本地私有化运行开源大模型的个人开发者、AI Agent 使用者，以及显存有限但想尝试大参数 MoE 模型的 Mac/PC 用户。",
+      "highlights": "把稀疏 MoE 模型按热度分层放到显存、内存和 SSD，并提前预测预取专家，配合按芯片自动调优的内核与投机解码，使超出显存的大模型能在消费级硬件上运行；同时完全本地、免费开源、无 token 成本。",
+      "target_audience": "希望在本地私有化运行大模型的个人开发者、AI 智能体使用者，以及在消费级 Mac/PC 或仅有 CPU 的机器上部署推理服务的工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 24504,
+    "stars_at_analysis": 26315,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "slackhq/nebula": {
@@ -19280,35 +19290,35 @@
   },
   "oracle/graal": {
     "analysis": {
-      "one_liner": "GraalVM 将应用提前编译为原生可执行文件，实现秒级启动、高性能与低资源占用。",
+      "one_liner": "GraalVM 将应用提前编译为独立原生可执行文件，启动快、性能高、资源占用少。",
       "core_features": [
-        "将 Java 等应用提前编译（AOT）为独立原生二进制文件",
-        "即时启动、无需预热即可达到峰值性能",
-        "作为标准 JDK 在 IDE 中直接使用",
-        "提供 Truffle 语言实现框架与 Graal 编译器",
-        "包含 Native Image、Espresso、GraalWasm、Sulong 等组件"
+        "Native Image 提前编译（AOT）生成独立二进制文件",
+        "Graal 编译器，用 Java 编写的现代多用途编译器",
+        "Truffle 语言实现框架，用于构建语言与工具",
+        "Espresso 元循环 Java 字节码解释器",
+        "Sulong 运行 LLVM 位码、GraalWasm 运行 WebAssembly"
       ],
       "tech_stack": [
         "Java",
         "Graal 编译器",
         "SubstrateVM / Native Image",
         "Truffle 框架",
-        "GraalVM SDK",
         "LLVM（Sulong）",
-        "WebAssembly（GraalWasm）"
+        "WebAssembly（GraalWasm）",
+        "GPLv2 with Classpath Exception"
       ],
-      "highlights": "由 Oracle 主导的成熟开源项目，将 JVM 生态与 AOT 原生编译结合，同时提供多语言运行时框架，社区活跃度高。",
-      "target_audience": "Java/JVM 开发者、云原生与微服务开发者、编译器与语言运行时研究者、多语言运行时开发者。",
+      "highlights": "可作为普通 JDK 在 IDE 中使用，同时提供 AOT 原生编译、多语言运行时与语言实现框架，生态组件丰富。",
+      "target_audience": "需要降低启动延迟与资源占用的 Java 后端开发者，以及构建多语言运行时或编译器的语言与工具开发者。",
       "scores": {
         "innovation": 5,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 21704,
+    "stars_at_analysis": 21779,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-09-22T07:47:07+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "apache/seatunnel": {
@@ -20119,33 +20129,33 @@
   },
   "aquasecurity/trivy": {
     "analysis": {
-      "one_liner": "Trivy 是一款综合安全扫描器，可检测容器、K8s、代码仓库等目标中的漏洞、配置错误与密钥。",
+      "one_liner": "一款综合性安全扫描器，可检测容器、代码仓库、Kubernetes 等目标中的漏洞、配置错误和密钥。",
       "core_features": [
-        "扫描容器镜像、文件系统、Git 仓库、虚拟机镜像与 Kubernetes",
+        "扫描容器镜像、文件系统、Git 仓库、虚拟机镜像和 Kubernetes 等目标",
         "检测已知漏洞（CVE）并生成 SBOM",
-        "发现 IaC 配置错误与不安全配置",
-        "检测敏感信息与密钥泄露",
-        "识别软件许可证信息"
+        "识别 IaC 问题与配置错误",
+        "发现敏感信息与密钥泄露",
+        "检查软件许可证"
       ],
       "tech_stack": [
         "Go",
         "Docker",
         "Kubernetes",
         "GitHub Actions",
-        "VS Code 插件"
+        "Rego"
       ],
-      "highlights": "支持多种扫描目标与多种扫描器，覆盖主流语言、操作系统与平台，并提供丰富的生态集成与多种安装方式。",
-      "target_audience": "从事容器安全、云原生安全、DevSecOps 与 CI/CD 安全集成的开发者与安全工程师。",
+      "highlights": "覆盖目标与扫描器组合广泛，支持主流语言、操作系统和平台，并提供多种安装方式与生态集成，社区活跃度高。",
+      "target_audience": "需要为容器、云原生环境和代码仓库做安全扫描的 DevSecOps 工程师、安全团队及平台开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 41304,
+    "stars_at_analysis": 41521,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "drakkan/sftpgo": {
@@ -21381,34 +21391,36 @@
   },
   "prometheus/prometheus": {
     "analysis": {
-      "one_liner": "Prometheus 是一个云原生监控系统与时序数据库，负责采集指标、查询、展示并触发告警。",
+      "one_liner": "Prometheus 是云原生监控系统与时序数据库，负责指标采集、查询、告警。",
       "core_features": [
         "多维数据模型，时序由指标名与键值维度定义",
-        "PromQL 强大灵活的查询语言",
-        "HTTP 拉取模型采集指标，支持通过网关推送批量任务数据",
-        "基于服务发现或静态配置发现目标",
-        "支持图形化与仪表盘展示，以及层级与水平联邦"
+        "PromQL 查询语言，支持灵活的多维分析",
+        "基于 HTTP 拉取模型采集指标，并可通过网关推送批处理任务数据",
+        "通过服务发现或静态配置发现采集目标",
+        "支持规则评估、告警触发以及多种图形与仪表盘展示方式"
       ],
       "tech_stack": [
         "Go",
         "React",
+        "NodeJS",
+        "npm",
         "Docker",
+        "Make",
         "PromQL",
-        "Makefile",
-        "NodeJS/npm"
+        "protobuf"
       ],
-      "highlights": "CNCF 毕业项目，单节点自治、不依赖分布式存储，配合 PromQL 与拉取模型形成完整的监控与告警闭环，生态与社区规模庞大。",
-      "target_audience": "需要构建云原生与服务监控体系的运维、SRE 及后端开发者，以及希望学习时序数据库与监控系统设计的 Go 开发者。",
+      "highlights": "CNCF 毕业级项目，单节点自治、不依赖分布式存储，配合强大的 PromQL 与拉取模型，已成为云原生监控的事实标准，社区活跃且生态完善。",
+      "target_audience": "需要构建云原生或系统级监控体系的运维与 SRE 工程师、后端与基础设施开发者，以及希望学习时序数据库与监控系统设计的 Go 开发者。",
       "scores": {
         "innovation": 5,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 68503,
+    "stars_at_analysis": 68567,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-22T09:10:42+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "freeok/so-novel": {
@@ -23685,13 +23697,13 @@
   },
   "dbeaver/dbeaver": {
     "analysis": {
-      "one_liner": "免费跨平台通用数据库工具与 SQL 客户端，支持 350+ 数据库驱动。",
+      "one_liner": "免费跨平台通用数据库工具与SQL客户端，支持350多种数据库驱动。",
       "core_features": [
-        "SQL 编辑器与数据编辑器，支持执行计划与 ER 图",
-        "内置 350+ 数据库驱动，兼容任意 JDBC/ODBC 数据库",
-        "数据导出、导入与迁移，以及数据库管理工具与仪表盘",
-        "AI 聊天集成，可生成、分析和优化 SQL 查询",
-        "支持 SSH 隧道、代理、空间数据查看与自定义驱动编辑"
+        "SQL编辑器与数据编辑器、模式编辑器",
+        "ER图、数据导入导出与迁移、执行计划",
+        "350多种数据库驱动开箱即用，支持JDBC/ODBC",
+        "AI聊天集成，可生成、分析和优化SQL",
+        "SSH隧道、代理、空间数据查看与数据库仪表盘"
       ],
       "tech_stack": [
         "Java",
@@ -23705,18 +23717,18 @@
         "JFreeChart",
         "JTS"
       ],
-      "highlights": "插件化 OSGi 架构支撑 130+ 插件，模型层与 UI 层分离可复用于 CloudBeaver；开箱即用覆盖 350+ 数据库驱动，并集成 AI 辅助 SQL 能力。",
-      "target_audience": "需要统一管理多种数据库的开发者、SQL 程序员、数据库管理员与数据分析师。",
+      "highlights": "插件化OSGi架构支撑130多个插件，后端模型与桌面UI分离，可复用于CloudBeaver；社区版即覆盖极广的数据库生态。",
+      "target_audience": "需要跨多种数据库统一管理、编写SQL的开发者、DBA与数据分析人员，以及想学习大型Java桌面插件架构的工程师。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 52786,
+    "stars_at_analysis": 52865,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "pashov/skills": {
@@ -24992,30 +25004,30 @@
     "analysis": {
       "one_liner": "Apache Flink 是支持流批一体的开源分布式数据处理框架。",
       "core_features": [
-        "流优先运行时，同时支持批处理与流处理程序",
-        "Java 中优雅流畅的 DataStream API",
-        "高吞吐与低事件延迟兼备的运行时",
-        "基于 Dataflow 模型支持事件时间与乱序处理",
-        "灵活窗口（时间、计数、会话、自定义触发器）与 exactly-once 容错"
+        "流优先运行时，同时支持流处理与批处理程序",
+        "Java 优雅流畅的 DataStream API",
+        "高吞吐与低事件延迟，支持事件时间与乱序处理",
+        "灵活窗口机制与 exactly-once 容错保证",
+        "内置图计算、机器学习与复杂事件处理库"
       ],
       "tech_stack": [
         "Java",
-        "Maven",
         "Scala",
+        "Maven",
         "Apache Hadoop 生态（YARN、HDFS、HBase）"
       ],
-      "highlights": "流批一体架构、exactly-once 语义、事件时间与灵活窗口、天然背压，以及图计算、机器学习、复杂事件处理等库和丰富的连接器生态。",
-      "target_audience": "需要构建实时流处理或批处理数据管道的大数据与后端开发者，以及学习分布式流计算原理的工程师。",
+      "highlights": "以流处理为核心统一批流，具备事件时间语义、灵活窗口、精确一次容错与自然反压机制，生态集成广泛。",
+      "target_audience": "需要构建大规模实时或批处理数据管道的数据工程师、大数据平台开发者与分布式系统学习者。",
       "scores": {
-        "innovation": 4,
+        "innovation": 5,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 26519,
+    "stars_at_analysis": 26550,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-09T15:04:43+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "llvm/llvm-project": {
@@ -27650,30 +27662,30 @@
   },
   "jean-voila/feurstagram": {
     "analysis": {
-      "one_liner": "一个去除 Reels、信息流和广告但保留私信与快拍的 Android 开源 Instagram 客户端",
+      "one_liner": "一个去除 Reels、信息流和广告，仅保留私信与快拍的 Android 开源 Instagram 客户端。",
       "core_features": [
         "移除 Reels 短视频模块",
-        "移除主信息流与广告内容",
+        "移除信息流与广告内容",
         "保留私信功能",
         "保留快拍功能",
-        "支持可更新的 Android 应用形态"
+        "支持应用更新"
       ],
       "tech_stack": [
         "Java",
         "Android"
       ],
-      "highlights": "通过裁剪 Instagram 的核心浏览模块，保留私信与快拍，提供更克制、无广告的使用体验，且以开源可更新方式分发",
-      "target_audience": "希望减少社交媒体干扰、关注隐私与无广告体验的 Android 用户及对 Android 客户端改造感兴趣的开发者",
+      "highlights": "以精简、去广告的方式重构 Instagram 使用体验，聚焦私信与快拍等核心社交功能，适合关注数字极简与隐私的开发者参考。",
+      "target_audience": "对 Android 客户端开发、社交应用精简改造以及数字极简主义感兴趣的开发者。",
       "scores": {
         "innovation": 3,
         "practicality": 4,
         "learning_value": 3
       }
     },
-    "stars_at_analysis": 1543,
+    "stars_at_analysis": 1659,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-13T08:43:46+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": false
   },
   "citrolabs/ego-lite": {
@@ -28802,13 +28814,13 @@
   },
   "ai-dynamo/dynamo": {
     "analysis": {
-      "one_liner": "面向数据中心的分布式推理编排框架，将多种推理引擎整合为多节点协同系统。",
+      "one_liner": "面向数据中心规模的分布式推理服务编排框架，协调多节点推理引擎。",
       "core_features": [
-        "分离式服务，独立扩展预填充与解码阶段",
-        "KV 感知路由，避免重复预填充计算",
-        "多级 KV 缓存与自动扩缩容",
-        "支持 SGLang、TensorRT-LLM、vLLM 多种后端",
-        "支持多模态、工具调用与推理类负载"
+        "分离式推理服务（Disaggregated Serving）",
+        "智能路由与多级 KV 缓存",
+        "自动扩缩容",
+        "统一编排 SGLang、TensorRT-LLM、vLLM 等推理引擎",
+        "支持 LLM、推理、多模态与视频生成负载"
       ],
       "tech_stack": [
         "Rust",
@@ -28817,18 +28829,18 @@
         "TensorRT-LLM",
         "vLLM"
       ],
-      "highlights": "由 NVIDIA 主导，在推理引擎之上做编排层而非替代引擎，官方数据显示单 GPU 吞吐提升 7 倍、首 token 时间快 2 倍，社区贡献者超 160 人。",
-      "target_audience": "需要在多 GPU 或多节点上部署 LLM 推理、追求低延迟与低 TCO 的推理基础设施与平台开发者",
+      "highlights": "不替代推理引擎，而是作为其上层的编排层，将多个引擎整合为跨节点协同推理系统，兼顾性能与可扩展性。",
+      "target_audience": "需要在多 GPU 或多节点上部署和扩展大模型推理服务的后端与基础设施工程师。",
       "scores": {
-        "innovation": 5,
+        "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 8665,
+    "stars_at_analysis": 8807,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-12T01:39:25+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "wesselkroos/youtube-ambilight": {
@@ -28863,34 +28875,35 @@
   },
   "firecrawl/firecrawl": {
     "analysis": {
-      "one_liner": "为 AI 智能体提供网页搜索、抓取与交互能力的知识基础设施",
+      "one_liner": "为 AI 智能体提供网页搜索、抓取、交互与结构化数据获取的知识基础设施。",
       "core_features": [
-        "将任意网页抓取为干净的 Markdown 或结构化 JSON",
+        "将任意网页抓取为干净的 Markdown、结构化 JSON 或截图",
         "支持网页搜索并返回完整内容",
-        "通过 AI 提示或代码与页面交互，如点击和导航",
-        "自主 Agent 按自然语言描述检索数据并返回来源",
-        "提供本地二进制、云端与自托管三种部署方式，并含 MCP 服务与多语言 SDK"
+        "通过 AI 提示或代码与页面交互，如点击、导航",
+        "Agent 模式无需提供 URL 即可自主搜索并检索信息",
+        "提供本地二进制、云端服务与自托管三种部署方式，并附带多语言 SDK 与 CLI"
       ],
       "tech_stack": [
         "TypeScript",
         "Node.js",
         "Python SDK",
-        "MCP",
+        "MCP 服务器",
         "CLI",
-        "REST API"
+        "REST API",
+        "浏览器自动化"
       ],
-      "highlights": "把网页抓取、搜索、页面交互与自主 Agent 整合为统一 API，同时支持本地、云端和自托管，并可通过 MCP 直接接入现有智能体工具链",
-      "target_audience": "构建 AI 智能体、RAG 应用或需要网页数据采集能力的开发者",
+      "highlights": "一套 API 同时覆盖搜索、抓取、页面交互与自主 Agent，输出为省 token 的 Markdown 或结构化数据，且支持本地运行、云端与自托管，无需注册即可试用。",
+      "target_audience": "构建 AI 智能体、RAG 与数据采集应用的开发者，以及需要自托管网页抓取能力或接入 MCP 的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 223238,
+    "stars_at_analysis": 226801,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "go-chi/chi": {
@@ -29721,12 +29734,12 @@
   },
   "superplanehq/superplane": {
     "analysis": {
-      "one_liner": "开源工作流引擎，用内置编码代理运行器搭建可重复的软件工厂流程。",
+      "one_liner": "开源工作流引擎，用内置编码智能体运行器搭建可验证的软件工厂。",
       "core_features": [
         "用 YAML 定义阶段、指令、检查与审批点的工作流",
-        "内置编码代理运行器，支持计划、实现与验证循环",
-        "检查失败时自动将输出回传给代理进行修正重试",
-        "连接编码代理、源码管理、CI 与评审工具",
+        "内置编码智能体运行器，支持计划、实现与验证循环",
+        "连接智能体、源码管理、CI 与评审工具，不替换现有工程栈",
+        "失败检查结果回传给智能体进行修正重试",
         "可视化追踪任务运行、产物、PR 与成本"
       ],
       "tech_stack": [
@@ -29737,50 +29750,51 @@
         "GitHub 集成",
         "MCP"
       ],
-      "highlights": "把编码代理纳入可版本化、可评审的工程流程，工作流定义随代码存放在仓库中，并支持自托管与自带模型，工具可替换而流程保持稳定。",
-      "target_audience": "希望将编码代理接入团队研发流程的平台工程师、DevOps 与工程效能团队。",
+      "highlights": "把编码智能体纳入可重复、可审计的工程流程，工作流定义随代码版本化并在 PR 中评审，支持自带模型与自托管部署。",
+      "target_audience": "希望将编码智能体接入 CI 与代码评审流程的平台工程师、DevOps 与研发效能团队。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 10592,
+    "stars_at_analysis": 11214,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-18T08:28:41+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "dmtrkovalenko/fframes": {
     "analysis": {
-      "one_liner": "用 Rust 代码渲染视频的框架，主打极快渲染与实时预览。",
+      "one_liner": "用 Rust 代码编写并渲染视频的框架，支持 GPU 加速与实时预览。",
       "core_features": [
-        "每帧以 svgr! 宏返回 SVG 树，用 Rust 函数描述画面",
-        "timeline! 时间轴与缓动动画，支持关键帧插值",
-        "支持音频映射与字幕模块，可做音频可视化",
-        "GPU 着色器图层与 SVG 组合，含 3D 能力",
-        "提供 AI Agent 技能包，便于快速迭代生成视频"
+        "用 Rust 函数返回 SVG 树描述每一帧，通过 svgr! 宏编写画面",
+        "时间轴动画与缓动系统，支持关键帧插值",
+        "原生播放器实时预览，可逐帧步进",
+        "基于 Skia GPU 渲染导出视频，支持 Metal 与 Vulkan",
+        "支持着色器与 3D 场景，以及音频同步"
       ],
       "tech_stack": [
         "Rust",
-        "SVG",
         "Skia",
-        "Metal/Vulkan",
-        "SkSL/Shadertoy 着色器",
-        "crates.io 发布"
+        "SVG",
+        "Metal",
+        "Vulkan",
+        "FFmpeg",
+        "TypeScript/React 编辑器"
       ],
-      "highlights": "渲染速度宣称比 Remotion 快 30 倍以上，并强调面向 AI Agent 的快速迭代与实时预览体验，示例覆盖 3D、着色器、字幕等复杂场景。",
-      "target_audience": "希望用代码程序化生成视频的 Rust 开发者，以及借助 AI Agent 做视频创作与动效实验的开发者。",
+      "highlights": "以代码即视频的方式实现极快的渲染速度，官方基准中 4K SVG 导出比 Remotion 加 FFmpeg 快数十倍，并配套原生预览器与 AI 代理工作流。",
+      "target_audience": "希望用代码生成视频的 Rust 开发者、动效与宣传片制作团队，以及探索 AI 辅助视频创作的人。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 7493,
+    "stars_at_analysis": 8607,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "woheller69/freedroidwarn": {
@@ -30155,40 +30169,39 @@
   },
   "k3s-io/k3s": {
     "analysis": {
-      "one_liner": "轻量级生产可用的 Kubernetes 发行版，单二进制部署，内存占用约为上游一半。",
+      "one_liner": "轻量级、生产可用的 Kubernetes 发行版，单二进制部署，内存占用减半。",
       "core_features": [
         "打包为单个小于 100MB 的二进制文件，一条命令即可安装",
         "默认使用 sqlite3 存储，也支持 etcd3、MariaDB、MySQL、Postgres",
-        "内置 containerd、Flannel、CoreDNS、Traefik、Metrics Server 等组件，可按需禁用或替换",
+        "内置 Containerd、Flannel、CoreDNS、Traefik、Metrics Server 等组件，可按需禁用或替换",
         "通过 websocket 隧道暴露 kubelet API，无需在工作节点开放端口",
-        "自动管理 TLS 证书、节点连接、本地清单实时部署与嵌入式 etcd 集群"
+        "自动管理 TLS 证书、节点连接与嵌入式 etcd 集群，并实时部署本地清单"
       ],
       "tech_stack": [
         "Go",
         "Kubernetes",
-        "containerd",
+        "Containerd",
         "runc",
         "Flannel",
         "CoreDNS",
         "Traefik",
-        "Klipper-lb",
-        "Kube-router",
-        "Helm-controller",
         "Kine",
+        "Helm-controller",
+        "Kube-router",
         "Local-path-provisioner"
       ],
-      "highlights": "完全符合 Kubernetes 一致性认证，同时把内存占用和二进制体积大幅压缩；不修改核心 Kubernetes 功能，仅维护少量补丁，并移除 in-tree 存储驱动与云厂商代码，适合资源受限环境。",
-      "target_audience": "边缘计算、IoT、CI、ARM 设备与嵌入式场景的开发者，以及希望低门槛搭建和运维 Kubernetes 集群的团队。",
+      "highlights": "完全符合 Kubernetes 规范，同时把组件合并进单一进程以降低内存占用，并移除树内存储驱动与云厂商代码以缩小体积；默认配置安全，几乎不依赖操作系统。",
+      "target_audience": "边缘计算、IoT、CI、ARM 设备、嵌入式场景的开发者，以及希望低成本快速搭建 Kubernetes 集群的运维与开发人员。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 34793,
+    "stars_at_analysis": 34867,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "azure/azure-sdk-for-java": {
@@ -30222,34 +30235,32 @@
   },
   "snailclimb/javaguide": {
     "analysis": {
-      "one_liner": "面向 Java 后端开发者的面试与知识体系指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发。",
+      "one_liner": "面向 Java 后端与 AI 全栈开发者的开源面试与学习知识库，覆盖面试准备、源码解析与系统设计。",
       "core_features": [
-        "Java 基础、集合、IO、并发、JVM 等核心知识点与面试题总结",
-        "计算机基础、数据库、分布式、高并发、系统设计等后端通用知识体系",
-        "面试准备指南：学习路线、简历编写、项目经验与面试心态",
-        "提供在线阅读站点与面试突击版本，附精美 PDF 下载",
-        "新增 AI 应用开发面试指南，涵盖 LLM、Agent、RAG、MCP 等"
+        "Java 基础、集合、IO、并发、JVM 等知识点与面试题系统总结",
+        "核心类源码分析，如 ArrayList、HashMap、ConcurrentHashMap、线程池等",
+        "后端面试通关计划、学习路线、简历与项目经验指南",
+        "覆盖 Go、Python、计算机基础、数据库、分布式、高并发与系统设计",
+        "AI 应用开发与 Agent 面试内容，含 LLM、RAG、MCP 等主题"
       ],
       "tech_stack": [
+        "Markdown 文档体系",
         "JavaScript",
-        "Markdown",
-        "VuePress 类静态站点（在线阅读站点）",
-        "Spring Boot",
-        "Java 21",
-        "Spring AI"
+        "静态站点在线阅读",
+        "PDF 面试突击版本"
       ],
-      "highlights": "Star 数超过 15.8 万，是中文 Java 后端面试领域影响力最大的开源知识库之一，内容体系完整且持续更新，并已扩展到 AI 应用开发方向。",
-      "target_audience": "准备 Java 后端面试的校招与社招开发者，以及希望系统梳理后端通用知识体系的学习者。",
+      "highlights": "内容体系完整且持续更新，从 Java 面试延伸到后端与 AI 全栈，提供在线阅读站点和面试突击 PDF，社区规模大、认可度高。",
+      "target_audience": "准备 Java 后端面试的校招与社招开发者，以及希望系统补齐计算机基础、分布式与 AI 应用开发知识的后端工程师。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 158907,
+    "stars_at_analysis": 160109,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-10-10T00:05:30+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "cordiverse/cordis": {
@@ -30947,36 +30958,39 @@
   },
   "zerx-lab/fluxdown": {
     "analysis": {
-      "one_liner": "Rust 驱动的多协议下载管理器，支持 HTTP/FTP/BT/磁力/流媒体，多端统一引擎。",
+      "one_liner": "Rust 驱动的多协议下载管理器，支持 HTTP/FTP/BT/磁力/HLS/DASH，多端界面与浏览器集成。",
       "core_features": [
-        "Rust+Tokio 动态分段下载加速，慢段自动接管",
-        "支持 HTTP/HTTPS、FTP、BitTorrent、eD2K、HLS/DASH 多协议",
-        "同一引擎驱动桌面、Android、iOS、Web 与 CLI 多客户端",
-        "浏览器扩展三层拦截与流媒体嗅探，支持 Chrome/Edge/Firefox",
-        "内置 MCP 服务器，可让 AI 客户端管理下载任务"
+        "Rust + Tokio 下载引擎，动态分段与慢段接管加速",
+        "支持 HTTP/HTTPS、FTP、BitTorrent、eD2K、HLS、DASH 多协议",
+        "一套引擎多端复用：GPUI 桌面、Android、iOS、React Web 与 CLI",
+        "浏览器扩展三层拦截、流媒体嗅探与右键发送",
+        "内置 MCP 服务器、REST/OpenAPI、aria2 兼容 JSON-RPC 与 RSS 自动化"
       ],
       "tech_stack": [
         "Rust",
         "Tokio",
         "GPUI",
+        "SQLite(WAL)",
+        "PostgreSQL",
         "React",
         "Kotlin",
         "SwiftUI",
-        "SQLite/PostgreSQL",
-        "Docker"
+        "FFmpeg",
+        "yt-dlp",
+        "MCP"
       ],
-      "highlights": "以单一 Rust 引擎覆盖桌面、移动、NAS 与 Web 多端，并原生支持 MCP 供 AI 代理管理下载，是免费开源的 IDM 替代方案。",
-      "target_audience": "需要跨平台高速下载工具的普通用户，以及关注 Rust 高性能网络编程、多端架构与 AI 集成的开发者。",
+      "highlights": "以 Rust 引擎为核心实现多协议与多端复用，并原生支持 MCP 让 AI 客户端管理下载任务，同时保持本地优先、无广告、开源免费。",
+      "target_audience": "需要高性能跨平台下载工具的开发者，以及关注 Rust 引擎架构、多端复用与 AI 工具集成的工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 5049,
+    "stars_at_analysis": 7253,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-10-27T08:01:26+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "effect-ts/effect": {
@@ -31597,13 +31611,13 @@
   },
   "google/guava": {
     "analysis": {
-      "one_liner": "Google 出品的 Java 核心工具库，提供集合、并发、I/O、哈希等通用基础组件。",
+      "one_liner": "Google 开源的 Java 核心工具库，提供集合、并发、I/O、哈希等基础能力。",
       "core_features": [
-        "不可变集合与 Multimap、Multiset 等新集合类型",
-        "图（Graph）数据结构库",
-        "并发、I/O、哈希、原生类型与字符串工具",
+        "Multimap、Multiset 等扩展集合类型与不可变集合",
+        "图数据结构库",
+        "并发、I/O、哈希、基本类型与字符串等通用工具",
         "提供 JRE 与 Android 两种构建版本",
-        "非 @Beta API 长期保持二进制兼容"
+        "长期保持非 Beta API 的二进制兼容性"
       ],
       "tech_stack": [
         "Java",
@@ -31612,18 +31626,18 @@
         "JDK 1.8+",
         "Android"
       ],
-      "highlights": "由 Google 维护、在 Google 内部及业界广泛使用，API 稳定且长期保持二进制兼容，是 Java 生态中最具影响力的基础库之一。",
-      "target_audience": "需要通用集合、并发与工具类的 Java 及 Android 开发者，以及构建公共库的开发者。",
+      "highlights": "由 Google 维护并被其内部绝大多数 Java 项目及众多外部公司广泛使用，API 稳定性承诺明确，是 Java 生态中事实标准的基础工具库。",
+      "target_audience": "需要通用集合、并发与工具类支持的 Java 及 Android 开发者，以及构建公共库的团队。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 51918,
+    "stars_at_analysis": 51941,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-10-28T08:43:12+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "tphakala/birdnet-go": {
@@ -31986,10 +32000,10 @@
       "one_liner": "一份精选的 Go 框架、库与软件资源清单，按领域分类整理。",
       "core_features": [
         "按领域分类收录 Go 框架、库与软件",
-        "提供目录导航，便于按类别检索资源",
-        "社区协作维护，接受贡献与更新建议",
-        "持续清理不再维护或不合适的项目",
-        "配套网站与自动化构建检查"
+        "提供可展开的详细目录导航",
+        "接受社区贡献并持续更新维护",
+        "标注不再维护或不合适的项目",
+        "配套官方网站与社区 Slack 交流渠道"
       ],
       "tech_stack": [
         "Go",
@@ -31997,18 +32011,18 @@
         "GitHub Actions",
         "Netlify"
       ],
-      "highlights": "Star 数超过 20 万，是 Go 生态中覆盖面最广、社区参与度最高的资源索引之一，分类细致且持续维护。",
-      "target_audience": "Go 开发者、技术选型人员以及希望快速了解 Go 生态的学习者",
+      "highlights": "Go 生态中影响力最大的资源索引之一，覆盖从 CLI、数据库、Web 框架到机器学习等上百个细分领域，社区参与度高、更新活跃。",
+      "target_audience": "Go 开发者、技术选型人员、开源项目维护者以及希望快速了解 Go 生态的学习者。",
       "scores": {
         "innovation": 2,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 201268,
+    "stars_at_analysis": 203055,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "open-telemetry/opentelemetry-go": {
@@ -33832,13 +33846,13 @@
   },
   "morluto/rea": {
     "analysis": {
-      "one_liner": "让编码智能体通过 MCP 或终端在本地逆向分析软件，从应用行为到原生二进制，并给出可验证证据。",
+      "one_liner": "让编码智能体本地逆向分析应用、游戏与网站，从行为追溯到二进制并给出证据。",
       "core_features": [
-        "通过 MCP 让编码智能体在本地检查软件构建产物或录制内容",
+        "通过 MCP 让编码智能体在本地检查软件构建产物或录屏",
         "返回函数、模块关系、网络请求等证据及分析范围限制",
-        "支持在终端单独运行分析任务",
-        "可对接 Hopper、Ghidra、IDA、Kuna 等原生分析工具",
-        "提供一键 setup 命令，自动配置受支持的智能体"
+        "支持从终端单独运行分析任务",
+        "可接入 Hopper、Ghidra、IDA、Kuna 等原生分析工具",
+        "提供一键 setup 命令自动配置支持的智能体"
       ],
       "tech_stack": [
         "TypeScript",
@@ -33850,18 +33864,18 @@
         "IDA",
         "Kuna"
       ],
-      "highlights": "把逆向工程能力以 MCP 形式接入编码智能体，强调结论附带二进制级证据与分析边界，并提供多个可复现的案例研究。",
-      "target_audience": "希望借助 AI 智能体理解第三方应用、游戏或网站实现机制的开发者、安全研究人员与逆向工程学习者。",
+      "highlights": "把逆向工程能力封装成智能体可调用的 MCP 工具，答案附带二进制指令级证据，并提供多个可复现的真实案例研究。",
+      "target_audience": "使用 AI 编码智能体进行逆向工程、安全研究、CTF 或功能复刻的开发者。",
       "scores": {
-        "innovation": 4,
+        "innovation": 5,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 512545,
+    "stars_at_analysis": 517763,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-27T18:57:17+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "raullenchai/rapid-mlx": {
@@ -35097,33 +35111,33 @@
   },
   "eslint/eslint": {
     "analysis": {
-      "one_liner": "用于识别并报告 JavaScript 代码中问题模式的插件化静态检查工具。",
+      "one_liner": "ESLint 是用于识别并报告 JavaScript 代码中问题模式的插件化静态检查工具。",
       "core_features": [
-        "基于 Espree 解析器与 AST 分析代码模式",
-        "完全插件化，所有规则均为可扩展插件",
-        "通过 eslint.config.js 配置规则及错误级别",
-        "支持 JSX 语法解析与多种 ECMAScript 版本",
-        "提供命令行运行与官方配置初始化工具"
+        "基于 AST 分析 ECMAScript/JavaScript 代码中的问题模式",
+        "完全可插拔的规则体系，每条规则都是插件且支持运行时扩展",
+        "通过 eslint.config.js 配置规则与错误级别（off/warn/error）",
+        "原生支持 JSX 语法解析，并可通过插件扩展 React 等语义",
+        "支持 ECMAScript 3、5 及 2015 年至今的 stage 4 规范"
       ],
       "tech_stack": [
         "JavaScript",
         "Node.js",
-        "Espree",
-        "ESTree",
-        "npm/pnpm"
+        "Espree 解析器",
+        "ESTree AST",
+        "eslint.config.js 配置"
       ],
-      "highlights": "规则体系完全插件化，可在运行时扩展，是 JS 生态中事实标准的 Linter，社区与插件生态庞大。",
-      "target_audience": "需要统一 JavaScript 代码规范与质量检查的前端与 Node.js 开发者，以及希望编写自定义规则或插件的团队。",
+      "highlights": "规则完全插件化、基于 AST 的检查机制，以及覆盖多版本 ECMAScript 的解析能力，使其成为 JS 生态的基础设施级工具。",
+      "target_audience": "需要统一 JavaScript 代码规范与质量检查的前端/Node.js 开发者、团队及工具链维护者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 27773,
+    "stars_at_analysis": 27830,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-24T00:30:00+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "mobsf/mobile-security-framework-mobsf": {
@@ -35500,33 +35514,33 @@
   },
   "psf/black": {
     "analysis": {
-      "one_liner": "不妥协的 Python 代码格式化工具，统一风格、减少争议。",
+      "one_liner": "Black 是一个不妥协的 Python 代码格式化工具，用统一风格消除格式争论。",
       "core_features": [
-        "按 PEP 8 风格原地格式化整个 Python 文件",
-        "配置选项刻意精简，依赖合理默认值",
-        "格式化后校验 AST 等价性以保证安全",
-        "支持通过 pyproject.toml 配置包含与排除规则",
-        "可格式化 Jupyter Notebook 并提供独立可执行文件"
+        "按 PEP 8 风格原地重排整个文件，配置选项刻意保持精简",
+        "通过 AST 校验确保格式化前后代码语义等价，可用 --fast 跳过",
+        "支持从 pyproject.toml 读取项目级配置与包含/排除规则",
+        "可格式化 Jupyter Notebook，并提供独立可执行文件",
+        "提供稳定风格策略与完整测试套件，保证输出确定性"
       ],
       "tech_stack": [
-        "Python",
-        "pyproject.toml",
-        "pytest",
-        "GitHub Actions",
-        "PyInstaller"
+        "Python 3.11+",
+        "pyproject.toml 配置",
+        "Jupyter 支持",
+        "PyInstaller 独立可执行文件",
+        "GitHub Actions 与 Coveralls CI"
       ],
-      "highlights": "以“不妥协”的强观点风格消除格式争论，被 pytest、Django、SQLAlchemy、pandas 等大量知名项目采用，生态影响力极大。",
-      "target_audience": "希望统一团队代码风格、减少格式争论并节省代码审查时间的 Python 开发者与团队。",
+      "highlights": "以“少配置、强确定性”为设计哲学，输出最小 diff 加速代码评审，被 pytest、Django、SQLAlchemy、pandas 等大量知名项目采用。",
+      "target_audience": "希望统一团队代码风格、减少格式争论并提升代码评审效率的 Python 开发者与团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 42286,
+    "stars_at_analysis": 42375,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-12T01:39:25+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "liquidslr/system-design-notes": {
@@ -37401,33 +37415,33 @@
   },
   "libgdx/libgdx": {
     "analysis": {
-      "one_liner": "基于 OpenGL 的跨平台 Java 游戏开发框架，支持桌面、Android、iOS 与网页。",
+      "one_liner": "基于 OpenGL(ES) 的跨平台 Java 游戏开发框架，支持桌面、Android、HTML5 与 iOS。",
       "core_features": [
-        "一套 Java 代码跨 Windows、Linux、macOS、Android、iOS 和浏览器运行",
-        "基于 OpenGL(ES) 的 2D 与 3D 游戏渲染能力",
-        "不强制特定设计或编码风格，开发方式自由",
-        "Gradle 集成与项目生成工具，快速搭建工程",
-        "丰富的第三方工具与库生态，配套完整文档与教程"
+        "跨平台支持 Windows、Linux、macOS、Android、Web 与 iOS",
+        "基于 OpenGL(ES) 的 2D 与 3D 游戏渲染",
+        "不强制特定设计或编码风格，开发自由度高",
+        "提供 Gradle 构建与项目自动生成工具",
+        "丰富的第三方工具与库生态"
       ],
       "tech_stack": [
         "Java",
-        "OpenGL/OpenGL ES",
+        "OpenGL / OpenGL ES",
         "Gradle",
         "Maven Central",
         "GitHub Actions"
       ],
-      "highlights": "Apache 2.0 许可可自由用于商业项目，跨平台覆盖广，不绑定架构风格，拥有活跃社区与成熟第三方生态，适合快速原型与迭代开发。",
-      "target_audience": "希望用 Java 开发多平台 2D/3D 游戏的独立开发者与团队，以及需要跨平台图形渲染能力的 Java 工程师。",
+      "highlights": "Apache 2.0 开源许可，商用与非商用均可自由使用；框架成熟稳定，拥有活跃社区、完善文档与大量第三方生态，适合快速原型与迭代开发。",
+      "target_audience": "希望用 Java 开发多平台 2D/3D 游戏的独立开发者、游戏团队及学习游戏引擎原理的开发者。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 25669,
+    "stars_at_analysis": 25698,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-24T00:30:00+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "casdoor/casdoor": {
@@ -39809,30 +39823,33 @@
     "analysis": {
       "one_liner": "开源可组合的监控与可观测性平台，支持多数据源指标、日志与链路可视化。",
       "core_features": [
-        "多数据源查询与可视化，支持 Prometheus、Loki、Elasticsearch、InfluxDB、Postgres 等",
-        "动态可复用仪表盘，支持模板变量下拉筛选",
-        "Explore 模式支持指标与日志的临时查询、分屏对比与实时日志流",
-        "可视化告警规则配置，并通知 Slack、PagerDuty、OpsGenie 等系统",
-        "同一图表中可混用多个数据源，按查询粒度指定数据源"
+        "多数据源查询与混合数据源图表",
+        "灵活的可视化面板与插件体系",
+        "模板变量驱动的动态可复用仪表盘",
+        "指标与日志的即席探索与对比",
+        "可视化告警规则与多渠道通知"
       ],
       "tech_stack": [
         "Go",
-        "前端图表与面板插件体系",
-        "Storybook",
-        "BrowserStack"
+        "前端图表与面板插件",
+        "Prometheus",
+        "Loki",
+        "Elasticsearch",
+        "InfluxDB",
+        "Postgres"
       ],
-      "highlights": "数据源与面板插件化设计，可组合、可混用多数据源，生态成熟且社区活跃（近 8 万 Star）。",
-      "target_audience": "需要构建监控与可观测性体系的运维、SRE、平台工程及数据可视化开发者。",
+      "highlights": "可组合架构与丰富数据源生态，指标、日志、链路统一在一个平台中查询、可视化与告警，社区规模大、插件扩展性强。",
+      "target_audience": "需要统一监控与可观测性能力的运维、SRE、平台工程及数据可视化开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 78698,
+    "stars_at_analysis": 78655,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "shawnpana/phone-harness": {
@@ -40061,13 +40078,13 @@
   },
   "huanfeng/windinput": {
     "analysis": {
-      "one_liner": "轻量、快速、可定制的开源中文输入法，专为五笔和码表方案设计，支持全拼双拼与跨平台",
+      "one_liner": "清风输入法是一款用 Rust 编写的轻量、快速、可定制的开源中文输入法，支持五笔、码表、全拼和双拼。",
       "core_features": [
-        "专为五笔和码表输入方案设计，支持五笔86、五笔拼音混输及全拼双拼",
-        "方案驱动，通过方案文件灵活定义输入行为",
-        "配套图形设置工具，配置可视化调整且修改即时生效",
-        "支持亮暗主题并可随系统自动切换",
-        "Rust实现，资源占用低、启动迅速，跨平台支持Windows、macOS与Linux"
+        "支持五笔 86、码表、全拼、双拼与混合输入，并支持辅助码、模糊音和拼音纠错",
+        "方案驱动：通过方案文件灵活定义输入行为，第三方码表可扩展",
+        "图形设置工具可视化调整配置，修改即时生效",
+        "支持主题与外观定制、命令直通车与扩展程序",
+        "支持多设备同步，可使用官方同步或自备 WebDAV、S3 存储，并采用端到端加密"
       ],
       "tech_stack": [
         "Rust",
@@ -40076,20 +40093,20 @@
         "Windows TSF",
         "macOS IMKit",
         "Fcitx5",
-        "CMake"
+        "Nix"
       ],
-      "highlights": "核心引擎用Rust统一跨平台实现，同时提供Windows TSF、macOS IMKit与Linux Fcitx5三端前端，并参考RIME、Fcitx5等成熟输入法项目设计，配套安装器、便携版与设置程序均已开源",
-      "target_audience": "需要五笔或码表输入方案的中文用户，以及对输入法引擎、跨平台桌面开发与Rust实践感兴趣的开发者",
+      "highlights": "同一套 Rust 核心引擎跨 Windows、macOS、Linux 平台，资源占用低、启动迅速；方案驱动与扩展机制便于深度定制，且输入法本身默认不联网、同步可选并加密。",
+      "target_audience": "需要五笔或码表输入方案的中文用户，以及希望研究跨平台输入法架构、TSF/IMKit/Fcitx5 集成与 Rust 系统级开发的开发者。",
       "scores": {
-        "innovation": 3,
-        "practicality": 4,
-        "learning_value": 4
+        "innovation": 4,
+        "practicality": 5,
+        "learning_value": 5
       }
     },
-    "stars_at_analysis": 1194,
+    "stars_at_analysis": 2282,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-10-16T07:19:26+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "apache/shenyu": {
@@ -42017,33 +42034,32 @@
     "analysis": {
       "one_liner": "基于 Fasthttp 的 Go Web 框架，借鉴 Express 风格，主打高性能与零内存分配。",
       "core_features": [
-        "Express 风格的路由与中间件机制，支持 Next 链式处理",
-        "基于 Fasthttp 引擎，追求极致性能与低内存占用",
-        "零内存分配优化，Ctx 值在请求间复用",
-        "静态文件服务、模板引擎、WebSocket 与 Socket.io 支持",
-        "提供 Fiber CLI 工具，可将 v2 项目迁移到 v3"
+        "Express 风格的路由与中间件、Next 支持",
+        "基于 Fasthttp 的高性能 HTTP 引擎，低内存占用",
+        "静态文件服务与模板引擎集成",
+        "WebSocket、Socket.io 与 Server-Sent Events 支持",
+        "零内存分配优化，上下文值在请求间复用"
       ],
       "tech_stack": [
         "Go",
         "Fasthttp",
         "Go Modules",
-        "Fiber CLI",
         "WebSocket",
         "Socket.io",
         "Server-Sent Events"
       ],
-      "highlights": "在保持 Express 式易用 API 的同时，依托 Fasthttp 实现高吞吐与零分配设计，性能基准表现突出，且社区活跃、生态完善。",
-      "target_audience": "需要高性能 HTTP 服务的 Go 后端开发者，以及熟悉 Express 想快速迁移到 Go 的开发者。",
+      "highlights": "在 Go 生态中以 Express 式易用 API 结合 Fasthttp 的极致性能，TechEmpower 基准表现突出，并配套 CLI 迁移工具与完善文档。",
+      "target_audience": "需要高性能 HTTP 服务的 Go 后端开发者，以及从 Node.js/Express 迁移到 Go 的开发者。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 41176,
+    "stars_at_analysis": 41251,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "fish-shell/fish-shell": {
@@ -43507,13 +43523,13 @@
   },
   "copilotkit/openbot": {
     "analysis": {
-      "one_liner": "可自托管、模块化的开源 AI 同事工作区，支持任意模型、Agent 与工具。",
+      "one_liner": "开源可自托管的 AI 同事工作区，支持任意模型、Agent 与工具接入。",
       "core_features": [
-        "自托管 AI 同事工作区，支持桌面端、移动端与聊天平台接入",
-        "自由选择模型（OpenAI、Claude、Gemini 及 OpenAI 兼容的开源模型）",
-        "通过 AG-UI 接入自有 Agent，通过 MCP 接入工具",
+        "自托管部署，支持本地应用与 Kubernetes 集群",
+        "可自由选择 OpenAI、Claude、Gemini 或兼容端点的开源模型",
+        "通过 AG-UI 接入已有 Agent，通过 MCP 接入工具",
         "企业级治理：公司登录、角色、工具权限、审批与审计",
-        "提供 Kubernetes 部署与 MIT 许可模板，可白标与深度定制"
+        "提供 Web、移动端与 Slack、Teams 等多端入口"
       ],
       "tech_stack": [
         "TypeScript",
@@ -43523,18 +43539,18 @@
         "Docker",
         "Kubernetes"
       ],
-      "highlights": "以 AG-UI 与 MCP 解耦 Agent、工具与前后端，作为闭源 AI Bot 的开源可自托管替代，并内置企业级权限与审批治理。",
-      "target_audience": "希望自托管 AI 助手、需要接入自有 Agent 与模型的企业团队及全栈开发者",
+      "highlights": "以 MIT 许可模板形式提供，前端与后端可独立演进，Agent、模型、工具均可替换，并内置企业级权限与审计能力。",
+      "target_audience": "希望自建可控 AI 助手平台的企业团队，以及需要集成自有 Agent 与工具的全栈开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 15632,
+    "stars_at_analysis": 17183,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-13T08:43:46+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "php/frankenphp": {
@@ -45382,33 +45398,32 @@
   },
   "jub0t/concat": {
     "analysis": {
-      "one_liner": "免费开源的跨平台视频编辑器，可替代 CapCut，内置 MCP 供 AI 代理调用。",
+      "one_liner": "免费开源跨平台视频编辑器，内置本地 AI 与 MCP 接口，可替代 CapCut。",
       "core_features": [
-        "本地 AI 自动字幕、人声分离、文本转语音与声音克隆、背景移除",
-        "多轨多时间线剪辑，支持关键帧、速度曲线、100+ 特效滤镜与转场",
-        "内置 MCP 服务器与 JSON-RPC API，可被 AI 代理和脚本驱动剪辑",
-        "支持 H.264/HEVC/AV1 导出至 4K 60fps 10-bit，内置代理加速预览",
-        "覆盖 macOS、Windows、Linux、Android，支持 27 种语言"
+        "基于转录文本剪辑视频，删除文字即剪掉对应片段",
+        "长视频自动拆分为竖屏短视频并生成逐词字幕",
+        "本地 AI 功能：语音克隆、人声分离、背景移除、画质增强与防抖",
+        "完整多轨时间线，支持关键帧、速度曲线、节拍剪辑与 4K 导出",
+        "内置 MCP 服务器与 JSON-RPC API，供 AI 代理和脚本调用"
       ],
       "tech_stack": [
         "Rust",
         "MCP",
         "JSON-RPC",
-        "本地 AI 模型",
         "H.264/HEVC/AV1 编码"
       ],
-      "highlights": "完全本地离线运行，无水印、无账号、无订阅，素材不上传；同时提供 MCP 服务器与脚本接口，让 AI 代理可直接参与视频剪辑，这在开源视频编辑器中较为少见。",
-      "target_audience": "需要免费无水印剪辑工具的短视频创作者、注重隐私与离线使用的用户，以及希望通过 MCP 或 API 用脚本和 AI 代理自动化剪辑的开发者。",
+      "highlights": "完全本地运行且离线可用，无水印无账号；把视频剪辑变成文档式编辑，并原生提供 MCP 接口让 AI 代理直接操作剪辑流程。",
+      "target_audience": "需要免费无订阅剪辑工具的短视频创作者、注重隐私的本地化用户，以及希望用 AI 代理或脚本自动化视频处理的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 28464,
+    "stars_at_analysis": 30977,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-19T08:07:18+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "kdn251/interviews": {
@@ -46136,32 +46151,32 @@
   },
   "togg53192-cmd/jailbreaks": {
     "analysis": {
-      "one_liner": "收集面向多款前沿与开源模型的完整系统提示词、人格锁定与代理运行规范的即用型提示词库。",
+      "one_liner": "收集68个针对22家厂商模型的越狱系统提示与智能体操作规范，可直接粘贴使用。",
       "core_features": [
-        "收录32份提示词，覆盖26+模型，包括Claude、Gemini、Grok、GLM、DeepSeek、Kimi、Qwen等",
-        "提供完整可粘贴的系统提示词、人格定义、工作区策略与AGENTS.md文件",
-        "包含Ollama Modelfile与Grok配置块等特定运行环境的配置格式",
-        "按模型厂商分类整理，并说明每份文件的适用位置与使用方式",
-        "接受PR贡献，要求一文件一提示词、内容完整并标注版本"
+        "覆盖68个提示词、22家模型提供商的完整系统提示与人格定义",
+        "包含工作区策略、AGENTS.md、配置块与Ollama Modelfile",
+        "每个文件均为完整可粘贴内容，非摘要或片段",
+        "涵盖闭源前沿模型、开放权重模型与免费隐身模型",
+        "面向提示注入与指令层级研究的教育性文档"
       ],
       "tech_stack": [
         "Markdown",
         "AGENTS.md",
         "Ollama Modelfile",
-        "Grok配置块"
+        "系统提示工程"
       ],
-      "highlights": "以完整、可直接粘贴的提示词为单位，系统记录指令层级、人格框架与策略覆盖对模型行为的影响，对研究提示注入与指令操纵防御也有参考价值。",
-      "target_audience": "研究LLM提示行为与安全的研究者、需要定制系统提示词的AI应用开发者，以及使用编码代理与本地模型的使用者。",
+      "highlights": "规模大且按厂商与模型分类整理，文件完整可直接复用，同时明确声明用于研究与教育目的，对研究提示注入防御有参考价值。",
+      "target_audience": "研究提示注入与指令层级安全的研究者、做智能体提示工程的开发者，以及需要参考系统提示写法的AI应用开发者。",
       "scores": {
         "innovation": 3,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 9688,
+    "stars_at_analysis": 33477,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-10-30T08:45:47+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "elayadesign/ai-design-skills": {
@@ -46518,37 +46533,36 @@
   },
   "davidhdev/react-bits": {
     "analysis": {
-      "one_liner": "面向 React 与 Next.js 的大型开源动画交互组件库，含 215+ 可定制组件。",
+      "one_liner": "面向 React 与 Next.js 的开源动画交互组件库，含 220+ 可定制组件与背景。",
       "core_features": [
-        "215+ 免费动画组件，覆盖文字动画、动画、组件、微交互、背景五大类",
-        "每个组件提供 JS/TS 与 CSS/Tailwind 四种版本，并带可调参数的在线演示",
-        "支持通过 shadcn CLI 与 jsrepo 一键安装，也可手动复制代码",
-        "提供 shadcn MCP 注册表，可让 AI 编程助手查找并添加组件",
-        "附带 Background Studio、Center Stage、Shape Magic、Texture Lab、Sound Lab 等浏览器创意工具"
+        "220+ 免费动画组件，覆盖文字动画、动画、组件、微交互与背景五大类",
+        "每个组件提供实时演示与可调参数，支持 JS/TS 与 CSS/Tailwind 四种组合",
+        "通过 shadcn CLI 或 jsrepo 一键安装，也可手动复制代码",
+        "支持 shadcn MCP 服务器，让 AI 编码代理自动查找并安装组件",
+        "附带 Background Studio、Center Stage、Shape Magic、Texture Lab 等浏览器创意工具"
       ],
       "tech_stack": [
         "React",
         "Next.js",
         "JavaScript",
         "TypeScript",
-        "CSS",
         "Tailwind CSS",
         "shadcn CLI",
         "jsrepo",
         "MCP"
       ],
-      "highlights": "组件数量庞大且分类清晰，四种技术栈组合适配不同项目；深度集成 shadcn 生态与 MCP，可直接被 AI 代理调用；配套在线工具支持导出代码、图片与视频，兼顾开发与设计产出。",
-      "target_audience": "需要快速为网站加入高质量动画与视觉效果的 React/Next.js 前端开发者、独立开发者与设计工程师。",
+      "highlights": "组件数量大且分类清晰，四种技术栈组合降低接入门槛；同时面向人类开发者与 AI 代理，提供 MCP 集成与在线调参工具，并配有 Pro 版商业扩展。",
+      "target_audience": "需要快速构建视觉亮眼网页的 React/Next.js 前端开发者、独立开发者与设计工程师，以及使用 AI 编码代理的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 50539,
+    "stars_at_analysis": 55673,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-10-29T00:03:55+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "mvanhorn/cli-printing-press": {
@@ -48946,13 +48960,13 @@
   },
   "motiondivision/motion": {
     "analysis": {
-      "one_liner": "面向 JavaScript、React 和 Vue 的现代动画库，提供高性能、生产可用的动效能力。",
+      "one_liner": "面向 JavaScript、React 和 Vue 的现代动画库，提供高性能、易用的声明式动画能力。",
       "core_features": [
-        "提供 React、JavaScript、Vue 三端一致的动画 API",
-        "混合引擎结合 JS 与浏览器原生 API，支持 120fps GPU 加速动画",
+        "为 React、JavaScript、Vue 提供一等公民包，API 简洁",
+        "混合引擎结合 JavaScript 与浏览器原生 API，支持 120fps GPU 加速动画",
         "内置手势、弹簧、布局过渡、滚动联动效果与时间线",
-        "TypeScript 编写、可 tree-shaking、体积小且测试完善",
-        "提供 Motion Studio 可视化动画编辑器与 AI 集成工具"
+        "TypeScript 编写，具备完整测试、可摇树优化与极小体积",
+        "提供 450+ 官方示例与 110+ 分步教程"
       ],
       "tech_stack": [
         "TypeScript",
@@ -48960,20 +48974,20 @@
         "Vue",
         "JavaScript",
         "npm",
-        "MCP"
+        "MCP 服务器"
       ],
-      "highlights": "由 Framer Motion 演进而来，兼具简单 API 与高性能混合动画引擎，并配套 450+ 官方示例、可视化编辑器和 AI 辅助工具，生态成熟。",
-      "target_audience": "需要为 Web 应用实现高质量交互动效的前端开发者，尤其是 React、Vue 及原生 JavaScript 项目团队。",
+      "highlights": "由 Framer Motion 演进而来，兼具声明式 API 与原生性能，配套 Motion Studio 可视化编辑器、AI 文档工具与丰富示例生态。",
+      "target_audience": "需要为 Web 应用实现高质量交互动效的前端开发者，尤其是 React 与 Vue 技术栈团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 37234,
+    "stars_at_analysis": 37952,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "guillaumemeyer/watermarks-remover": {
@@ -49831,33 +49845,33 @@
   },
   "kajisho5/ffmpeg-skill": {
     "analysis": {
-      "one_liner": "面向编程代理的本地视频编辑技能包，41 个 FFmpeg 工具加 MCP 服务器，无需云端与密钥。",
+      "one_liner": "面向 AI 代理的本地视频剪辑工具，用一句话描述需求即可通过 FFmpeg 一次编码完成并校验结果。",
       "core_features": [
-        "41 个 FFmpeg/ffprobe 工具，覆盖剪切、拼接、去静音、字幕与卡拉 OK、重构图、响度归一、HDR 转 SDR 等",
-        "提供机器可读契约与 MCP 服务器，可接入 Claude Code、Cursor、Codex 等代理客户端",
-        "固定工作流：探测 → 尽量无损编辑 → 检查 → 验证，代理可自检输出",
-        "本地 HTML 审阅页，展示源素材、步骤校验、平台安全区与时间线，支持多语言",
-        "批量文件夹处理与整片项目渲染，支持多平台导出"
+        "用自然语言指令完成剪辑：裁剪、拼接、转竖屏、加字幕、去停顿与语气词、调响度等",
+        "单次编码完成多项编辑，并自动校验输出文件（分辨率、时长、人脸在框、响度等）",
+        "内置语音识别（Whisper small 本地运行）用于自动字幕与去语气词，无需云端与 API Key",
+        "一键安装到 Claude Code、Cursor、Codex 等代理的技能目录，也可作为 MCP 服务器提供四个工具",
+        "支持按平台预设（TikTok、Reels、Shorts、X、LinkedIn、YouTube）与多种输出格式（GIF、MP3、封面帧、SRT）"
       ],
       "tech_stack": [
-        "Python 标准库",
-        "FFmpeg / ffprobe",
-        "MCP 服务器",
-        "Agent Skill（SKILL.md）",
-        "npm 分发（npx 安装）"
+        "Rust",
+        "FFmpeg",
+        "Node.js（npx 分发）",
+        "Whisper small / whisper.cpp / faster-whisper",
+        "MCP 协议"
       ],
-      "highlights": "把 FFmpeg 封装成代理可直接调用的工具集与机器可读契约，并让代理在编辑后自行校验输出；全程本地运行、无需 API 密钥，还附带可视化审阅页与可复现的演示脚本。",
-      "target_audience": "使用 Claude Code、Cursor、Codex 等编程代理做视频自动化处理的开发者，以及希望本地化、无云端依赖完成视频剪辑与批量导出的工程师。",
+      "highlights": "把 FFmpeg 的复杂参数封装成代理可直接调用的语义化命令，一次调用完成多项编辑并自动做质量校验，全程本地运行、无需账号与 API Key，同时兼容多种 AI 编码代理。",
+      "target_audience": "使用 Claude Code、Cursor、Codex 等 AI 代理进行内容创作的开发者与视频创作者，以及希望为代理接入本地视频处理能力的工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 18567,
+    "stars_at_analysis": 19481,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "schollz/croc": {
@@ -52349,31 +52363,31 @@
   },
   "gyulyvgc/sniffnet": {
     "analysis": {
-      "one_liner": "一款跨平台、界面直观的网络流量监控桌面应用，帮助用户轻松查看本机网络活动。",
+      "one_liner": "一款跨平台、界面友好的网络流量监控桌面应用，帮助用户直观查看本机网络活动。",
       "core_features": [
-        "实时监控网络流量，提供概览页面展示整体流量情况",
-        "可深入检查单个连接与数据包详情",
-        "支持自定义通知规则，对特定流量事件进行提醒",
-        "提供自定义主题与缩略图模式等多种界面显示方式",
-        "支持 Windows、macOS、Linux 多平台安装，含多种架构与包格式"
+        "实时监控网络流量并展示概览页面",
+        "支持深入检查单个连接与数据包详情",
+        "可配置通知规则以提醒异常流量",
+        "提供自定义主题与缩略图模式等界面选项",
+        "支持 Windows、macOS、Linux 多平台安装"
       ],
       "tech_stack": [
         "Rust",
         "跨平台桌面 GUI 框架",
         "网络抓包与流量分析库"
       ],
-      "highlights": "以 Rust 实现并保持跨平台一致体验，界面友好、开箱即用，社区活跃（4.4 万 Star）且已翻译为 20 多种语言，适合作为网络流量可视化与抓包工具的入门选择。",
-      "target_audience": "希望直观了解本机网络活动的普通用户、网络与安全初学者，以及想学习 Rust 跨平台桌面应用与网络抓包实现的开发者。",
+      "highlights": "以 Rust 实现、界面直观且跨平台，提供主题定制与通知机制，社区活跃、多语言支持广泛，Star 数超过 4.4 万。",
+      "target_audience": "希望以图形界面快速排查网络问题的开发者、运维人员，以及学习 Rust 与网络流量分析技术的工程师。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 44033,
+    "stars_at_analysis": 44493,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-19T14:21:23+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "alistgo/alist": {
@@ -52562,65 +52576,64 @@
   },
   "ethanplusai/sellbird": {
     "analysis": {
-      "one_liner": "开源外呼营销平台，复用 Claude 或 ChatGPT 订阅，自动找客户、写冷邮件并处理回复。",
+      "one_liner": "开源外联平台，复用 Claude 或 ChatGPT 订阅，自动找公司、找决策人、验证邮箱、写并发送冷邮件。",
       "core_features": [
-        "自动发现目标公司并读取官网识别购买信号",
-        "定位决策人并验证邮箱可达性",
-        "基于调研结果撰写个性化冷邮件序列",
-        "通过 Gmail、Microsoft 365 或 SMTP 发送并遵守每日限额",
-        "读取回复、起草应答、处理退订与自动回复"
+        "发现目标公司并读取官网识别购买信号",
+        "定位决策人并验证邮箱地址",
+        "为每个人撰写个性化冷邮件序列",
+        "通过 Gmail、Microsoft 365 或 SMTP 发送并处理回复",
+        "默认需人工审批，可嵌入 Claude Code、Claude 桌面与 Codex 中运行"
       ],
       "tech_stack": [
         "Python 3.11+",
         "Claude Code CLI",
         "Codex",
-        "OpenStreetMap",
-        "Gmail / Microsoft 365 / SMTP"
+        "Gmail / Microsoft 365 / SMTP",
+        "OpenStreetMap"
       ],
-      "highlights": "无需模型 API 账单，直接复用已有的 Claude Pro/Max 或 ChatGPT 订阅；默认所有发送都需人工批准，代理使用受限密钥并记录每次调用，兼顾自动化与可控性。",
-      "target_audience": "做 B2B 冷邮件外呼的销售与增长团队、独立开发者和小型创业公司，以及希望自托管营销自动化流程的工程师。",
+      "highlights": "无需模型 API 费用，直接运行在已有的 Claude 或 ChatGPT 订阅上；全流程本地运行且默认人工审批，代理仅获受限密钥并记录所有调用。",
+      "target_audience": "做 B2B 冷邮件外联的销售与增长团队，以及希望自托管、可控地自动化外联流程的开发者。",
       "scores": {
         "innovation": 4,
-        "practicality": 4,
+        "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 12259,
+    "stars_at_analysis": 13313,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "rorygallagher2024/glasshouse": {
     "analysis": {
-      "one_liner": "为已root的LG webOS电视提供本地仪表盘、隐私控制、去广告与Home Assistant桥接。",
+      "one_liner": "面向已 root 的 LG webOS 电视的本地化隐私与定制工具箱，直接在电视上运行。",
       "core_features": [
-        "本地运行的浏览器仪表盘与电视端应用，支持遥控、应用安装卸载与硬件遥测",
-        "一键关闭广告与遥测，管理数据协议并支持去臃肿与隐藏内置应用",
-        "替换主屏幕、屏保与无信号画面，支持自定义图片视频与IPTV",
-        "OLED面板磨损追踪与烧屏保护控制",
-        "可选MQTT桥接，通过MQTT Discovery接入Home Assistant并实现双向控制"
+        "自定义启动器、输入选择器、快捷设置与节目指南，可替换 LG 原生界面",
+        "一键关闭广告追踪与遥测，并直接在电视上拦截广告与遥测服务器",
+        "手机或电脑网页仪表盘作为遥控器，支持触控板与键盘",
+        "遥控器按键重映射、应用切换器与自定义设置面板",
+        "IPTV 与地面/有线/卫星频道统一节目指南，支持录制与回看"
       ],
       "tech_stack": [
         "JavaScript",
-        "Node.js",
-        "MQTT",
+        "webOS 应用开发",
         "Home Assistant",
-        "LG webOS",
-        "Homebrew Channel"
+        "MQTT",
+        "Shell 部署脚本"
       ],
-      "highlights": "完全本地运行、无需云服务与联网依赖，在电视自身运行服务器，兼顾隐私控制、去广告、界面替换与智能家居集成，并已覆盖95款电视的兼容性测试。",
-      "target_audience": "拥有已root的LG webOS电视、注重隐私与设备自主权、希望深度定制电视体验或接入Home Assistant的开发者与极客用户。",
+      "highlights": "完全本地运行、无账号无订阅无独立服务器，注重隐私；在部分机型上菜单响应速度显著快于 LG 原生界面，并已覆盖 140 多款电视型号。",
+      "target_audience": "拥有已 root 的 LG webOS 电视、希望去除广告与追踪、自定义界面并接入智能家居的开发者与进阶用户。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 2618,
+    "stars_at_analysis": 3147,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-11T07:10:53+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "voxivoid/recipe-lab-sony-pmca": {
@@ -54170,33 +54183,34 @@
   },
   "tradermonty/claude-trading-skills": {
     "analysis": {
-      "one_liner": "面向个人投资者的 Claude Skills 交易工作流工具包，覆盖市场分析、选股、风控与交易复盘。",
+      "one_liner": "面向个人投资者与交易者的 Claude Code 技能工具包，覆盖市场分析、技术图表、经济日历、选股与策略研究。",
       "core_features": [
-        "市场状态与广度分析、上升趋势参与度评估",
-        "技术图表分析与 VCP 等选股筛选器",
-        "仓位计算、回撤熔断与交易前纪律检查",
-        "交易日志记录、信号复盘与月度绩效回顾",
-        "可编排的工作流清单与技能导航推荐"
+        "市场状态与广度分析、趋势判断及仓位暴露建议",
+        "技术图表分析、VCP 等选股筛选与交易计划",
+        "组合复盘、股息与 ETF 监控、交易日志与事后复盘",
+        "量化策略研究工作流：假设记录、数据质量检查、回测与结果审计",
+        "基于工作流清单的每日、每周、每月操作路径与决策门"
       ],
       "tech_stack": [
         "Python",
-        "Claude Skills",
-        "Claude Code",
-        "YAML 工作流清单",
-        "可选 FMP/FINVIZ/Alpaca 数据与券商集成"
+        "Claude Code Skills",
+        "uv",
+        "Parquet/CSV 数据处理",
+        "Alpaca、FMP 等行情数据接口",
+        "manifoldbt 回测库"
       ],
-      "highlights": "不把买卖决策交给 AI，而是把市场复盘、风险管理、交易计划与日志复盘流程结构化；提供无需付费数据 API 的入门路径和示例输出，强调纪律与持续改进。",
-      "target_audience": "时间有限、以长期投资与 ETF/股息股为核心并辅以波段交易的个人投资者，以及希望建立规范化交易决策流程的开发者。",
+      "highlights": "把交易流程结构化而非直接给出买卖信号，强调风险管理、策略假设前置记录与带成本的回测审计，并提供可离线运行的演示与工作流清单。",
+      "target_audience": "时间有限的个人投资者、长期与股息 ETF 投资者、希望规范交易流程的波段交易者，以及想用真实成本做策略验证的独立研究者。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 11057,
+    "stars_at_analysis": 11493,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-18T08:28:41+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "avenoxai/avenoxbeyin": {
@@ -54354,34 +54368,35 @@
   },
   "crowdsecurity/crowdsec": {
     "analysis": {
-      "one_liner": "开源协作式 IDS/IPS 与 WAF，通过社区共享恶意 IP 黑名单实现检测与阻断。",
+      "one_liner": "开源 IDS/IPS、WAF 与机器人检测引擎，并共享恶意 IP 社区黑名单。",
       "core_features": [
         "日志与 HTTP 请求分析，检测暴力破解、端口扫描、Web 扫描等行为",
-        "检测与阻断解耦，可在防火墙、反向代理或 CDN 等不同层级执行修复",
-        "基于 Coraza 的 AppSec WAF，兼容 SecLang 规则与 OWASP 核心规则集",
-        "社区黑名单实时共享，主动阻断已被识别的恶意 IP",
+        "检测与处置解耦，可通过多种 Remediation 组件在防火墙、反向代理或 CDN 层阻断",
+        "基于 Coraza 的 AppSec WAF，兼容 SecLang 规则与 OWASP Core Rule Set",
+        "社区黑名单，主动阻断被社区标记的恶意 IP",
         "支持 Linux、Windows、Docker、Kubernetes 等多平台部署"
       ],
       "tech_stack": [
         "Go",
-        "Coraza WAF",
-        "SecLang/OWASP CRS",
+        "Coraza",
+        "SecLang",
+        "OWASP Core Rule Set",
         "YAML 规则",
         "Docker",
         "Kubernetes"
       ],
-      "highlights": "检测与修复解耦的“此处检测、彼处阻断”架构，加上社区共享黑名单，使单个用户遭遇的攻击可提前保护其他用户；同时内置 JS 工作量证明挑战以识别机器人与爬虫。",
-      "target_audience": "需要自建入侵检测与防护能力的运维、DevOps、安全工程师，以及希望替代或增强 fail2ban、ModSecurity 类方案的团队。",
+      "highlights": "众包式威胁情报与“此处检测、彼处处置”的解耦架构，单个用户遭遇的攻击可让全网提前阻断同一 IP。",
+      "target_audience": "需要为服务器、容器与 Kubernetes 集群部署入侵检测与防护的运维、DevOps 及安全工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 16273,
+    "stars_at_analysis": 16461,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "vernette/warpscout": {
@@ -56179,35 +56194,34 @@
   },
   "telegrammessenger/telegram-android": {
     "analysis": {
-      "one_liner": "Telegram 官方 Android 客户端源码，主打高速与安全的即时通讯应用。",
+      "one_liner": "Telegram 官方 Android 客户端源码，基于 MTProto 协议实现高速安全即时通讯。",
       "core_features": [
-        "官方 Telegram Android 客户端完整源码",
-        "基于自研 MTProto 协议实现消息收发",
-        "支持 Firebase 推送与多应用 ID 配置",
-        "提供可复现构建与本地化翻译流程",
-        "开放 API 与协议文档供二次开发"
+        "官方 Android 客户端完整源码，可直接编译运行",
+        "基于 MTProto 协议实现消息收发与加密通信",
+        "支持 Firebase 消息推送配置",
+        "提供可复现构建（reproducible builds）支持",
+        "多语言本地化通过独立翻译平台管理"
       ],
       "tech_stack": [
         "Java",
-        "Android Studio",
-        "Android NDK",
         "Android SDK",
+        "Android NDK",
         "Gradle",
         "Firebase Messaging",
         "MTProto"
       ],
-      "highlights": "官方生产级即时通讯客户端源码，包含完整协议实现与可复现构建配置，是学习大型 Android 应用架构与安全通讯的稀缺样本。",
-      "target_audience": "希望基于 Telegram 平台开发客户端的 Android 开发者，以及研究大型即时通讯应用架构与协议实现的高级工程师。",
+      "highlights": "官方生产级即时通讯客户端源码，包含协议实现、构建配置与安全指南，是研究大型 Android 应用架构与加密通讯的稀缺样本。",
+      "target_audience": "希望学习大型 Android 应用架构、即时通讯协议实现或基于 Telegram API 开发客户端的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 30766,
+    "stars_at_analysis": 30894,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-22T09:10:42+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "jakeschincariol/instagram-agent-skill": {
@@ -58106,31 +58120,31 @@
   },
   "morpheapp/morphe-patches": {
     "analysis": {
-      "one_liner": "基于 ReVanced 的 Morphe 补丁集，为 YouTube Music 等应用提供去广告、界面与功能增强。",
+      "one_liner": "基于 ReVanced 的 Morphe 补丁集合，为 YouTube Music 等应用提供 332 个功能增强补丁。",
       "core_features": [
-        "为 YouTube Music 提供 78 个补丁，覆盖去广告、投屏、A-B 循环、交叉淡入淡出等",
-        "支持自定义品牌、图标、字体、起始页与迷你播放器配色",
-        "提供 Android Auto 与第三方 Android Auto 应用支持",
-        "可禁用 QUIC 协议、DRC 音频、音频闪避与自动字幕",
-        "按应用版本维护补丁清单，共 328 个补丁"
+        "为 YouTube Music 等应用提供 332 个功能补丁",
+        "支持多版本适配，如 9.51.51、9.50.51、9.44.56 等",
+        "提供 A-B 循环、交叉淡入淡出、Android Auto 支持等播放增强",
+        "支持自定义品牌、字体、图标与界面配色",
+        "包含广告屏蔽、音频处理、网络协议禁用等系统级调整"
       ],
       "tech_stack": [
         "Java",
         "ReVanced 补丁框架",
         "Git"
       ],
-      "highlights": "继承 ReVanced 的成熟补丁体系并持续扩展，补丁数量多、覆盖功能细，且按应用版本明确标注兼容性，社区活跃度高。",
-      "target_audience": "熟悉 Android 应用修改与补丁机制、希望定制 YouTube Music 等应用体验的开发者与高级用户。",
+      "highlights": "继承 ReVanced 的成熟补丁体系并持续扩展，补丁数量多、覆盖功能广，且通过 Git 历史完整记录每次修改，社区活跃度高。",
+      "target_audience": "希望定制 Android 应用功能、熟悉补丁机制与逆向修改的开发者，以及 ReVanced 生态的使用者。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 5791,
+    "stars_at_analysis": 5985,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "obsidianmd/obsidian-skills": {
@@ -58203,29 +58217,29 @@
     "analysis": {
       "one_liner": "为多平台 UI/UX 开发提供设计智能的 AI 技能，可自动生成完整设计系统。",
       "core_features": [
-        "AI 驱动的设计系统生成器，根据项目需求输出完整设计方案",
+        "AI 驱动的设计系统生成器，按项目需求输出完整设计方案",
         "内置 194 条推理规则与 80 种可搜索 UI 风格",
-        "自动推荐页面模式、配色方案与字体排版",
-        "支持多平台与多框架的专业 UI/UX 构建",
+        "输出布局模式、配色、字体排版等设计规范",
+        "支持多平台与多框架的 UI/UX 构建",
         "提供 CLI 工具与多语言文档"
       ],
       "tech_stack": [
         "Python",
-        "npm CLI",
-        "AI 推理规则引擎"
+        "Node.js",
+        "npm CLI"
       ],
-      "highlights": "将设计经验沉淀为可检索的规则与风格库，让 AI 在数秒内产出包含配色、字体、布局模式的完整设计系统，显著降低 UI/UX 决策成本。",
-      "target_audience": "使用 AI 辅助开发的前端工程师、全栈开发者、独立开发者及需要快速确定设计方案的团队。",
+      "highlights": "将设计决策规则化、可检索化，让 AI 直接产出可落地的设计系统（布局、配色、字体），而非泛泛建议，社区热度极高。",
+      "target_audience": "使用 AI 辅助开发前端与产品界面的开发者、独立开发者及需要快速确定设计规范的小团队。",
       "scores": {
         "innovation": 4,
-        "practicality": 5,
+        "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 171742,
+    "stars_at_analysis": 176969,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-26T00:14:39+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "oxc-project/tsrs": {
@@ -58326,33 +58340,33 @@
   },
   "jiwoochris/artex-global": {
     "analysis": {
-      "one_liner": "由LLM多智能体驱动的自主渗透测试框架，Go后端加Next.js前端，支持多语言输出。",
+      "one_liner": "基于 LLM 多智能体的自主渗透测试框架，Go 后端加 Next.js 前端，支持五种语言输出。",
       "core_features": [
-        "多个LLM智能体自主拆解目标并执行真实渗透工具",
+        "多智能体自主拆解目标并调用真实工具执行渗透测试",
         "将发现的资产与漏洞持续累积为图谱",
-        "单个Go二进制内嵌Next.js前端，数据存于PostgreSQL",
-        "界面与报告可切换英/韩/中/西/日五种语言",
-        "附带面向防御方的检测签名与加固清单"
+        "单一 Go 二进制内嵌 Next.js 前端，数据存于 PostgreSQL",
+        "界面与报告输出支持英语、韩语、中文、西班牙语、日语切换",
+        "可切换任意 OpenAI 兼容的 LLM 端点"
       ],
       "tech_stack": [
         "Go",
         "Next.js",
         "PostgreSQL",
-        "LLM多智能体",
-        "OpenAI兼容接口"
+        "LLM 多智能体",
+        "OpenAI 兼容 API"
       ],
-      "highlights": "在保留原始推理提示以维持智能体决策性能的前提下，仅将用户可见输出本地化为五种语言，并明确声明仅限授权防御用途，同时提供检测与防御材料。",
-      "target_audience": "从事安全研究、红队与防御检测的开发者，以及需要在隔离环境中学习自主AI攻击原理的安全团队",
+      "highlights": "面向防御方的本地化版本，保留原始推理提示以维持基准性能，仅强制输出语言，并附带检测签名与加固清单等防御材料及明确的授权使用警示。",
+      "target_audience": "从事安全研究、渗透测试与防御检测的开发者，以及希望理解自主 AI 攻击机理的安全团队。",
       "scores": {
         "innovation": 4,
-        "practicality": 3,
-        "learning_value": 4
+        "practicality": 4,
+        "learning_value": 5
       }
     },
-    "stars_at_analysis": 6369,
+    "stars_at_analysis": 7049,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-13T08:43:46+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "jakeschincariol/replica-skill": {
@@ -58953,21 +58967,22 @@
   },
   "filosottile/age": {
     "analysis": {
-      "one_liner": "一个简单、现代且安全的文件加密工具与 Go 库，使用显式密钥、无配置项，支持 UNIX 风格组合。",
+      "one_liner": "简单、现代且安全的文件加密工具与 Go 库，显式密钥、无配置项、支持 UNIX 风格组合。",
       "core_features": [
-        "显式密钥与无配置选项的简洁加密设计",
-        "支持多收件人加密与收件人文件",
-        "支持口令加密与 PEM armor 输出",
-        "内置后量子密钥支持",
-        "可作为 Go 库使用，并提供格式规范"
+        "使用 age-keygen 生成显式公私钥，支持多收件人加密",
+        "支持口令加密、SSH 公钥作为收件人、身份文件解密",
+        "支持 PEM 编码输出与标准输入输出管道组合",
+        "内置后量子密钥支持，并可通过插件扩展（如 YubiKey）",
+        "提供 Go 库与跨平台预编译二进制及多种包管理器安装"
       ],
       "tech_stack": [
         "Go",
         "age 加密格式规范",
-        "SSH 密钥兼容",
-        "插件机制（如 YubiKey、后量子插件）"
+        "SSH 密钥",
+        "PEM 编码",
+        "插件机制"
       ],
-      "highlights": "设计极简、无配置项，强调 UNIX 管道组合性，拥有公开格式规范与多语言互操作实现，并已加入后量子安全支持。",
+      "highlights": "设计极简、无配置项，密钥短且显式，强调 UNIX 组合性；有公开格式规范与多种语言互操作实现，并支持后量子密钥与硬件令牌插件。",
       "target_audience": "需要简单可靠文件加密的开发者与运维人员，以及希望在 Go 项目中集成加密能力的工程师。",
       "scores": {
         "innovation": 4,
@@ -58975,10 +58990,10 @@
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 24734,
+    "stars_at_analysis": 25187,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-05T10:54:33+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "karpathy/autoresearch": {
@@ -59014,34 +59029,33 @@
   },
   "flyhero/antumi": {
     "analysis": {
-      "one_liner": "多Agent桌面工作台，统一调度Claude Code、Codex等CLI，支持并行任务、委派协作与额度续跑。",
+      "one_liner": "多 Agent 工作台，支持 24 种编码 Agent 并行协作、额度可视化与手机端审阅。",
       "core_features": [
-        "任务与Bug自动接手：从来源同步事项后交给Agent分析或建任务修复",
-        "群聊答疑：接入飞书、钉钉、Slack，同事@智能体即读代码回答",
-        "多Agent协作：支持委派、团队、群聊三种模式并行开发",
-        "额度管理：多账号自动切换、额度恢复后预约续跑、用量统计",
-        "跨端接续：桌面端会话可在手机端继续"
+        "自动检测并复用本机已登录的 Claude Code、Codex 等 24 种编码 Agent 与账号",
+        "多 Agent 团队协作：角色分工、群聊讨论、负责人拆分任务并行开发",
+        "额度可视化与多账号自动切换，额度用尽时交接给其他 Agent 继续",
+        "手机端扫码连接，远程审批命令、发送任务与验收结果",
+        "插件接入 GitHub、Jira、Linear 等任务源，支持定时巡检与聊天渠道问答"
       ],
       "tech_stack": [
         "TypeScript",
-        "Electron类桌面端（macOS/Windows/Linux）",
-        "Claude Code",
-        "Codex",
-        "Cursor",
-        "多Agent CLI集成"
+        "跨平台桌面端（macOS/Windows/Linux）",
+        "移动端（iOS/Android/HarmonyOS）",
+        "Web 访问",
+        "插件机制"
       ],
-      "highlights": "不替换已有Agent登录，而是作为前置调度层统一接入近二十种Agent CLI，把任务来源、群聊答疑、多Agent协作与额度续跑整合进一个工作台，解决实际使用中的断档与并行痛点。",
-      "target_audience": "已在使用Claude Code、Codex等Agent CLI，希望统一管理多Agent、并行任务与额度调度的开发者及团队。",
+      "highlights": "把多个编码 Agent 统一到一个工作台，解决额度耗尽断档与并行协作问题，并支持从桌面到手机的连续审阅体验。",
+      "target_audience": "使用 Claude Code、Codex、Cursor 等编码 Agent 的开发者与需要多 Agent 并行协作的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
-        "learning_value": 3
+        "learning_value": 4
       }
     },
-    "stars_at_analysis": 924,
+    "stars_at_analysis": 1682,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-05T10:54:33+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "gtai-1/flow-mcp": {
@@ -59172,20 +59186,20 @@
   },
   "voltagent/awesome-design-md": {
     "analysis": {
-      "one_liner": "收录热门品牌设计系统的 DESIGN.md 文档集，供 AI 编码代理生成风格一致的 UI。",
+      "one_liner": "收录 134 个知名网站设计系统的 DESIGN.md 文档，供 AI 编码代理生成风格一致的 UI。",
       "core_features": [
-        "提供 134 份来自真实网站的设计系统 DESIGN.md 文件",
-        "按 AI 平台、开发者工具等类别整理，附风格特征描述",
-        "纯 Markdown 格式，放入项目根目录即可被 AI 代理读取",
-        "支持按需请求指定网站的设计文档",
-        "覆盖 Anthropic、OpenAI、GitHub、Cursor 等知名品牌"
+        "提供 134 份可直接使用的 DESIGN.md 设计系统文档",
+        "按 AI 平台、开发者工具等类别整理真实网站设计分析",
+        "包含设计模式、设计令牌与规则等深度分析内容",
+        "纯 Markdown 格式，无需 Figma 导出或 JSON schema 等工具",
+        "支持向项目根目录放入文件后由 AI 代理生成匹配 UI"
       ],
       "tech_stack": [
         "Markdown",
         "AI 编码代理",
         "Google Stitch"
       ],
-      "highlights": "用纯文本 Markdown 承载设计系统，无需 Figma 导出或 JSON schema，直接让 AI 代理理解并复现品牌视觉语言，降低 UI 生成的一致性成本。",
+      "highlights": "用纯文本 Markdown 承载设计系统，LLM 可直接读取，无需解析或配置；覆盖 OpenAI、GitHub、Cursor 等大量真实网站的设计语言分析，社区热度极高。",
       "target_audience": "使用 AI 编码代理或网页构建工具生成 UI 的前端开发者、设计师与独立开发者。",
       "scores": {
         "innovation": 4,
@@ -59193,42 +59207,43 @@
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 144615,
+    "stars_at_analysis": 149574,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "juanfont/headscale": {
     "analysis": {
-      "one_liner": "开源自托管的 Tailscale 控制服务器实现，用于构建私有 WireGuard 覆盖网络。",
+      "one_liner": "Tailscale 控制服务器的开源自托管实现，为个人与小团队搭建私有 tailnet。",
       "core_features": [
-        "自托管 Tailscale 控制服务器，替代官方控制平面",
+        "自托管 Tailscale 控制服务器，替代官方控制面",
         "基于 WireGuard 的覆盖网络与 NAT 穿透",
-        "分配客户端 IP、管理用户边界与机器共享",
-        "支持单 tailnet 场景，面向个人与小团队",
-        "提供配置生成命令与 NixOS 模块"
+        "分配客户端 IP、划分用户边界、支持节点间共享",
+        "暴露节点宣告的路由",
+        "提供示例配置生成命令与稳定/开发双版本文档"
       ],
       "tech_stack": [
         "Go",
         "WireGuard",
-        "Protobuf/Buf",
-        "golangci-lint",
+        "Protobuf",
+        "Buf",
         "Nix",
+        "golangci-lint",
         "Make"
       ],
-      "highlights": "以开源方式复刻 Tailscale 控制服务器，让自托管者无需依赖官方服务即可运行私有 tailnet，且项目由社区维护并有 Tailscale 员工参与贡献。",
-      "target_audience": "希望自建私有组网、替代 Tailscale 官方控制平面的自托管爱好者、家庭实验室用户与小型开源组织开发者。",
+      "highlights": "以窄范围单 tailnet 为目标，专注服务自托管者与爱好者；与 Tailscale 客户端兼容，且维护者与社区协作方向明确。",
+      "target_audience": "希望自建私有 VPN 控制面的自托管者、家庭实验室玩家与小型开源组织开发者",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 47236,
+    "stars_at_analysis": 47592,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "alibaba/fastjson2": {
@@ -59462,34 +59477,35 @@
   },
   "gopeedlab/gopeed": {
     "analysis": {
-      "one_liner": "基于 Go 与 Flutter 的跨平台高速下载管理器，支持 HTTP、BitTorrent、HLS、FTP、ed2k 等协议。",
+      "one_liner": "基于 Go 与 Flutter 的跨平台高速下载管理器，支持 HTTP、BitTorrent、HLS、FTP、ed2k 等多种协议。",
       "core_features": [
         "多协议下载：HTTP/HTTPS、FTP/FTPS/FTPES、HLS、BitTorrent、磁力链接与 ed2k",
-        "完整 BitTorrent 能力：DHT、uTP、Web Seeds、选择性下载、Tracker 管理与做种限制",
-        "灵活任务管理：暂停、恢复、重试、批量操作、分类、搜索过滤与重启后任务恢复",
-        "JavaScript 扩展机制，可接入视频平台、AI 模型仓库、云存储等下载源",
-        "自动化与集成：REST API、CLI、Webhook、下载后脚本及 MCP 接口供 AI 代理调用"
+        "完整 BitTorrent 功能：DHT 节点发现、uTP 传输、Web Seeds、选择性下载、Tracker 管理与做种限制",
+        "任务管理：暂停、恢复、重试、批量操作、搜索筛选、分类与重启后任务恢复",
+        "JavaScript 扩展机制，可扩展视频平台、AI 模型库、云存储等下载源，并内置 FFmpeg 合并音视频",
+        "自动化与集成：REST API、CLI、Webhooks、下载后脚本、浏览器集成与 MCP 接口供 AI 代理调用"
       ],
       "tech_stack": [
         "Go",
         "Flutter",
+        "BitTorrent/DHT/uTP",
+        "FFmpeg（WebAssembly）",
         "JavaScript 扩展",
-        "WebAssembly（内置 FFmpeg）",
         "REST API / CLI / MCP",
         "Docker"
       ],
-      "highlights": "用 Flutter 原生渲染界面而非 Electron 或 WebView，体积小、开销低；同时具备完整 BitTorrent 实现、JS 扩展生态、内置 FFmpeg 合并音视频以及 MCP 接口的 AI 集成能力，跨桌面、移动端与 Web。",
-      "target_audience": "需要跨平台下载工具的终端用户，以及希望基于其 REST API、CLI 或扩展机制做自动化集成与二次开发的开发者。",
+      "highlights": "用 Flutter 原生渲染替代 Electron/WebView，体积与开销更小；同时覆盖桌面、移动端与 Web，并具备 JS 扩展、内置 FFmpeg 与 MCP 接口等现代能力。",
+      "target_audience": "需要跨平台下载工具的普通用户，以及希望基于其 REST API、CLI、扩展机制或 MCP 接口做二次开发与自动化的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 30359,
+    "stars_at_analysis": 30719,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "hyperium/hyper": {
@@ -60005,34 +60021,33 @@
   },
   "jackwener/opencli": {
     "analysis": {
-      "one_liner": "把任意网站变成 CLI，并让 AI Agent 直接操作你已登录的 Chrome 浏览器。",
+      "one_liner": "把任意网站变成 CLI，并让 AI 代理操作已登录的 Chrome 浏览器。",
       "core_features": [
-        "170+ 内置站点适配器，覆盖 Bilibili、知乎、小红书、Reddit、HackerNews、Twitter/X 等",
-        "通过浏览器桥接扩展和本地守护进程复用已登录的 Chrome 会话，无需导出 Cookie",
-        "提供 browser 原语（导航、点击、填表、提取、截图、网络检查）供 AI Agent 调用",
-        "命令默认输出结构化 JSON，成功与失败均有统一契约，便于 Agent 解析",
-        "支持用 adapter 子命令端到端编写并测试新的站点适配器"
+        "170+ 内置站点适配器，覆盖 B 站、知乎、小红书、Reddit、Twitter/X 等",
+        "通过浏览器桥接扩展与本地守护进程，直接复用已登录的 Chrome 会话，无需导出 Cookie",
+        "提供 browser 原语（导航、点击、填表、提取、截图、网络检查）供 AI 代理操作任意页面",
+        "统一 JSON 命令契约（ok/data/error），便于代理与脚本消费",
+        "支持用 adapter 技能端到端编写并测试新的站点适配器"
       ],
       "tech_stack": [
-        "Node.js (>=20.18.1)",
         "JavaScript",
-        "Chrome 扩展（Browser Bridge）",
-        "本地守护进程",
-        "npm 包分发",
-        "MCP / Agent Skill 集成"
+        "Node.js (>=20.18.1)",
+        "Chrome/Chromium 扩展（Browser Bridge）",
+        "npm 包 @jackwener/opencli",
+        "MCP / AI Agent 技能（Claude Code、Cursor）"
       ],
-      "highlights": "把「已登录浏览器会话」作为确定性接口暴露给人类与 AI Agent，零 Cookie 导出、零内置 LLM token 开销，并同时提供通用浏览器原语与大量现成站点适配器，还附带适配器编写与测试工具链。",
-      "target_audience": "需要为 AI Agent 提供浏览器自动化能力的开发者、构建 MCP/Agent 工具链的工程师，以及希望把常用网站封装成命令行接口的自动化脚本作者。",
+      "highlights": "以 CLI 形式复用真实登录态浏览器，零 Cookie 导出、零内置 LLM token 开销，同时提供站点适配器与通用浏览器原语两条路径，并配套适配器编写与测试工具链。",
+      "target_audience": "需要为 AI 代理提供浏览器自动化能力的开发者，以及希望把常用网站封装成命令行工具的工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 33736,
+    "stars_at_analysis": 33991,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "elizaos/eliza": {
@@ -61178,32 +61193,32 @@
   },
   "rancher/rancher": {
     "analysis": {
-      "one_liner": "面向生产环境的开源容器管理平台，让 Kubernetes 随处运行并简化运维。",
+      "one_liner": "面向生产环境的开源容器管理平台，简化 Kubernetes 的部署与运维。",
       "core_features": [
-        "统一管理多集群 Kubernetes 的部署与运行",
-        "满足企业 IT 合规要求并赋能 DevOps 团队",
-        "提供 Web 界面与一键 Docker 快速启动",
-        "支持安装、升级与版本发布管理",
-        "集成多种开源组件与模块化扩展"
+        "统一管理多集群 Kubernetes 环境",
+        "通过 Helm 在 Kubernetes 集群上安装部署",
+        "提供单节点 Docker 演示镜像用于快速评估",
+        "满足企业 IT 要求并支持 DevOps 团队协作",
+        "包含构建与打包配置文档"
       ],
       "tech_stack": [
         "Go",
         "Kubernetes",
-        "Docker",
-        "Helm"
+        "Helm",
+        "Docker"
       ],
-      "highlights": "作为元仓库打包并包含 Rancher 主体代码，是企业级 Kubernetes 管理的事实标准之一，社区活跃、Star 与 Fork 规模大，文档与支持渠道完善。",
-      "target_audience": "需要在生产环境中部署和管理 Kubernetes 的平台工程师、运维与 DevOps 团队，以及学习容器编排平台架构的开发者。",
+      "highlights": "作为元仓库打包并包含 Rancher 大部分代码库，提供从演示到生产的多层次部署方式，社区与文档体系完善。",
+      "target_audience": "需要在生产环境部署和管理 Kubernetes 的平台工程师、运维人员与 DevOps 团队。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 26490,
+    "stars_at_analysis": 26499,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "kunkundi/crossdesk": {
@@ -62503,33 +62518,32 @@
   },
   "honojs/hono": {
     "analysis": {
-      "one_liner": "基于 Web 标准的轻量超快 Web 框架，可运行于多种 JavaScript 运行时",
+      "one_liner": "基于 Web 标准构建的小巧、超快的多运行时 Web 框架",
       "core_features": [
-        "RegExpRouter 高性能路由，不使用线性循环",
-        "零依赖、体积极小，tiny 预设小于 12kB",
-        "同一份代码可运行于 Cloudflare Workers、Deno、Bun、Node.js 等多种运行时",
-        "内置中间件与自定义、第三方中间件生态",
+        "RegExpRouter 等高性能路由，非线性循环匹配",
+        "零依赖、极轻量，tiny 预设小于 12kB",
+        "同一份代码可运行于 Cloudflare Workers、Deno、Bun、AWS Lambda、Node.js 等多种运行时",
+        "内置中间件与第三方中间件生态",
         "简洁 API 与一流的 TypeScript 类型支持"
       ],
       "tech_stack": [
         "TypeScript",
         "Web Standard API",
-        "RegExpRouter",
-        "npm",
-        "JSR"
+        "RegExpRouter/SmartRouter/LinearRouter/PatternRouter",
+        "npm/JSR 分发"
       ],
-      "highlights": "零依赖且基于 Web 标准，跨多运行时通用，同时兼顾极致性能与轻量体积，并提供出色的 TypeScript 开发体验",
-      "target_audience": "需要在边缘计算或多运行时环境构建 API 的 TypeScript 与 JavaScript 开发者",
+      "highlights": "以 Web 标准 API 为基础，零依赖且体积极小，同时兼顾极致路由性能与跨运行时一致性，是边缘计算与 Serverless 场景下少见的轻量框架选择。",
+      "target_audience": "面向边缘计算、Serverless 与多运行时部署的 TypeScript/JavaScript 后端开发者，以及追求轻量与高性能的 Web API 开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 33583,
+    "stars_at_analysis": 33753,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "hatchet-dev/hatchet": {
@@ -62628,13 +62642,13 @@
   },
   "lemomo-ai/lemo-opuscar": {
     "analysis": {
-      "one_liner": "面向编码智能体的影片风格工具箱，99种风格配代码生成的示例短片，也可自建风格。",
+      "one_liner": "面向编码智能体的代码制影片风格工具箱，内置99种风格与演示短片。",
       "core_features": [
-        "99种现成影片风格，按画面观感分15类，每种含风格提示词与代码生成的示例短片",
-        "通过Claude Code插件安装，一句话指令即可让智能体按指定风格制作影片",
-        "智能体以代码逐帧渲染画面、生成配乐与配音，无需视频生成模型或素材库",
-        "支持把库内风格改成自有品牌风格，或从空白创建新风格并长期保存",
-        "提供画廊浏览、分镜预览、自定义配音/音乐/素材等制作选项"
+        "99种现成影片风格，每种配一支纯代码生成的演示短片",
+        "通过一句话指令让智能体按指定风格制作影片",
+        "支持改造现有风格或从零创建并保存自定义风格",
+        "提供导演、技术指南与逐帧渲染、配音、配乐混音流程",
+        "以插件形式安装，可在任意目录使用"
       ],
       "tech_stack": [
         "JavaScript",
@@ -62643,21 +62657,20 @@
         "Python",
         "Canvas",
         "WebGL",
-        "Claude Code 插件/技能机制",
-        "Blender（示例短片）"
+        "Claude Code 插件"
       ],
-      "highlights": "把“风格”抽象为可复用的提示词加代码示例，让编码智能体像小工作室一样完成导演、绘制、配乐与混音，全程不依赖视频生成模型；风格可自定义并跨更新保留。",
-      "target_audience": "使用 Claude Code 等编码智能体、希望用代码低成本产出短片或品牌视频的开发者与内容创作者。",
+      "highlights": "把影片风格沉淀为可复用的风格提示词与代码演示，全部画面、配乐与旁白由智能体写代码生成，不依赖视频生成模型或素材库，并支持用户打造专属风格。",
+      "target_audience": "使用 Claude Code 等编码智能体、希望用代码快速产出短片或品牌视频的开发者与创作者。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 32288,
+    "stars_at_analysis": 34799,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "twobirdsfly/hentai-park": {
@@ -63965,33 +63978,33 @@
   },
   "moonlight-stream/moonlight-android": {
     "analysis": {
-      "one_liner": "面向 Android 的开源 GameStream 客户端，可将 Windows PC 游戏串流到安卓设备。",
+      "one_liner": "安卓端开源游戏串流客户端，可将 Windows PC 游戏串流到安卓设备。",
       "core_features": [
-        "通过 NVIDIA GameStream 或 Sunshine 将 PC 游戏串流至 Android 设备",
-        "支持家庭局域网与互联网远程串流",
-        "提供 Google Play、Amazon、F-Droid 与 APK 多种分发方式",
-        "支持多语言翻译协作与持续集成构建"
+        "支持 NVIDIA GameStream 与 Sunshine 服务端",
+        "将 PC 游戏库串流到安卓设备",
+        "支持局域网与互联网远程串流",
+        "提供 Google Play、F-Droid 等多渠道分发",
+        "支持多语言翻译协作"
       ],
       "tech_stack": [
         "Java",
         "Android SDK",
         "Android NDK",
         "Gradle",
-        "GitHub Actions CI",
-        "Weblate"
+        "Android Studio"
       ],
-      "highlights": "与 Sunshine 开源服务端配合，形成可自托管的低延迟游戏串流方案，社区活跃且分发渠道完善。",
-      "target_audience": "希望自建游戏串流方案的 Android 开发者、开源游戏串流爱好者及需要学习 Android 原生与 NDK 集成的工程师。",
+      "highlights": "成熟的开源串流客户端，拥有近 8000 Star 与 2000+ Fork，社区活跃且支持多平台客户端生态。",
+      "target_audience": "希望自建游戏串流方案的安卓开发者，以及想学习安卓原生与 NDK 混合开发、网络串流实现的工程师。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 7871,
+    "stars_at_analysis": 7975,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-21T09:10:42+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "antoniaci/blackbird": {
@@ -64291,31 +64304,31 @@
     "analysis": {
       "one_liner": "把 Mac、Windows、Linux、Android、iPhone 和浏览器连成一张桌面，共享屏幕、文件、剪贴板、键鼠与通知。",
       "core_features": [
-        "跨设备共享鼠标键盘，光标可跨屏移动并控制多台电脑",
-        "跨设备共享剪贴板、文件拖拽、屏幕与窗口、应用",
-        "手机通话、短信、通知、摄像头与屏幕在电脑上使用",
-        "支持同 Wi-Fi、USB、Tailscale、蓝牙与直连 Wi-Fi 等多种连接方式",
-        "无需账号与云端，设备间端到端加密通信"
+        "跨平台键鼠共享与屏幕边缘穿越，支持多设备同时互联",
+        "文件拖拽传输、剪贴板同步、通知与通话短信共享",
+        "手机摄像头与屏幕作为电脑外设，平板可作第二屏",
+        "插件商店扩展 AI 代理、命令面板、自动化与主题",
+        "无需账号与云端，端到端加密，支持蓝牙与直连 Wi-Fi 等无共享网络场景"
       ],
       "tech_stack": [
         "JavaScript",
-        "Rust",
-        "UDP 原生输入通道",
-        "Web 浏览器端",
-        "Android/iOS/macOS/Windows/Linux 多平台打包"
+        "Rust（原生输入通道）",
+        "UDP",
+        "Web 浏览器",
+        "Electron 类桌面应用（推断自跨平台桌面端）"
       ],
-      "highlights": "一个应用覆盖全部主流平台，iPhone 与 iPad 无需安装 App 即可通过浏览器加入，且不依赖账号、云服务或共享网络，是 Phone Link、KDE Connect、Synergy 等的开源替代。",
-      "target_audience": "拥有多台电脑与手机、希望统一键鼠与数据流转的开发者与极客用户，以及关注隐私、偏好自托管与开源方案的跨平台用户。",
+      "highlights": "一个应用覆盖 Mac、Windows、Linux、Android、iOS 与浏览器，替代 Phone Link、KDE Connect、Synergy 等多个工具，且完全本地、无账号无云、开源可扩展插件。",
+      "target_audience": "拥有多台电脑与手机、希望统一键鼠与文件流转的开发者与极客用户，以及关注隐私、偏好自托管与开源方案的人群。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 7477,
+    "stars_at_analysis": 8637,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-22T09:10:42+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "comet-ml/opik": {
@@ -65071,37 +65084,37 @@
     "analysis": {
       "one_liner": "用 Rust 构建的跨平台原生 UI 框架，一套代码运行于 iOS、Android、桌面、终端与 Web。",
       "core_features": [
-        "TSX 或纯 Rust 编写应用，通过 nshm crate 以 Rust 扩展组件与模块",
-        "各平台使用原生视图渲染：UIKit、Android View、AppKit、Win32、GTK 4、GPUI、终端 Cell 与 Web HTML",
-        "共享响应式引擎、flexbox/grid 布局、系统文本输入与无障碍支持",
+        "TSX 或纯 Rust 编写应用，共享响应式引擎、Flexbox/Grid 布局与无障碍能力",
+        "各平台使用原生视图渲染：UIKit、Android View、AppKit、Win32、GTK 4、GPUI、ratatui、HTML",
         "可嵌入现有原生应用，也可打包为独立应用或静态网站",
-        "运行时加载签名 TSX 包，在宿主配置的沙箱中执行插件与 AI 生成界面"
+        "运行时加载签名 TSX 模块，支持插件与宿主控制的沙箱能力",
+        "提供 nsh CLI 统一构建打包，支持 TSX 热更新与无头追踪"
       ],
       "tech_stack": [
         "Rust",
-        "TSX",
+        "TSX/TypeScript",
         "Tailwind CSS",
-        "UIKit",
-        "Android Views",
-        "AppKit",
-        "Win32/Direct2D",
-        "GTK 4",
+        "UIKit/CoreText",
+        "Android Views/StaticLayout",
+        "AppKit/Core Animation",
+        "Win32/Direct2D/DirectWrite",
+        "GTK 4/Pango",
         "GPUI",
         "ratatui",
         "HTML/CSS"
       ],
-      "highlights": "以 Rust 为核心统一多端原生渲染与状态逻辑，同时支持 TSX 热更新、Rust 扩展与运行时沙箱插件，并面向 AI 生成界面提供类型声明与模型可读文档。",
-      "target_audience": "需要一套代码覆盖移动端、桌面端、终端与 Web 的跨平台应用开发者，以及希望用 Rust 编写原生 UI 或嵌入现有原生应用的工程师。",
+      "highlights": "同一套组件、状态与 API 覆盖八个目标平台，同时保留各平台原生渲染与交互；应用可完全掌控视觉设计，并支持运行时下发 TSX 界面与 AI 生成界面。",
+      "target_audience": "希望用 Rust 或 TSX 一次编写多端原生界面的应用开发者，以及需要将跨平台 UI 嵌入现有原生应用或构建可扩展插件化应用的团队。",
       "scores": {
         "innovation": 5,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 5469,
+    "stars_at_analysis": 6102,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "shanraisshan/claude-code-best-practice": {
@@ -68473,35 +68486,37 @@
   },
   "nvidia/noca": {
     "analysis": {
-      "one_liner": "NVIDIA 开源计算机使用智能体与 CLI，在隔离目标机上执行桌面、浏览器与终端任务。",
+      "one_liner": "NVIDIA 开源计算机使用智能体与 CLI，可在隔离目标机上跨桌面、浏览器和终端执行任务。",
       "core_features": [
-        "通过 CLI 创建并管理目标虚拟机与 OpenShell 沙箱，支持多任务并行运行",
-        "智能体以规划者、执行者、评估者分工，调用计算机、浏览器与终端工具",
-        "可配置工具审批、输入请求与事件记录，便于检查动作与结果",
-        "支持为规划与执行角色配置不同 OpenAI 兼容模型端点，并可接入 MCP 工具",
-        "提供可复现示例任务与 OSWorld、WebArena 等基准评测结果"
+        "通过 CLI 创建并管理目标虚拟机与 OpenShell 智能体沙箱，支持多任务并行",
+        "智能体具备规划、执行、评估三类角色，可操作桌面、浏览器与终端工具",
+        "支持工具审批、输入请求与事件记录，便于检查动作与结果",
+        "规划与执行可配置不同 OpenAI 兼容模型端点，凭证由路由器隔离",
+        "提供可复现示例任务与基准评测结果，支持 MCP 工具与 Lite 直连模式"
       ],
       "tech_stack": [
         "Python",
         "Pydantic AI",
-        "Go CLI",
-        "OpenShell 沙箱",
-        "Multipass/SSH",
-        "HTTPS 工具服务",
-        "Fern 文档站"
+        "Go",
+        "OpenShell",
+        "Multipass",
+        "SSH",
+        "HTTPS 服务",
+        "Fern 文档",
+        "Docker 镜像"
       ],
-      "highlights": "面向安全研究设计：沙箱策略、凭据分离与工具审批机制，配合完整轨迹记录，可系统研究智能体行为与失败案例。",
-      "target_audience": "研究计算机使用智能体安全性、规划执行与评测的研究者，以及需要自动化桌面、浏览器和终端工作流的开发者。",
+      "highlights": "面向安全研究设计，将智能体沙箱与目标机分离，结合沙箱策略、凭证分离和工具审批来约束智能体行为，并保留完整执行轨迹供分析。",
+      "target_audience": "研究计算机使用智能体安全性、规划与执行能力及基准评测的 AI 研究者与安全工程师",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 10893,
+    "stars_at_analysis": 15107,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T20:00:08+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "microsoft/agent-governance-toolkit": {
@@ -68837,12 +68852,12 @@
   },
   "l0ng-ai/openidea": {
     "analysis": {
-      "one_liner": "用 Rust 重建的 IntelliJ IDEA 风格原生 IDE，支持 60+ 语言与完整开发工具链。",
+      "one_liner": "用 Rust 重写的开源 IDE，支持并行运行编码 Agent，内置多语言代码智能与调试工具。",
       "core_features": [
-        "IntelliJ IDEA 风格键位、工具窗口与全局搜索",
-        "内置编辑器、代码洞察、调试器、Git、终端、数据库与 HTTP 客户端",
-        "支持 60+ 语言，覆盖 macOS、Windows、Linux 三平台",
-        "沙箱化 WebAssembly 插件系统，支持动作、补全、主题、语言等扩展",
+        "并行运行多个编码 Agent 的工作区",
+        "支持 60+ 语言的代码智能、调试器、Git、终端、数据库与 HTTP 客户端",
+        "沙箱化 WebAssembly 插件系统，支持主题、图标与语言扩展",
+        "跨平台原生应用，支持 macOS、Windows、Linux 及移动端远程连接",
         "启动速度与内存占用显著优于 IntelliJ IDEA 的基准测试"
       ],
       "tech_stack": [
@@ -68851,18 +68866,18 @@
         "Tauri",
         "WebAssembly"
       ],
-      "highlights": "以 Rust 核心实现原生 IDE，在启动时间、内存占用和退出速度上大幅领先 IntelliJ IDEA，同时保留其熟悉的工作方式，并提供沙箱化 WASM 插件生态。",
-      "target_audience": "希望获得轻量高性能 IDE 的开发者、习惯 IntelliJ IDEA 工作流的 Java/多语言开发者，以及想开发 IDE 插件的扩展作者。",
+      "highlights": "以 Rust 核心重写 IDE，保留 IntelliJ IDEA 的操作习惯与快捷键，同时提供并行 Agent 工作区；基准测试显示启动与内存占用远低于 IDEA，插件以沙箱化 WASM 运行。",
+      "target_audience": "希望获得轻量高性能 IDE 的开发者、需要并行调度编码 Agent 的团队，以及对 Rust 桌面应用与 WASM 插件架构感兴趣的工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 16600,
+    "stars_at_analysis": 18282,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T08:54:27+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "sansan0/trendradar": {
@@ -69292,44 +69307,44 @@
   },
   "unkwsr/open-aim": {
     "analysis": {
-      "one_liner": "基于真实地图与枪械后坐力的 VALORANT 免费瞄准训练器，可在实际对局地图上练习。",
+      "one_liner": "基于真实地图、枪械后坐力与移动精度的 VALORANT 免费瞄准训练器。",
       "core_features": [
-        "12 张真实地图上的 87 个训练场景，涵盖预瞄、守点、反闪、追踪等",
-        "机器人可设置 Iron 到 Radiant 段位，会探头、闪光、补枪与换位",
-        "场景编辑器可自定义机器人行为、掩体与移动路线，并支持录制自身移动",
-        "社区工坊支持 Discord 登录上传、点赞、排行榜与离线游玩",
-        "导入 VALORANT 灵敏度、准星与按键，并提供其他游戏灵敏度换算"
+        "12 张真实地图上的 87 个场景，涵盖预瞄、守点、反闪、追踪等训练",
+        "可自定义场景编辑器，支持机器人行为、走位路径与掩体搭建",
+        "社区工坊，支持上传、点赞、排行榜与离线游玩",
+        "导入 VALORANT 灵敏度、准星与按键，并提供其他游戏灵敏度换算",
+        "回合后统计命中率、逐发误差图与整局回放"
       ],
       "tech_stack": [
         "JavaScript",
         "Node.js",
         "WebGL 2",
-        "Electron 风格桌面打包",
+        "Electron 桌面应用打包",
         "Mach9（Apple Silicon 上的 Wine 构建）"
       ],
-      "highlights": "用真实地图与真实枪械后坐力、移动精度还原游戏内手感，机器人行为接近真人（探头、闪光、补枪），并配有场景编辑器与社区工坊，全部免费且数据本地保存。",
-      "target_audience": "希望用真实地图与枪械手感进行针对性训练、并愿意自定义训练场景的 VALORANT 玩家与射击游戏爱好者。",
+      "highlights": "把真实地图、真实后坐力与移动精度还原到训练器中，并配有场景编辑器与社区工坊，免费且数据本地保存。",
+      "target_audience": "希望用真实地图与枪械手感进行针对性训练的 VALORANT 玩家，以及想二次开发或制作训练场景的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 3
       }
     },
-    "stars_at_analysis": 669,
+    "stars_at_analysis": 782,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-23T20:00:08+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "mlflow/mlflow": {
     "analysis": {
-      "one_liner": "开源 AI 工程平台，用于调试、评估、监控和优化 LLM、Agent 与 ML 模型应用。",
+      "one_liner": "开源 AI 工程平台，用于调试、评估、监控和优化 LLM、Agent 与 ML 模型应用",
       "core_features": [
-        "LLM 与 Agent 全链路追踪可观测性，基于 OpenTelemetry 并支持 MCP",
-        "系统化评估与 50+ 内置指标及 LLM 裁判，可自定义指标",
-        "Prompt 版本管理、血缘追踪与自动优化",
-        "AI Gateway 统一接入多模型供应商，支持限流、回退、成本控制与 A/B 流量切分",
-        "ML 生命周期管理：实验追踪、模型评估与模型注册"
+        "LLM 与 Agent 全链路追踪可观测性，基于 OpenTelemetry，支持任意模型提供方与 Agent 框架",
+        "系统化评估与质量指标追踪，内置 50+ 指标与 LLM 评判器，可自定义指标",
+        "Prompt 版本管理、血缘追踪与自动 Prompt 优化",
+        "AI Gateway 统一网关，支持路由、限流、回退、成本控制、凭据管理与 A/B 流量切分",
+        "ML 生命周期管理，包括实验追踪、模型评估与模型注册等"
       ],
       "tech_stack": [
         "Python",
@@ -69337,20 +69352,22 @@
         "MCP",
         "Docker",
         "Kubernetes",
-        "OpenAI 兼容接口"
+        "OpenAI 兼容接口",
+        "TypeScript/JavaScript",
+        "Java"
       ],
-      "highlights": "覆盖从实验追踪到 LLM 生产可观测性、评估、Prompt 管理与 AI 网关的完整闭环，且完全开源可自托管，月下载量超 6000 万，生态成熟度高。",
-      "target_audience": "构建和运维 LLM、Agent 及传统机器学习应用的算法工程师、MLOps 与平台工程团队。",
+      "highlights": "完全开源且可自托管，覆盖从 LLM/Agent 可观测性、评估、Prompt 管理到 AI Gateway 的完整生产链路，月下载量超 6000 万，生态集成广泛",
+      "target_audience": "构建和运维 LLM、Agent 及机器学习应用的 AI 工程师、MLOps 平台团队与数据科学家",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 29429,
+    "stars_at_analysis": 30918,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-24T00:30:00+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "pydantic/pydantic": {
@@ -70419,34 +70436,36 @@
   },
   "ccch1mneyyy/dsh-go": {
     "analysis": {
-      "one_liner": "把 DeepSeek Harness 等编码 Agent 装进手机，本机运行或远程遥控电脑。",
+      "one_liner": "把 DeepSeek Harness 等编码 Agent 装进手机，本机运行并可远程遥控电脑。",
       "core_features": [
-        "多 Agent 统一客户端，支持 DSH、Claude Code、Codex、Antigravity、Gemini CLI 等",
-        "手机本机运行 Agent，也可通过 SSH 或远程方式遥控电脑",
-        "Agent Hive 蜂巢协作：跨设备组队、任务看板与集中审批",
-        "原生聊天体验：中途插话、语音输入、交互卡片与 HTML 小程序",
-        "插件市场、MCP 管理及飞书、钉钉、Notion 等连接器"
+        "多 Agent 统一客户端：DSH、Claude Code、Codex、Antigravity、Gemini CLI 等同一界面切换",
+        "本机运行与远程控制：Android/iOS/HarmonyOS 本地部署，支持 SSH 与远程连接",
+        "Agent Hive 蜂巢协作：跨设备 Agent 组队、任务板分工与集中审批",
+        "原生聊天体验：中途插话/排队、原生与 Web UI 切换、语音输入与实时通话",
+        "插件与 MCP 生态：插件市场、飞书/企微/钉钉/Notion/Linear 连接器、MCP 管理"
       ],
       "tech_stack": [
         "Dart",
         "Flutter",
         "Node.js",
-        "Live2D",
+        "DSH (DeepSeek Harness)",
         "MCP",
-        "SSH"
+        "SSH",
+        "Live2D",
+        "Android/iOS/HarmonyOS/Windows/macOS/Linux"
       ],
-      "highlights": "跨 Android、iOS、鸿蒙、Windows、macOS、Linux 六端的统一 Agent 客户端，内置本机运行时与远程网关，并加入 Agent 蜂巢协作、Live2D 陪伴房间等差异化玩法。",
-      "target_audience": "希望在移动端使用或远程调度编码 Agent 的开发者，以及需要多 Agent 协作与跨设备管理的团队。",
+      "highlights": "跨六大平台把编码 Agent 装进口袋，既能本机运行也能远程遥控电脑，并用 Agent Hive 实现多设备多 Agent 平等协作与统一审批，还叠加 Live2D 陪伴、主题宠物等差异化体验。",
+      "target_audience": "希望在移动端使用或远程操控编码 Agent 的开发者、多 Agent 工作流重度用户，以及关注跨平台 Flutter 与本地 AI 运行方案的工程师。",
       "scores": {
         "innovation": 4,
-        "practicality": 4,
-        "learning_value": 3
+        "practicality": 5,
+        "learning_value": 4
       }
     },
-    "stars_at_analysis": 77606,
+    "stars_at_analysis": 86640,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-26T00:14:39+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "storytold/craft-libs": {
@@ -71519,11 +71538,11 @@
     "analysis": {
       "one_liner": "基于补丁版 Chromium 的开源反检测指纹浏览器，支持多账号隔离与 AI 代理控制。",
       "core_features": [
-        "C++ 内核级指纹隔离，每窗口独立 OS/GPU/Canvas/WebAudio 指纹与 WebRTC 防泄漏",
-        "智能代理池与前置代理链，支持地理对齐、动态 IP 轮换与出口 IP 重复告警",
-        "内置原生 Chrome 翻译，按窗口代理路由且不改变语言指纹",
-        "批量操作与一键迁移，兼容 AdsPower/BitBrowser 导入及本地 API",
-        "内置与外部 AI 控制，提供 CLI、MCP 与 Playwright/CDP 集成"
+        "C++ 内核级指纹隔离，每窗口独立 OS/GPU/屏幕/字体/Canvas/WebAudio 配置与 WebRTC 防泄漏",
+        "智能代理池与前置代理链，支持 SOCKS5/HTTP、Clash 配置、端口段、动态 IP 轮换与地理对齐",
+        "内置原生 Chrome 翻译（替换/双语），走各窗口绑定代理且不改变语言指纹",
+        "批量操作与一键迁移，支持 Excel/CSV/AdsPower/BitBrowser 导入及本地加密凭据库与 2FA 自动填充",
+        "内置与外部 AI 控制：多供应商 API 切换、Side Agent 审批门、CLI、MCP 与 Playwright/CDP 集成"
       ],
       "tech_stack": [
         "Python",
@@ -71532,20 +71551,20 @@
         "Chromium 159（C++ 补丁）",
         "Playwright",
         "MCP",
-        "OS Keychain/Windows DPAPI"
+        "Electron/桌面打包（macOS/Windows/Linux）"
       ],
-      "highlights": "本地优先、MIT 开源且永久免费，无云端账号与遥测；通过 C++ 内核补丁实现高一致性指纹隔离，并原生面向 AI 代理与自动化场景。",
-      "target_audience": "需要多账号隔离运营、代理管理或为 AI 代理提供隔离浏览器环境的开发者与自动化工程师。",
+      "highlights": "以 10 个正交 C++ 补丁实现内核级指纹隔离，同时提供本地优先的 FastAPI 守护进程、MCP/CLI 与 Playwright 集成，让 AI 代理可零 GUI 使用隔离浏览器配置，且无云端账号与遥测。",
+      "target_audience": "需要多账号隔离运营的开发者、做反检测/指纹研究的安全与爬虫工程师，以及希望为 AI 代理提供隔离浏览器环境的自动化开发者。",
       "scores": {
         "innovation": 4,
-        "practicality": 5,
+        "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 1674,
+    "stars_at_analysis": 3042,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-28T23:51:40+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "gptme/gptme": {
@@ -71837,31 +71856,31 @@
   },
   "heyputer/everything": {
     "analysis": {
-      "one_liner": "一个单体仓库，从零重建并开源全球各类专有软件的免费替代品。",
+      "one_liner": "从零重建并开源全球各类软件，提供专有软件的免费开源替代品。",
       "core_features": [
-        "覆盖办公、协作、创意工具、工程、生产力、金融、商业、开发者工具与游戏等类别",
-        "每个应用提供在线试用与源码链接",
-        "包含电子表格、文档、演示、白板、PDF、笔记、数据库等办公应用",
-        "包含会议、团队聊天、邮件、联系人、日历等协作应用",
-        "基于 Node.js 22.12+ 的单体仓库，各应用可独立安装运行"
+        "单仓库汇集多个开源应用，覆盖办公、协作、创意、工程等类别",
+        "提供电子表格、文档、演示、白板、PDF、笔记等办公类应用",
+        "提供会议、团队聊天、邮件、通讯录、日历等协作类应用",
+        "每个应用均提供在线试用与源码入口，可独立安装运行",
+        "基于 Node.js 22.12+ 的 npm 开发流程，便于本地启动"
       ],
       "tech_stack": [
         "JavaScript",
         "Node.js",
         "npm"
       ],
-      "highlights": "以开源方式系统性重建 Excel、Slack、Photoshop、AutoCAD 等专有软件的替代品，规模宏大且已有可在线试用的应用。",
-      "target_audience": "希望参与开源替代软件建设的前端与全栈开发者，以及寻找免费开源办公与协作工具的用户。",
+      "highlights": "以单仓库形式系统性地重建并开源各类主流专有软件，覆盖办公、协作、创意、工程、金融、开发者工具与游戏等多个领域，规模与野心突出。",
+      "target_audience": "希望参与开源替代品建设的全栈与前端开发者，以及寻找免费开源办公/协作工具替代方案的团队。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 13976,
+    "stars_at_analysis": 19034,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-27T18:57:17+00:00",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   },
   "anhao/ai-pose-gallery-zh": {
@@ -73134,6 +73153,318 @@
     "prompt_version": "v1",
     "model": "deepseek-chat",
     "analyzed_at": "2026-12-30T09:34:00+00:00",
+    "readme_available": true
+  },
+  "charmbracelet/lipgloss": {
+    "analysis": {
+      "one_liner": "为终端界面提供声明式样式定义的 Go 库，类似 CSS 的布局与配色能力",
+      "core_features": [
+        "声明式链式样式 API，支持加粗、斜体、下划线、超链接等行内格式",
+        "支持 ANSI 16/256 色与 True Color，并自动降采样到终端可用色域",
+        "块级布局能力：内边距、外边距、宽高、对齐与多种边框样式",
+        "颜色工具函数：加深、变浅、互补色、透明度与渐变边框",
+        "样式为纯值类型，可安全复制与继承"
+      ],
+      "tech_stack": [
+        "Go",
+        "ANSI 终端转义序列",
+        "True Color / 256 色终端渲染"
+      ],
+      "highlights": "以 CSS 式声明语法抽象终端渲染，内置颜色自动降采样与优雅降级，API 简洁且样式不可变，适合构建 TUI 组件",
+      "target_audience": "构建终端用户界面（TUI）或命令行工具的 Go 开发者，以及熟悉 CSS 想快速上手终端样式的前端背景开发者",
+      "scores": {
+        "innovation": 4,
+        "practicality": 5,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 12185,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "heydamir/unslop": {
+    "analysis": {
+      "one_liner": "一个 Claude Code 技能，把 AI 生成的“塑料感”界面改造成有设计感的界面。",
+      "core_features": [
+        "审计界面中的 AI 味元素，如紫色渐变、发光、emoji 标签、浮夸文案与不齐间距",
+        "先给出设计方向再动手，按间距、色彩、图标、文案、字体、布局、细节、视觉与动效分轮修改",
+        "支持 Next.js、React、Vue、Svelte、Tailwind 及纯 HTML/CSS，也可针对线上站点链接",
+        "可调用图像服务生成视觉素材，并在付费生成前展示提示词并征得确认",
+        "用 Playwright 与 ffmpeg 生成 10 秒内的方形“自我改造”故事视频"
+      ],
+      "tech_stack": [
+        "Claude Code 插件",
+        "Codex",
+        "Google Antigravity",
+        "JavaScript",
+        "Playwright",
+        "ffmpeg",
+        "MCP"
+      ],
+      "highlights": "把“设计评审”流程产品化为可复用的 AI 技能：先诊断再定方向，分轮次修复，并明确区分“界面已足够好”的情况，避免过度重设计。",
+      "target_audience": "使用 AI 编程工具快速产出前端界面、希望提升视觉品质的前端与全栈开发者，以及关注 AI 生成 UI 设计规范的团队。",
+      "scores": {
+        "innovation": 4,
+        "practicality": 5,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 35800,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "markedjs/marked": {
+    "analysis": {
+      "one_liner": "一个为速度而生的轻量级 Markdown 解析与编译库，可在浏览器、服务端和命令行使用。",
+      "core_features": [
+        "高速解析 Markdown 并编译为 HTML",
+        "支持多种 Markdown 规范与风格的全部特性",
+        "可通过自定义扩展灵活适配",
+        "同时支持浏览器、Node.js 服务端与 CLI 使用",
+        "提供选项配置与演示页面"
+      ],
+      "tech_stack": [
+        "JavaScript",
+        "Node.js",
+        "npm",
+        "浏览器 UMD/ESM 模块",
+        "GitHub Actions"
+      ],
+      "highlights": "轻量且高性能，无缓存与长时间阻塞，扩展性强，生态成熟（37k+ Star），文档本身也用 marked 渲染。",
+      "target_audience": "需要在前端、服务端或命令行中高效渲染 Markdown 的 JavaScript 开发者，以及希望自定义 Markdown 扩展的开发者。",
+      "scores": {
+        "innovation": 3,
+        "practicality": 5,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 37389,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "thtbee/nectarlink": {
+    "analysis": {
+      "one_liner": "让 Android 手机与 Windows、Mac、Linux 电脑协同工作的本地优先、端到端加密开源工具。",
+      "core_features": [
+        "通知、消息与通话在电脑端同步显示",
+        "剪贴板共享与文件、照片互传",
+        "屏幕镜像与在窗口中运行手机应用",
+        "手机作为摄像头、键盘和鼠标使用",
+        "二维码、六位码或 USB 方式快速配对，无需账号与云服务"
+      ],
+      "tech_stack": [
+        "Rust",
+        "Android",
+        "Windows",
+        "macOS",
+        "Linux",
+        "ADB",
+        "Flatpak"
+      ],
+      "highlights": "用一个应用整合了 Phone Link、KDE Connect 与 LocalSend 的常见能力，并坚持本地优先、端到端加密、无账号无云，跨三大桌面平台且完全开源。",
+      "target_audience": "希望打通 Android 手机与电脑、注重隐私与数据本地化、偏好开源方案的开发者与普通用户。",
+      "scores": {
+        "innovation": 3,
+        "practicality": 5,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 11502,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "rdev/liquid-glass-react": {
+    "analysis": {
+      "one_liner": "为 React 组件实现 Apple 液态玻璃（Liquid Glass）折射与弹性视觉效果的库。",
+      "core_features": [
+        "边缘弯曲与折射效果，支持多种折射模式",
+        "可配置的磨砂、饱和度、色散与弹性参数",
+        "支持任意子元素、内边距与圆角配置",
+        "悬停与点击交互效果，边缘高光随底层光线变化",
+        "支持 mouseContainer 与全局鼠标位置手动控制"
+      ],
+      "tech_stack": [
+        "TypeScript",
+        "React",
+        "npm"
+      ],
+      "highlights": "以少量 Props 即可在 React 中复现 Apple 液态玻璃质感，参数化程度高（折射模式、色散、弹性、磨砂），并支持鼠标容器联动；需注意 Safari 与 Firefox 仅部分支持，位移效果不可见。",
+      "target_audience": "需要为 React 界面添加高级玻璃拟态/液态视觉效果的 UI 与前端开发者",
+      "scores": {
+        "innovation": 4,
+        "practicality": 4,
+        "learning_value": 3
+      }
+    },
+    "stars_at_analysis": 7289,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "azure/azure-sdk-for-go": {
+    "analysis": {
+      "one_liner": "微软官方 Azure SDK for Go，提供客户端与管理模块以调用和管理 Azure 服务。",
+      "core_features": [
+        "按服务划分的 client 与 management 模块，位于 sdk 目录",
+        "azcore 提供重试、日志、传输协议与认证等共享能力",
+        "azidentity 支持 Microsoft Entra ID 等身份认证方式",
+        "提供迁移指南，帮助从已弃用的 track 1 模块升级",
+        "支持遥测开关，可在客户端与凭据构造时禁用"
+      ],
+      "tech_stack": [
+        "Go",
+        "azcore",
+        "azidentity",
+        "Azure REST API",
+        "Go modules"
+      ],
+      "highlights": "官方维护、模块化拆分清晰，统一遵循 Azure Go SDK 设计规范，并附带迁移指南与示例，适合作为接入 Azure 的权威 Go 实现。",
+      "target_audience": "需要以 Go 语言调用或管理 Azure 资源的后端与云平台开发者，以及希望学习大型多模块 SDK 设计规范的工程师。",
+      "scores": {
+        "innovation": 3,
+        "practicality": 5,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 1863,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "go-gost/gost": {
+    "analysis": {
+      "one_liner": "用 Go 实现的多协议安全隧道工具，支持正向代理、端口转发与反向代理。",
+      "core_features": [
+        "多端口监听与多级转发链，可组合多种协议转发",
+        "TCP/UDP 端口转发、反向代理与内网穿透隧道",
+        "TCP/UDP 透明代理、DNS 解析与代理、TUN/TAP 设备支持",
+        "负载均衡、路由控制、准入控制与限速限流",
+        "插件系统、Prometheus 监控指标、动态配置与 Web API"
+      ],
+      "tech_stack": [
+        "Go",
+        "Docker",
+        "Prometheus",
+        "Web API",
+        "systemd"
+      ],
+      "highlights": "功能覆盖极广，从代理、转发到透明代理、TUN/TAP 与内网穿透一应俱全，并配套 GUI、WebUI 与完整文档站点，单二进制部署简单。",
+      "target_audience": "需要搭建代理服务、端口转发或内网穿透的运维与网络开发者，以及学习 Go 网络编程的开发者。",
+      "scores": {
+        "innovation": 3,
+        "practicality": 5,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 8143,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "qarmin/czkawka": {
+    "analysis": {
+      "one_liner": "用 Rust 编写的跨平台磁盘清理工具，可查找重复文件、相似图片视频、空文件夹等并释放磁盘空间。",
+      "core_features": [
+        "重复文件查找：按文件名、大小或哈希识别重复项",
+        "相似媒体检测：相似图片、相似视频、相似音乐（标签或内容比对）",
+        "磁盘清理辅助：空文件夹、空文件、大文件、临时文件、无效符号链接、损坏文件、错误扩展名",
+        "磁盘占用可视化与快速文件搜索：交互式树图/环形图，一次扫描多次过滤搜索",
+        "多前端支持：Krokiet GUI、CLI 命令行、核心库及 Android 应用"
+      ],
+      "tech_stack": [
+        "Rust",
+        "zelazo GUI 框架",
+        "GTK 4（旧版 Czkawka GUI）",
+        "多线程与缓存机制",
+        "CLI 前端",
+        "Czkawka Core 核心库"
+      ],
+      "highlights": "几乎不含 unsafe 代码的内存安全 Rust 实现，多线程与缓存带来高速扫描；功能覆盖重复文件、相似媒体、磁盘占用分析等十余种工具，且无联网、无广告、不收集用户数据，提供 GUI、CLI、核心库和 Android 多形态前端。",
+      "target_audience": "需要清理磁盘空间、管理大量媒体文件的普通用户，以及希望复用其核心库或通过 CLI 做自动化清理的 Rust 开发者与运维人员。",
+      "scores": {
+        "innovation": 4,
+        "practicality": 5,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 36907,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "huskerminion/techo5-dot": {
+    "analysis": {
+      "one_liner": "将多款亚马逊 Echo 音箱刷成 Alpine Linux，作为本地 Home Assistant 语音卫星，摆脱 Fire OS 与 Alexa。",
+      "core_features": [
+        "支持 Echo Dot 2-5 代、Echo 2/4 代、Echo Input、Echo Pop 等十一款设备",
+        "设备端唤醒词识别，通过加密原生 API 连接 Home Assistant",
+        "蓝牙音箱模式",
+        "ed25519 签名 A/B 分区更新",
+        "提供各机型安装脚本与恢复机制"
+      ],
+      "tech_stack": [
+        "Python",
+        "Alpine Linux",
+        "Home Assistant ESPHome API",
+        "ADB",
+        "ed25519 签名更新"
+      ],
+      "highlights": "彻底移除 Fire OS 与 Alexa，数据不上传亚马逊，仅联网检查签名更新与校时；覆盖机型广且多数已有日常使用验证，并提供完整安装与恢复文档。",
+      "target_audience": "拥有上述 Echo 设备、使用 Home Assistant 并愿意动手刷机的智能家居爱好者与嵌入式开发者",
+      "scores": {
+        "innovation": 4,
+        "practicality": 4,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 794,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
+    "readme_available": true
+  },
+  "iart-ai/motion-skills": {
+    "analysis": {
+      "one_liner": "为 AI 编程代理提供 56 个开源技能，教它制作动态图形、动画与视频。",
+      "core_features": [
+        "56 个技能、19 个可安装包，覆盖动态排版、数据可视化、解说视频、TikTok/Reels 等",
+        "一行命令安装到 Claude Code、Codex、Cursor、Gemini CLI 等 40 多个代理",
+        "提供本地工作室，支持实时预览、版本管理与点击标记反馈",
+        "支持 Remotion 视频与代码绘制的 Canvas 动画、WebGL、Manim 等制作方式",
+        "内置由单条提示词生成的示例影片画廊，可直接复用提示词"
+      ],
+      "tech_stack": [
+        "JavaScript",
+        "Remotion",
+        "WebGL",
+        "Manim",
+        "Canvas",
+        "npx 技能安装器"
+      ],
+      "highlights": "把动效设计知识封装成可被 AI 编程代理直接调用的技能包，并配套本地预览与反馈工作室，让代理从写代码到出片形成闭环。",
+      "target_audience": "使用 AI 编程代理制作营销视频、解说动画、数据可视化或短视频的开发者与内容创作者。",
+      "scores": {
+        "innovation": 4,
+        "practicality": 4,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 3969,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2026-12-31T09:36:08+00:00",
     "readme_available": true
   }
 }
