@@ -2977,36 +2977,34 @@
   },
   "openbmb/voxcpm": {
     "analysis": {
-      "one_liner": "无分词器的端到端扩散自回归语音合成系统，支持30种语言、音色设计与可控克隆。",
+      "one_liner": "VoxCPM2 是无分词器的多语言语音合成系统，支持语音设计、可控克隆与 48kHz 高保真输出。",
       "core_features": [
-        "无分词器端到端扩散自回归架构，直接生成连续语音表示",
-        "支持30种语言及多种中文方言，无需语言标签",
-        "自然语言描述驱动的音色设计，无需参考音频",
-        "可控音色克隆与极致克隆，可调节情感、语速与表达",
-        "48kHz高保真音频输出与实时流式推理"
+        "无分词器扩散自回归架构，直接生成连续语音表示",
+        "支持 30 种语言及多种中文方言，无需语言标签",
+        "通过自然语言描述进行语音设计，无需参考音频",
+        "可控声音克隆，支持参考音频加风格引导，并可复现细节",
+        "48kHz 高保真输出，支持实时流式推理与 vLLM 加速部署"
       ],
       "tech_stack": [
         "Python",
         "PyTorch",
-        "MiniCPM-4",
+        "MiniCPM-4 骨干网络",
         "AudioVAE V2",
-        "vLLM-Omni",
-        "Nano-vLLM",
-        "Hugging Face",
-        "ModelScope"
+        "vLLM / Nano-vLLM",
+        "Hugging Face / ModelScope"
       ],
-      "highlights": "2B参数模型基于超200万小时多语言语音训练，绕过离散分词实现高自然度合成，并同时提供音色设计、可控克隆与48kHz超分输出，Apache-2.0协议可商用。",
-      "target_audience": "语音合成与多模态方向的研究者、需要多语言TTS能力的应用开发者，以及做音色克隆与语音产品落地的工程团队。",
+      "highlights": "2B 参数模型基于超 200 万小时多语言语音训练，采用无分词器扩散自回归架构，兼具语音设计、可控克隆与 48kHz 超分输出，Apache-2.0 协议可商用。",
+      "target_audience": "语音合成与多模态方向的研究者、需要多语言 TTS 与声音克隆能力的应用开发者，以及关注端到端语音生成架构的学习者。",
       "scores": {
         "innovation": 5,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 44613,
+    "stars_at_analysis": 47167,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "hashicorp/vault": {
@@ -6531,13 +6529,13 @@
   },
   "checkstyle/checkstyle": {
     "analysis": {
-      "one_liner": "Checkstyle 是一个用于检查 Java 代码是否符合编码规范与最佳实践的开源静态分析工具。",
+      "one_liner": "Checkstyle 是用于检查 Java 代码是否符合编码规范的静态分析工具。",
       "core_features": [
-        "基于 XML 配置的检查规则，可高度自定义",
-        "内置支持 Google Java Style Guide 与 Sun Code Conventions",
-        "可通过命令行或 ANT 任务调用",
-        "提供丰富的检查项文档与 Javadoc API",
-        "支持 Maven Central 依赖集成到构建流程"
+        "内置 Google Java Style 与 Sun 编码规范检查",
+        "通过 XML 配置灵活启用和定制检查模块",
+        "支持命令行与 ANT 任务方式调用",
+        "可集成到 Maven 等构建流程中",
+        "提供丰富的检查项文档与 API 文档"
       ],
       "tech_stack": [
         "Java",
@@ -6547,18 +6545,18 @@
         "Picocli",
         "Maven"
       ],
-      "highlights": "老牌且高度可配置的 Java 代码规范检查工具，拥有近万 Star 与庞大社区，默认规则贴合主流 Java 风格指南，并可通过 XML 灵活组合检查模块。",
-      "target_audience": "需要统一团队 Java 代码风格、在 CI 中做静态规范检查的 Java 开发者与工程团队。",
+      "highlights": "高度可配置的检查规则体系，默认支持主流 Java 编码规范，并可通过命令行或构建工具无缝接入开发流程。",
+      "target_audience": "需要统一 Java 代码风格、在 CI 中做代码质量门禁的 Java 开发者与团队。",
       "scores": {
         "innovation": 3,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 9695,
+    "stars_at_analysis": 9714,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "chaitanyagiri/munder-difflin": {
@@ -21492,36 +21490,32 @@
   },
   "open-gsd/gsd-core": {
     "analysis": {
-      "one_liner": "面向AI编码代理的规范驱动开发框架，通过五步阶段循环实现从计划到验证交付。",
+      "one_liner": "面向 AI 编码代理的规格驱动开发框架，用五步阶段循环把计划推进到验证交付。",
       "core_features": [
         "五步阶段循环：讨论、计划、执行、验证、交付",
-        "在全新上下文的子代理中执行重任务，缓解上下文腐化",
-        "用STATE.md、CONTEXT.md等结构化产物跨会话保留记忆",
-        "验证步骤生成修复计划，确保代码真正可用",
-        "支持Claude Code、Codex、Cursor、Copilot等多种运行时"
+        "在全新上下文的子代理中执行重任务，缓解上下文退化",
+        "通过 STATE.md、CONTEXT.md 等结构化产物跨会话保留记忆",
+        "并行波次执行计划，每个执行器从干净上下文启动",
+        "安装器支持多运行时（Claude Code、Codex、Cursor、Copilot 等）"
       ],
       "tech_stack": [
         "JavaScript",
         "Node.js",
-        "npm",
-        "Claude Code",
-        "OpenCode",
-        "Codex",
-        "Cursor",
-        "Copilot"
+        "npm/npx",
+        "Claude Code 及其他 AI 编码代理运行时"
       ],
-      "highlights": "以轻量元提示与上下文工程解决AI编码规模化时的上下文膨胀、会话无记忆和缺乏验证三大痛点，且跨多种AI编码运行时通用。",
-      "target_audience": "使用AI编码代理进行中大型项目开发、希望规范工作流并提升输出可靠性的开发者与团队。",
+      "highlights": "以轻量元提示与上下文工程为核心，用子代理隔离重任务并保留结构化状态，解决上下文膨胀、跨会话无记忆和缺少验证三大问题。",
+      "target_audience": "使用 Claude Code、Codex、Cursor 等 AI 编码代理、希望以规格驱动方式管理中大型项目的开发者。",
       "scores": {
         "innovation": 4,
-        "practicality": 5,
+        "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 12568,
+    "stars_at_analysis": 12774,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "open-telemetry/opentelemetry-java-instrumentation": {
@@ -22559,30 +22553,32 @@
     "analysis": {
       "one_liner": "用 Rust 编写的安全 Python 沙箱，专为运行 AI 生成的代码而设计。",
       "core_features": [
-        "以 Rust 实现的 Python 3.15 子集解释器，提供隔离执行环境",
-        "沙箱内不存在文件系统、环境变量和网络，仅通过宿主传入的函数与挂载与外部交互",
-        "从运行中的池中检出沙箱耗时低于 1 毫秒，远快于容器式沙箱",
-        "提供 Python、JavaScript/TypeScript、Rust 三种语言绑定与包",
+        "以 Rust 实现的安全 Python 沙箱，隔离文件系统、环境变量与网络",
+        "沙箱内仅通过宿主传入的函数与挂载点与外部交互",
+        "从运行池中取出沙箱的启动延迟低于 1 毫秒，远低于容器方案",
+        "提供 Python、JavaScript/TypeScript、Rust 三种语言绑定",
         "支持资源限制、快照与安全模型等机制"
       ],
       "tech_stack": [
         "Rust",
         "Python",
         "JavaScript/TypeScript",
-        "PyPI/npm/crates.io 多语言分发"
+        "PyPI",
+        "npm",
+        "crates.io"
       ],
-      "highlights": "用进程内沙箱替代容器方案，把启动延迟从约 1500 毫秒降到 1 毫秒以内，同时通过默认无文件系统、无网络、无环境变量的设计保证安全性，是 AI 代码执行场景中少见的低延迟高隔离方案。",
-      "target_audience": "构建 AI Agent、需要安全执行 LLM 生成代码的后端与平台开发者，以及关注 Rust 实现解释器与沙箱安全模型的工程师。",
+      "highlights": "以极低延迟替代容器式沙箱，默认不暴露文件系统、环境变量和网络，仅通过显式传入的函数与挂载点访问宿主，兼顾安全性与性能。",
+      "target_audience": "需要在 AI 智能体或 LLM 应用中安全执行模型生成代码的后端与平台开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 9855,
+    "stars_at_analysis": 10551,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "mesh-llm/mesh-llm": {
@@ -31741,36 +31737,33 @@
   },
   "pingdotgg/t3code": {
     "analysis": {
-      "one_liner": "开源编码智能体控制平面，在电脑或手机上统一操控 Claude Code、Codex 等智能体",
+      "one_liner": "开源编码智能体控制平面，可在电脑或手机上统一操控 Claude Code、Codex 等智能体。",
       "core_features": [
-        "统一接入 Claude Code、Codex、OpenCode 等多种智能体及任意 ACP 智能体",
-        "桌面端、Web 与 iOS/Android 手机端共享同一服务器与线程状态",
-        "支持本地网络、Tailscale 等远程访问，可在手机上审批命令",
-        "内置 Git 能力：每个线程独立 worktree，可查看 diff 并一键提交、推送、开 PR",
-        "线程中可随时切换模型，并让一个智能体把任务交给另一个智能体"
+        "在本地机器运行编码智能体，提供统一快速界面",
+        "支持桌面端、Web 与 iOS/Android 手机端远程访问",
+        "在手机上审批智能体执行的命令与下一步操作",
+        "支持使用现有智能体订阅或 API Key 登录多个提供方",
+        "提供线程管理、权限模式与源码控制等用户功能"
       ],
       "tech_stack": [
         "TypeScript",
-        "Claude Code",
-        "Codex CLI",
-        "OpenCode",
-        "ACP 协议",
-        "MCP",
-        "Git worktree",
-        "Tailscale"
+        "桌面应用（macOS/Windows/Linux）",
+        "Web 应用",
+        "iOS 与 Android 移动应用",
+        "命令行工具 t3"
       ],
-      "highlights": "不转售 token，直接驱动用户已登录的智能体订阅；强调性能与远程就绪，MIT 开源且允许自带品牌 fork",
-      "target_audience": "使用多个编码智能体、需要在多设备间远程操控与审批任务的开发者",
+      "highlights": "把编码智能体放在本机运行，同时用桌面、Web 和手机共享同一控制界面，实现跨设备续接线程与远程审批，并兼容用户已有的订阅或 API Key。",
+      "target_audience": "使用 Claude Code、Codex 等编码智能体并希望跨设备远程控制与审批的开发者，以及想研究智能体控制平面架构的 TypeScript 开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 114776,
+    "stars_at_analysis": 119842,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-28T09:58:01+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "golangci/golangci-lint": {
@@ -37390,32 +37383,32 @@
   },
   "bittersecurity/decepticon": {
     "analysis": {
-      "one_liner": "面向红队的自主渗透测试智能体，提供终端 CLI 与 Docker Compose 部署栈。",
+      "one_liner": "面向红队的自主渗透测试智能体，可自动完成侦察、漏洞利用与报告。",
       "core_features": [
-        "自主执行红队渗透测试任务的智能体",
-        "提供终端 CLI 交互入口",
-        "基于 Docker Compose 的一键部署栈",
-        "支持 LangGraph 工作流编排与开发模式",
-        "多语言 README 文档与社区支持"
+        "自主执行红队攻击流程，覆盖侦察到利用",
+        "支持通过 MCP 接入 Claude Code 与 Codex 等编码智能体",
+        "提供 Python SDK 以库形式集成",
+        "内置 XBOW 基准测试与攻击类型覆盖结果",
+        "支持多种大模型与本地 Ollama 部署"
       ],
       "tech_stack": [
         "Python",
-        "LangGraph",
         "Docker Compose",
-        "CLI"
+        "MCP",
+        "多模型接入（Anthropic、OpenAI、Gemini、DeepSeek、Ollama 等）"
       ],
-      "highlights": "以自主智能体方式替代传统“跑 nmap 写报告”的固定流程，强调真正的红队自动化能力，且社区活跃度高、Star 增长快。",
-      "target_audience": "安全研究人员、红队工程师、渗透测试从业者，以及关注 AI Agent 在安全领域落地的开发者。",
+      "highlights": "将自主智能体与红队攻击链结合，并公开基准测试成绩与攻击类型覆盖度，同时支持 MCP 与 SDK 两种集成方式。",
+      "target_audience": "安全研究人员、红队与渗透测试工程师，以及希望将自主智能体接入安全测试流程的开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 4,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 28172,
+    "stars_at_analysis": 33450,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-28T23:51:40+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "libgdx/libgdx": {
@@ -41008,37 +41001,33 @@
   },
   "awslabs/aidlc-workflows": {
     "analysis": {
-      "one_liner": "将 AI 编码助手转化为结构化、可验证的软件交付工作流引擎",
+      "one_liner": "为 AI 编码助手提供结构化、可验证的软件交付工作流引擎，跨多种 harness 通用。",
       "core_features": [
-        "5 阶段 33 环节的完整生命周期流程",
-        "14 个智能体（领域专家、审查者与自适应编排器）",
-        "11 种工作流配置，覆盖功能、缺陷修复、基础设施、安全等场景",
-        "人工审批关卡与绑定源码的审查证据",
-        "145 事件审计轨迹、持久状态与团队知识沉淀"
+        "harness 无关的核心引擎，原生支持 Claude Code、Kiro、Codex CLI、Cursor、opencode、GitHub Copilot 等",
+        "5 个阶段、34 个步骤的完整生命周期，覆盖从初始化到运维",
+        "15 个智能体（11 个领域专家、3 个评审、1 个自适应编排器）与 11 种工作流配置",
+        "人工审批关卡与绑定源码的评审证据，145 事件审计轨迹与持久化状态",
+        "通过 aidlc 命令行完成安装、项目配置与健康检查"
       ],
       "tech_stack": [
         "TypeScript",
         "Bun",
-        "Claude Code",
-        "Kiro CLI/IDE",
-        "Codex CLI",
-        "Cursor",
-        "opencode",
-        "GitHub Copilot",
-        "Amazon Bedrock"
+        "Node.js",
+        "CLI（aidlc）",
+        "Shell/PowerShell 安装脚本"
       ],
-      "highlights": "一套与 harness 无关的确定性核心引擎，可在多个 AI 编码工具中原生运行，把需求、决策、实现、测试与运维串成可审计的闭环",
-      "target_audience": "希望用 AI 编码助手进行规范化、可追溯软件交付的团队与工程负责人",
+      "highlights": "一套确定性引擎同时适配多个 AI 编码工具，把需求、决策、实现、测试与运维串成可审计的生命周期，并内置审批关卡与审计轨迹，解决 AI 编码上下文丢失问题。",
+      "target_audience": "使用 AI 编码助手的团队与个人开发者，尤其是需要规范化交付流程、审计追溯和企业级治理的工程团队。",
       "scores": {
         "innovation": 4,
-        "practicality": 4,
+        "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 7316,
+    "stars_at_analysis": 7682,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "bia-pain-bache/bpb-wizard": {
@@ -65758,12 +65747,12 @@
   },
   "apache/hertzbeat": {
     "analysis": {
-      "one_liner": "Apache HertzBeat 是 AI 驱动的开源实时可观测性系统，集采集、分析、告警与通知于一体。",
+      "one_liner": "Apache HertzBeat 是 AI 驱动的开源实时可观测性系统，集指标日志采集、告警与通知于一体。",
       "core_features": [
-        "统一指标采集，无 Agent，兼容 Prometheus，支持应用、数据库、中间件、云原生、网络等监控",
+        "统一指标采集，无需 Agent，兼容 Prometheus，支持应用、数据库、中间件、云原生、网络等多种监控类型",
         "统一日志平台，通过 OTLP 协议接入多日志源",
-        "统一告警平台，支持阈值规则、分组收敛、静默与抑制，并接入多种外部告警源",
-        "统一消息分发，支持邮件、Slack、钉钉、微信、飞书、短信、Webhook 等渠道",
+        "统一告警平台，支持实时与周期阈值规则、分组收敛、静默与抑制，并整合外部告警源",
+        "统一消息分发，支持邮件、Slack、Telegram、钉钉、微信、飞书、短信、Webhook 等渠道",
         "通过 YML 模板在线配置 Http、Jmx、Ssh、Snmp、Jdbc、Prometheus 等协议，快速适配新监控类型"
       ],
       "tech_stack": [
@@ -65777,18 +65766,18 @@
         "Node.js",
         "pnpm"
       ],
-      "highlights": "将采集、分析、告警、通知整合到单一平台，无需 Agent，支持模板化自定义监控与多采集器集群扩展，并引入 AI 交互与内置 MCP Server 能力。",
-      "target_audience": "需要统一监控指标与日志、构建告警与通知体系的运维、SRE、DevOps 及可观测性平台开发者。",
+      "highlights": "将采集、分析、告警、通知整合到单一平台，无需 Agent 即可通过在线 YML 模板自定义监控，并内置 AI 交互与 MCP Server 能力，支持集群横向扩展与云边协同。",
+      "target_audience": "需要统一可观测性平台的企业运维与 SRE 团队，以及希望快速自定义监控类型的 Java 后端开发者。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 7584,
+    "stars_at_analysis": 7722,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "argoproj/argo-rollouts": {
@@ -69848,13 +69837,13 @@
   },
   "google-gemini/demolab": {
     "analysis": {
-      "one_liner": "Gemini 团队开源的 Agent 技能库，提供前端设计、深度研究与视觉生成等可复用技能。",
+      "one_liner": "Gemini 团队开源的一组 Agent 技能库，用于构建高质量前端界面、深度研究与可视化演示。",
       "core_features": [
-        "deep-research：多子代理并行检索、验证一手来源并生成带引用报告",
-        "gemini-frontend-design：面向 Gemini 模型的网站与 Web 应用设计技能",
+        "deep-research：并行子代理深度研究并生成带引用的报告",
+        "gemini-frontend-design：面向 Gemini 模型优化的前端界面设计技能",
         "nano-banana-parallax：基于 Nano Banana 3 的滚动驱动 2.5D 视差叙事网站",
-        "research-visuals：将研究证据转为 HTML/SVG 图表、示意图与插画",
-        "支持通过多种 CLI 与插件市场按需安装单个或全部技能"
+        "research-visuals：将研究证据转化为图表、示意图与地图等视觉内容",
+        "支持通过多种 CLI 与 AI 编码助手插件方式安装单个或全部技能"
       ],
       "tech_stack": [
         "JavaScript",
@@ -69864,20 +69853,20 @@
         "HTML/SVG",
         "Gemini 模型",
         "Vercel skills CLI",
-        "Context7 skills CLI"
+        "Context7 CLI"
       ],
-      "highlights": "由 Gemini 团队构建并经过大规模盲测评估，报告了 90% 以上、67%、75%、97.5% 等胜率数据，且可跨 Claude Code、Cursor、Codex 等多种编码代理复用。",
-      "target_audience": "使用 AI 编码代理进行前端设计、深度研究与可视化内容生成的开发者与设计工程师",
+      "highlights": "由 Gemini 团队构建并经过大量盲测评估，官方数据显示 deep-research 输出被评审偏好超过 90%，前端设计技能相对无技能提升 67% 偏好度，且技能以轻量可复用方式注入编码代理而不膨胀提示词。",
+      "target_audience": "使用 AI 编码代理进行前端设计、深度研究与可视化内容生成的开发者，以及希望复用官方技能工作流的团队。",
       "scores": {
         "innovation": 4,
-        "practicality": 4,
+        "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 9375,
+    "stars_at_analysis": 12349,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "jazzenchen/agent-hud-open": {
@@ -70009,35 +69998,36 @@
   },
   "ethereum/go-ethereum": {
     "analysis": {
-      "one_liner": "以太坊协议的 Go 语言执行层实现，提供全节点客户端与配套开发工具。",
+      "one_liner": "以太坊协议的 Go 语言执行层实现，提供 geth 客户端及配套开发工具。",
       "core_features": [
-        "geth 全节点/归档节点客户端，支持主网、测试网与私有网络",
-        "通过 HTTP、WebSocket、IPC 暴露 JSON RPC 接口",
+        "geth 主客户端，可运行全节点或归档节点并同步主网与测试网",
+        "通过 HTTP、WebSocket、IPC 暴露 JSON RPC 接口供其他进程接入",
+        "内置 JavaScript 控制台，可交互式管理账户、转账与调用合约",
         "abigen 将合约 ABI 生成类型安全的 Go 绑定代码",
-        "evm 工具可在可配置环境中运行并追踪 EVM 字节码",
-        "devp2p 与 rlpdump 等网络层和 RLP 编码调试工具"
+        "evm 与 rlpdump 等工具用于 EVM 字节码调试和 RLP 数据解析"
       ],
       "tech_stack": [
         "Go",
         "C 编译器",
-        "EVM",
         "JSON RPC",
-        "RLP",
-        "devp2p",
-        "JavaScript 控制台"
+        "WebSocket",
+        "IPC",
+        "JavaScript 控制台",
+        "EVM",
+        "RLP"
       ],
-      "highlights": "以太坊官方执行层客户端，生态标准实现，兼具生产级节点运行能力与 EVM、合约绑定、网络协议等底层调试工具。",
-      "target_audience": "需要运行以太坊节点、开发区块链基础设施或深入研究以太坊协议与 EVM 的 Go 开发者。",
+      "highlights": "以太坊官方执行层客户端，生态中最主流、最成熟的实现之一，同时提供节点运行、RPC 网关与合约绑定生成等完整工具链，社区规模庞大。",
+      "target_audience": "需要运行以太坊节点或接入以太坊网络的区块链开发者，以及希望学习以太坊协议、EVM 与 P2P 网络实现的 Go 工程师。",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 5
       }
     },
-    "stars_at_analysis": 51516,
+    "stars_at_analysis": 51528,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "f/prompts.chat": {
@@ -70264,33 +70254,33 @@
   },
   "binwiederhier/ntfy": {
     "analysis": {
-      "one_liner": "基于 HTTP 的发布订阅通知服务，用 PUT/POST 向手机或桌面推送消息。",
+      "one_liner": "基于 HTTP 的发布订阅通知服务，用 PUT/POST 向手机或桌面推送消息",
       "core_features": [
-        "通过 HTTP PUT/POST 发布消息，脚本即可发送通知",
-        "基于主题的发布订阅模型，客户端订阅接收",
-        "提供 Android 与 iOS 官方客户端及 Web 界面",
-        "支持自托管部署，也可使用免费公共实例",
-        "无需注册账号即可使用"
+        "通过 PUT/POST 请求向主题发布通知",
+        "手机与桌面客户端订阅接收推送",
+        "无需注册即可使用，支持自建实例",
+        "提供 Android 与 iOS 开源客户端",
+        "支持脚本从任意计算机发送通知"
       ],
       "tech_stack": [
         "Go",
-        "HTTP",
-        "Web 前端",
+        "HTTP 发布订阅",
         "Android",
-        "iOS"
+        "iOS",
+        "Web 前端"
       ],
-      "highlights": "极简的 HTTP 接口即可完成推送，无需注册或付费，且完全开源可自托管，生态覆盖多端客户端。",
-      "target_audience": "需要轻量通知推送的开发者、运维与自动化脚本作者，以及希望自托管通知服务的团队。",
+      "highlights": "极简的 HTTP 接口即可完成推送，无需注册或付费，且完全开源可自托管，生态覆盖移动端与桌面端",
+      "target_audience": "需要轻量级通知推送的开发者、运维人员及希望自建通知服务的团队",
       "scores": {
         "innovation": 4,
         "practicality": 5,
         "learning_value": 4
       }
     },
-    "stars_at_analysis": 36309,
+    "stars_at_analysis": 36636,
     "prompt_version": "v1",
     "model": "deepseek-chat",
-    "analyzed_at": "2026-12-25T00:22:30+00:00",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   },
   "mozilla/sccache": {
@@ -73891,6 +73881,42 @@
     "prompt_version": "v1",
     "model": "deepseek-chat",
     "analyzed_at": "2026-12-31T20:57:54+00:00",
+    "readme_available": true
+  },
+  "artemnovitckii/claude-animation-skills": {
+    "analysis": {
+      "one_liner": "十六个 Claude Code 技能，输入一句创意即可在本地生成竖屏动画短视频。",
+      "core_features": [
+        "提供 ps2、sims、roblox、vox、minecraft、kurzgesagt 等十六种视觉风格技能",
+        "输入技能名加创意描述即可生成 1080x1920、30fps 的 mp4 与安全区联系表",
+        "无需素材与剪辑软件，全部在本地渲染，2D 约 10 秒、3D 约 1.5 至 2.5 分钟",
+        "stick-figure 与 zach-3d-films 支持脚本、本地语音合成与逐词字幕的完整解说短片",
+        "提供共享 kit 与模板结构，可复制技能目录扩展自定义风格"
+      ],
+      "tech_stack": [
+        "Claude Code Skills",
+        "HTML 模板",
+        "GSAP",
+        "three.js",
+        "HyperFrames",
+        "Playwright",
+        "Python",
+        "Node.js",
+        "ffmpeg",
+        "Kokoro 与 sherpa-onnx 语音"
+      ],
+      "highlights": "把风格化动画生产流程封装成可复用的 Claude 技能，本地渲染、无需素材与 API 密钥，并附带可扩展的模板与部件库，社区已有扩展插件。",
+      "target_audience": "想快速制作竖屏短视频的内容创作者，以及希望学习 Claude Code 技能封装与程序化动画渲染流程的开发者。",
+      "scores": {
+        "innovation": 4,
+        "practicality": 4,
+        "learning_value": 4
+      }
+    },
+    "stars_at_analysis": 4856,
+    "prompt_version": "v1",
+    "model": "deepseek-chat",
+    "analyzed_at": "2027-01-01T09:55:30+00:00",
     "readme_available": true
   }
 }
